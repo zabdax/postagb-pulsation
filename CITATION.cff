@@ -1,24 +1,32 @@
 cff-version: 1.2.0
 message: >-
-  If you use this code, archival data bundle, or verification outputs, please
-  cite this repository.
+  If you use this code, archival data bundle, or verified numerical outputs,
+  please cite this repository.
 title: >-
-  postagb-pulsation: Code, Archival Data, and Reproducibility Package
+  postagb-pulsation: Stochastic Damping, Mode Identifiability, and Secular
+  Period-Drift Limits Across Post-AGB Evolution (Reproducibility Package)
 type: software
 version: 3.8.0
 date-released: 2026-12-06
 license: MIT
 repository-code: https://github.com/zabdax/postagb-pulsation
+url: https://github.com/zabdax/postagb-pulsation
 authors:
   - family-names: Shaad
     given-names: Zubayer Hasan
     orcid: https://orcid.org/0009-0002-2322-8553
     affiliation: Government Tolaram College
 keywords:
-  - post-AGB stars
-  - stellar pulsation
-  - Gaussian processes
-  - nested sampling
-  - Bayesian model comparison
-  - TESS
+  - post-agb
+  - post-agb-stars
+  - protoplanetary-nebulae
+  - stellar-pulsation
+  - gaussian-processes
+  - celerite2
+  - dynesty
+  - nested-sampling
+  - bayesian-model-comparison
+  - time-series-analysis
+  - tess
+  - astrophysics
   - reproducibility
