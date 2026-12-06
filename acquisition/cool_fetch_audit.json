@@ -1,0 +1,146 @@
+[
+  {
+    "item": "hrivnak_table3",
+    "url": "",
+    "status": "ok",
+    "rows": 5268,
+    "note": "HJD->BJD(TDB)",
+    "utc": "2026-12-02T14:59:18.388893+00:00"
+  },
+  {
+    "item": "ztf_IRAS17436+5003",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:28.757031+00:00"
+  },
+  {
+    "item": "ztf_IRAS19475+3119",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:29.361911+00:00"
+  },
+  {
+    "item": "ztf_IRAS17279-1119",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:29.536944+00:00"
+  },
+  {
+    "item": "ztf_IRAS17534+2603",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:38.217235+00:00"
+  },
+  {
+    "item": "ztf_IRAS12538-2611",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:39.387775+00:00"
+  },
+  {
+    "item": "ztf_IRAS19477+2401",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:39.402797+00:00"
+  },
+  {
+    "item": "ztf_IRAS20160+2734",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:39.553206+00:00"
+  },
+  {
+    "item": "ztf_IRAS07140-2321",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:41.889748+00:00"
+  },
+  {
+    "item": "ztf_IRAS08187-1905",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:43.954708+00:00"
+  },
+  {
+    "item": "ztf_IRAS20023-1144",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:44.676857+00:00"
+  },
+  {
+    "item": "ztf_IRAS01427+4633",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:44.706456+00:00"
+  },
+  {
+    "item": "ztf_IRAS06338+5333",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:45.407829+00:00"
+  },
+  {
+    "item": "ztf_IRAS19410+3733",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:50.916167+00:00"
+  },
+  {
+    "item": "ztf_IRAS20094+3721",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:56.817899+00:00"
+  },
+  {
+    "item": "ztf_BD+32_2754",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "miss",
+    "rows": 0,
+    "note": "empty objects",
+    "utc": "2026-12-02T14:59:56.843685+00:00"
+  },
+  {
+    "item": "ztf_IRAS01259+6823",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "ok",
+    "rows": 64,
+    "note": "ok",
+    "utc": "2026-12-02T15:00:45.797327+00:00"
+  },
+  {
+    "item": "ztf_IRAS21289+5815",
+    "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "status": "ok",
+    "rows": 1881,
+    "note": "ok",
+    "utc": "2026-12-02T15:02:30.700907+00:00"
+  }
+]

@@ -1,0 +1,57 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T14:05:08 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T14:05:08	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/901/9/table1&-out.max=unlimited	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_19010009
+#Name: J/ApJ/901/9
+#Title: Variability in protoplanetary nebulae. VII. 5 LCs (Hrivnak+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/apj/901/9	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/901/9	    IVOID of underlying data collection
+#INFO	creator=Hrivnak B.J.	    First author or institution
+#INFO	cites=bibcode:2020ApJ...901....9H	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/901/9	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19010009	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-10-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_901_9_table1:
+#Name: J/ApJ/901/9/table1
+#Title: List of protoplanetary nebula (PPN) targets observed
+#Column	Np	(I3)	Number of photometry measurements (link to Table A2)	[ucd=meta.number]
+#Column	IRAS	(A10)	IRAS name (HHMMm+DDMM)	[ucd=meta.id;meta.main]
+#Column	GSC	(A10)	GSC2.3.2 identifier	[ucd=meta.id.cross]
+#Column	2MASS	(A17)	2MASS name (JHHMMSSss+DDMMSSs)	[ucd=meta.id.cross]
+#Column	RAJ2000	(A11)	2MASS hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	2MASS degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F5.1)	[19.8/54.8] Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F5.1)	[-12/4.7] Galactic latitude	[ucd=pos.galactic.lat]
+#Column	Vmag	(F4.1)	[13.4/15.2] Johnson V magnitude (1)	[ucd=phot.mag;em.opt.V]
+#Column	B-V	(F4.1)	[1/2.5] B-V color index (1)	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	u_B-V	(A1)	[:] : uncertainty flag on B-V	[ucd=meta.code.error;phot.color;em.opt.B]
+#Column	SpT	(A7)	Spectral type	[ucd=src.spType]
+#Column	r_SpT	(A1)	Flag on SpT (2)	[ucd=meta.ref;pos.frame]
+#Column	SpT2	(A4)	Second spectral type for IRAS 20136+1309	[ucd=src.spType]
+#Column	r_SpT2	(A1)	Flag on second spectral type (2)	[ucd=meta.ref;pos.frame]
+#Column	S06	(I3)	Display data from Suarez+, 2006, J/A+A/458/173	[ucd=meta.ref.url]
+#Column	LC	(A2)	Interactive LC Plot	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+Np	IRAS	GSC	2MASS	RAJ2000	DEJ2000	GLON	GLAT	Vmag	B-V	u_B-V	SpT	r_SpT	SpT2	r_SpT2	S06	LC	Simbad
+ 	 	 	 	"h:m:s"	"d:m:s"	deg	deg	mag	mag	 	 	 	 	 	 	 	
+---	----------	----------	-----------------	-----------	-----------	-----	-----	----	----	-	-------	-	----	-	---	--	------
+206	18075-0924	S9NM000112	J18101514-0923350	18 10 15.14	-09 23 35.1	 19.8	  4.7	13.9	 2.5	 	G2 I   	d	    	 	  1	LC	Simbad
+112	19039+1232	N2BR033916	J19061532+1236488	19 06 15.32	+12 36 48.8	 45.8	  2.5	14.7	 1.7	 	B5 Ie  	e	    	 	  0	LC	Simbad
+271	19207+2023	N27X026988	J19225582+2028547	19 22 55.82	+20 28 54.7	 54.7	  2.6	15.2	 2.4	:	F6 I   	d	    	 	  1	LC	Simbad
+204	19306+1407	N277049412	J19325508+1413369	19 32 55.08	+14 13 37.0	 50.3	 -2.5	14.2	 1.3	 	B0-1 Ie	f	    	 	  1	LC	Simbad
+294	20136+1309	N1UR032398	J20160051+1318562	20 16 00.51	+13 18 56.3	 54.8	-12.0	13.4	 1.0	 	F3-7 I 	f	F6 I	e	  0	LC	Simbad
+

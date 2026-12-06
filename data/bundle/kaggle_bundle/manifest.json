@@ -1,0 +1,761 @@
+{
+  "bundle": "postagb-q1-data",
+  "created_utc": "2026-12-02T15:03:13.700450+00:00",
+  "counts": {
+    "catalog_rows": 422,
+    "cool_targets": 12,
+    "tess_targets": 7,
+    "cool_parquet_files": 12,
+    "tess_parquet_files": 7
+  },
+  "tier_counts": {
+    "unknown": 279,
+    "Tier_C": 66,
+    "Tier_A": 40,
+    "Warm_A": 15,
+    "Transition": 11,
+    "Tier_B": 11
+  },
+  "sed_counts": {
+    "unknown": 422
+  },
+  "cool_tier_counts": {
+    "Tier_A": 7,
+    "unknown": 2,
+    "Tier_B": 2,
+    "Transition": 1
+  },
+  "cool_sed_counts": {
+    "unknown": 12
+  },
+  "cool_band_counts": {
+    "Rc": 155,
+    "V": 146,
+    "zr": 1082,
+    "SP2_g": 658,
+    "zg": 759,
+    "SP2_V": 210,
+    "B": 346,
+    "zi": 40
+  },
+  "sha256": {
+    "asassn_ml/README.txt": "74bdeade844a3826021375ec7b7935e94f971d2d1894780d36e4cc8b670de475",
+    "catalog/master_catalog.csv": "5c0a3b06d00394b5b6a3c22e4af1511d3497b40b7ee29f6128807abde615e3ae",
+    "config/cuts_v3.yaml": "32797f3092c605bfe2b704e19f6b5b0aabb3d72bf65f92c47cc8d864a3693a0a",
+    "config/priors_v3.yaml": "f79a9d6e4c8a5a572d2e6404e21007708b820df2c8c8ae76f25c9afe8e1c3006",
+    "lightcurves_cool/AFGL2688.parquet": "27512c4cdf25d31ef7352762ffd32912b5291e3c4a6f7f3c0e2a173d67c3102e",
+    "lightcurves_cool/IRAS04296+3429.parquet": "211b46e74e621018805de70d4446885b0df1397561741cefc9b41980f4d0ccb6",
+    "lightcurves_cool/IRAS05113+1347.parquet": "d2ec1f8b2ff37fec5ef93fead70655b9e1de9189a23a4975dc59131fd7af9696",
+    "lightcurves_cool/IRAS05341+0852.parquet": "30507604f2805b5c4f6294909e32b0178ccc7a1351ff5e9f8b7dfe337a8dfe95",
+    "lightcurves_cool/IRAS07134+1005.parquet": "1c4d48381326d2f0efb3518a0b203f6460763cb3ca2f7cc262dd93c41689517c",
+    "lightcurves_cool/IRAS19500-1709.parquet": "29a1c72c2157d8bd751cc55e85835dde0b8933f20621cd1698eb4c3e87c74c12",
+    "lightcurves_cool/IRAS20000+3239.parquet": "b934983c6cacc064a77aa0a4a26cf38d2911d4575496dc3a7d10b1a6b8b756dc",
+    "lightcurves_cool/IRAS21289+5815.parquet": "0fd5429a264251799719c9fb675d02c626eaa7281cee0d6f3eb32764678ce31d",
+    "lightcurves_cool/IRAS22223+4327.parquet": "ab01274f9a0adb3402b31d3d22c6ee0738a32429f8c4e1147a1cb4b89fca4deb",
+    "lightcurves_cool/IRAS22272+5435.parquet": "f11a0f268fbdb305092cd01a3da5b999a1c427f72616eb2e14a79ac37d388308",
+    "lightcurves_cool/IRAS23304+6147.parquet": "a0a2837a9c5e934cab39f5ba7e9305098629eeeee99d747949a886a2a47550f5",
+    "lightcurves_cool/IRASZ02229+6208.parquet": "7a84b64945541207a5af16b8cd9dff4028061d01498de77bd66663031ff9e857",
+    "lightcurves_tess/BD+13_2491.parquet": "d6d0709bbf0226c8e9076009a0a73dffa986076924dff88c1bb593e8fbafb7e1",
+    "lightcurves_tess/IRAS01005+7910.parquet": "b3fbebaf8b35b721142a224b928d9659a37f820e231b07c8d374de70827597d8",
+    "lightcurves_tess/IRAS07171+1823.parquet": "b6656154f470dfe5c50fb563b9e106919be7c8b2d267d99a83ebead0312811ab",
+    "lightcurves_tess/IRAS16594-4656.parquet": "3b6c3311aa290271cfc492e929eb422eabeff2170d6c8531d03539639fd2254d",
+    "lightcurves_tess/IRAS19336-0400.parquet": "11a7c642f637af9819adaa090aa28c34ab2659a1a980d6bedb44afbe3b30c3e8",
+    "lightcurves_tess/IRAS22023+5249.parquet": "9bb3440b4cd3bd88a85020e9845984b658df6d74983fda50bd2e5a8a9d1d85bc",
+    "lightcurves_tess/IRAS22495+5134.parquet": "3ab52334f79c59de771f6ff953cde708bf770765c9caf497208e69269ba78b91"
+  },
+  "fetch_audit": [
+    {
+      "source": "hrivnak7",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/901/9/table1&-out.max=unlimited",
+      "status": 200,
+      "bytes": 3869,
+      "rows": 5,
+      "note": "columns=18",
+      "fetched_utc": "2026-12-02T14:05:09.600946+00:00"
+    },
+    {
+      "source": "hrivnak9",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/939/32/table1&-out.max=unlimited",
+      "status": 200,
+      "bytes": 4850,
+      "rows": 12,
+      "note": "columns=16",
+      "fetched_utc": "2026-12-02T14:05:18.689000+00:00"
+    },
+    {
+      "source": "hrivnak8",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/161/276&-out.max=unlimited",
+      "status": 200,
+      "bytes": 706,
+      "rows": 0,
+      "note": "#INFO\tError=Table or Catalog not found: J/AJ/161/276\t",
+      "fetched_utc": "2026-12-02T14:05:25.377559+00:00"
+    },
+    {
+      "source": "hrivnak10",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/168/172&-out.max=unlimited",
+      "status": 200,
+      "bytes": 706,
+      "rows": 0,
+      "note": "#INFO\tError=Table or Catalog not found: J/AJ/168/172\t",
+      "fetched_utc": "2026-12-02T14:05:29.099942+00:00"
+    },
+    {
+      "source": "oudmaijer",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/MNRAS/516/L61/post-agb&-out.max=unlimited",
+      "status": 200,
+      "bytes": 51261,
+      "rows": 249,
+      "note": "columns=17",
+      "fetched_utc": "2026-12-02T14:05:35.747659+00:00"
+    },
+    {
+      "source": "gonzalez",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/688/A209/tablea1&-out.max=unlimited",
+      "status": 200,
+      "bytes": 22327,
+      "rows": 157,
+      "note": "columns=11",
+      "fetched_utc": "2026-12-02T14:05:37.563866+00:00"
+    },
+    {
+      "source": "kluska",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/658/A36/table1&-out.max=unlimited",
+      "status": 200,
+      "bytes": 17160,
+      "rows": 85,
+      "note": "columns=19",
+      "fetched_utc": "2026-12-02T14:05:41.288999+00:00"
+    },
+    {
+      "source": "torun",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/469/799/catalog&-out.max=unlimited",
+      "status": 200,
+      "bytes": 49486,
+      "rows": 326,
+      "note": "columns=12",
+      "fetched_utc": "2026-12-02T14:05:49.096554+00:00"
+    },
+    {
+      "source": "ruwe_healpix5",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/688/A1/table1&-out.max=unlimited",
+      "status": 200,
+      "bytes": 720,
+      "rows": 0,
+      "note": "#INFO\tError=Table or Catalog not found: J/A+A/688/A1/table1\t",
+      "fetched_utc": "2026-12-02T14:05:51.638051+00:00"
+    },
+    {
+      "source": "hillwig_table2",
+      "url": "https://arxiv.org/html/2609.17830v1",
+      "status": 200,
+      "bytes": 15292,
+      "rows": 119,
+      "note": "Parsed from HTML Table 2, caption absent in markup",
+      "fetched_utc": "2026-12-02T14:05:51.638928+00:00"
+    },
+    {
+      "item": "hrivnak_table3",
+      "url": "",
+      "status": "ok",
+      "rows": 5268,
+      "note": "HJD->BJD(TDB)",
+      "utc": "2026-12-02T14:59:18.388893+00:00"
+    },
+    {
+      "item": "ztf_IRAS17436+5003",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:28.757031+00:00"
+    },
+    {
+      "item": "ztf_IRAS19475+3119",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:29.361911+00:00"
+    },
+    {
+      "item": "ztf_IRAS17279-1119",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:29.536944+00:00"
+    },
+    {
+      "item": "ztf_IRAS17534+2603",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:38.217235+00:00"
+    },
+    {
+      "item": "ztf_IRAS12538-2611",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:39.387775+00:00"
+    },
+    {
+      "item": "ztf_IRAS19477+2401",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:39.402797+00:00"
+    },
+    {
+      "item": "ztf_IRAS20160+2734",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:39.553206+00:00"
+    },
+    {
+      "item": "ztf_IRAS07140-2321",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:41.889748+00:00"
+    },
+    {
+      "item": "ztf_IRAS08187-1905",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:43.954708+00:00"
+    },
+    {
+      "item": "ztf_IRAS20023-1144",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:44.676857+00:00"
+    },
+    {
+      "item": "ztf_IRAS01427+4633",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:44.706456+00:00"
+    },
+    {
+      "item": "ztf_IRAS06338+5333",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:45.407829+00:00"
+    },
+    {
+      "item": "ztf_IRAS19410+3733",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:50.916167+00:00"
+    },
+    {
+      "item": "ztf_IRAS20094+3721",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:56.817899+00:00"
+    },
+    {
+      "item": "ztf_BD+32_2754",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "miss",
+      "rows": 0,
+      "note": "empty objects",
+      "utc": "2026-12-02T14:59:56.843685+00:00"
+    },
+    {
+      "item": "ztf_IRAS01259+6823",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "ok",
+      "rows": 64,
+      "note": "ok",
+      "utc": "2026-12-02T15:00:45.797327+00:00"
+    },
+    {
+      "item": "ztf_IRAS21289+5815",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "status": "ok",
+      "rows": 1881,
+      "note": "ok",
+      "utc": "2026-12-02T15:02:30.700907+00:00"
+    },
+    {
+      "created_utc": "2026-12-02T14:58:02.282242+00:00",
+      "products": [
+        {
+          "file": "hlsp_qlp_tess_ffi_s0012-0000000123620304_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS16594-4656",
+          "sector": 12,
+          "rows": 1289,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0016-0000000067218936_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS22495+5134",
+          "sector": 16,
+          "rows": 1121,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0016-0000000325666569_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS22023+5249",
+          "sector": 16,
+          "rows": 1121,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0017-0000000067218936_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS22495+5134",
+          "sector": 17,
+          "rows": 1130,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0017-0000000325666569_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS22023+5249",
+          "sector": 17,
+          "rows": 1130,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0044-0000000184839746_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS07171+1823",
+          "sector": 44,
+          "rows": 3278,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0045-0000000184839746_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS07171+1823",
+          "sector": 45,
+          "rows": 3439,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0054-0000000249764291_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS19336-0400",
+          "sector": 54,
+          "rows": 3106,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0066-0000000123620304_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS16594-4656",
+          "sector": 66,
+          "rows": 12154,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0081-0000000249764291_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "IRAS19336-0400",
+          "sector": 81,
+          "rows": 11076,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2022138205153-s0052-0000000402831061-0224-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 52,
+          "rows": 16749,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2022302161335-s0058-0000000402831061-0247-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 58,
+          "rows": 18836,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0022-0000000086268441_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "BD+13_2491",
+          "sector": 22,
+          "rows": 1235,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0046-0000000086268441_tess_v01_llc.fits",
+          "status": "skipped",
+          "note": "fewer than 100 valid cadences"
+        },
+        {
+          "file": "hlsp_qlp_tess_ffi_s0049-0000000086268441_tess_v01_llc.fits",
+          "status": "ok",
+          "target": "BD+13_2491",
+          "sector": 49,
+          "rows": 3413,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "hlsp_tess-spoc_tess_phot_0000000402831061-s0052_tess_v1_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 52,
+          "rows": 3322,
+          "pipeline": "SPOC_PDCSAP"
+        },
+        {
+          "file": "hlsp_tess-spoc_tess_phot_0000000402831061-s0058_tess_v1_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 58,
+          "rows": 11230,
+          "pipeline": "SPOC_PDCSAP"
+        },
+        {
+          "file": "hlsp_tess-spoc_tess_phot_0000000402831061-s0059_tess_v1_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 59,
+          "rows": 9368,
+          "pipeline": "SPOC_PDCSAP"
+        },
+        {
+          "file": "hlsp_tess-spoc_tess_phot_0000000402831061-s0073_tess_v1_lc.fits",
+          "status": "skipped",
+          "note": "read error: cannot reshape array of size 10857 into shape (11601,)"
+        },
+        {
+          "file": "tess2022138205153-s0052-0000000402831061-0224-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 52,
+          "rows": 16749,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2022302161335-s0058-0000000402831061-0247-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 58,
+          "rows": 18836,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2022330142927-s0059-0000000402831061-0248-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 59,
+          "rows": 15623,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2023341045131-s0073-0000000402831061-0268-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 73,
+          "rows": 10875,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2024114025118-s0078-0000000188549171-0273-s_lc.fits",
+          "status": "skipped",
+          "note": "read error: cannot reshape array of size 5000 into shape (13003,)"
+        },
+        {
+          "file": "tess2024114025118-s0078-0000000402831061-0273-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 78,
+          "rows": 12677,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2024142205832-s0079-0000000402831061-0274-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 79,
+          "rows": 19072,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2024300212641-s0085-0000000402831061-0282-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 85,
+          "rows": 15041,
+          "pipeline": "QLP_SAP"
+        },
+        {
+          "file": "tess2024326142117-s0086-0000000402831061-0283-s_lc.fits",
+          "status": "ok",
+          "target": "IRAS01005+7910",
+          "sector": 86,
+          "rows": 11177,
+          "pipeline": "QLP_SAP"
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "cool_issues": [],
+    "tess_issues": [],
+    "zero_nan_timestamps": true,
+    "exact_catalog_match": true,
+    "passed": true
+  },
+  "cool_summary": [
+    {
+      "target": "AFGL2688",
+      "n_epochs": 450,
+      "n_bands": 2,
+      "baseline_days": 3305.9068407840095,
+      "bands": [
+        "Rc",
+        "V"
+      ]
+    },
+    {
+      "target": "IRAS04296+3429",
+      "n_epochs": 2007,
+      "n_bands": 6,
+      "baseline_days": 6193.220980352256,
+      "bands": [
+        "Rc",
+        "SP2_V",
+        "SP2_g",
+        "V",
+        "zg",
+        "zr"
+      ]
+    },
+    {
+      "target": "IRAS05113+1347",
+      "n_epochs": 115,
+      "n_bands": 2,
+      "baseline_days": 2975.932561047375,
+      "bands": [
+        "Rc",
+        "V"
+      ]
+    },
+    {
+      "target": "IRAS05341+0852",
+      "n_epochs": 1100,
+      "n_bands": 4,
+      "baseline_days": 5474.952884119004,
+      "bands": [
+        "Rc",
+        "SP2_V",
+        "SP2_g",
+        "V"
+      ]
+    },
+    {
+      "target": "IRAS07134+1005",
+      "n_epochs": 1292,
+      "n_bands": 5,
+      "baseline_days": 5883.522141924128,
+      "bands": [
+        "B",
+        "Rc",
+        "SP2_V",
+        "SP2_g",
+        "V"
+      ]
+    },
+    {
+      "target": "IRAS19500-1709",
+      "n_epochs": 2229,
+      "n_bands": 5,
+      "baseline_days": 6178.818635159638,
+      "bands": [
+        "B",
+        "Rc",
+        "SP2_V",
+        "SP2_g",
+        "V"
+      ]
+    },
+    {
+      "target": "IRAS20000+3239",
+      "n_epochs": 822,
+      "n_bands": 3,
+      "baseline_days": 3572.423524843529,
+      "bands": [
+        "SP2_V",
+        "SP2_g",
+        "zg"
+      ]
+    },
+    {
+      "target": "IRAS21289+5815",
+      "n_epochs": 1881,
+      "n_bands": 3,
+      "baseline_days": 2760.85133365402,
+      "bands": [
+        "zg",
+        "zi",
+        "zr"
+      ]
+    },
+    {
+      "target": "IRAS22223+4327",
+      "n_epochs": 1980,
+      "n_bands": 5,
+      "baseline_days": 6045.843168111052,
+      "bands": [
+        "B",
+        "Rc",
+        "SP2_V",
+        "SP2_g",
+        "V"
+      ]
+    },
+    {
+      "target": "IRAS22272+5435",
+      "n_epochs": 2930,
+      "n_bands": 5,
+      "baseline_days": 6186.106715535279,
+      "bands": [
+        "B",
+        "Rc",
+        "SP2_V",
+        "SP2_g",
+        "V"
+      ]
+    },
+    {
+      "target": "IRAS23304+6147",
+      "n_epochs": 1257,
+      "n_bands": 4,
+      "baseline_days": 5816.11648402689,
+      "bands": [
+        "Rc",
+        "SP2_V",
+        "SP2_g",
+        "V"
+      ]
+    },
+    {
+      "target": "IRASZ02229+6208",
+      "n_epochs": 301,
+      "n_bands": 2,
+      "baseline_days": 3041.8749561677687,
+      "bands": [
+        "Rc",
+        "V"
+      ]
+    }
+  ],
+  "ztf_multiband": [
+    {
+      "target": "IRAS04296+3429",
+      "bands": [
+        "zg",
+        "zr"
+      ],
+      "baseline_days": 2752.241776274983,
+      "n_epochs": 1161
+    },
+    {
+      "target": "IRAS20000+3239",
+      "bands": [
+        "zg"
+      ],
+      "baseline_days": 1892.7699684132822,
+      "n_epochs": 55
+    },
+    {
+      "target": "IRAS21289+5815",
+      "bands": [
+        "zg",
+        "zi",
+        "zr"
+      ],
+      "baseline_days": 2760.85133365402,
+      "n_epochs": 1881
+    }
+  ],
+  "tess_summary": [
+    {
+      "target": "BD+13_2491",
+      "n_rows": 4648,
+      "n_sectors": 2,
+      "crowdsap_pass_rows": 0,
+      "crowdsap_min": null
+    },
+    {
+      "target": "IRAS01005+7910",
+      "n_rows": 92762,
+      "n_sectors": 8,
+      "crowdsap_pass_rows": 0,
+      "crowdsap_min": null
+    },
+    {
+      "target": "IRAS07171+1823",
+      "n_rows": 6717,
+      "n_sectors": 2,
+      "crowdsap_pass_rows": 0,
+      "crowdsap_min": null
+    },
+    {
+      "target": "IRAS16594-4656",
+      "n_rows": 13443,
+      "n_sectors": 2,
+      "crowdsap_pass_rows": 0,
+      "crowdsap_min": null
+    },
+    {
+      "target": "IRAS19336-0400",
+      "n_rows": 14182,
+      "n_sectors": 2,
+      "crowdsap_pass_rows": 0,
+      "crowdsap_min": null
+    },
+    {
+      "target": "IRAS22023+5249",
+      "n_rows": 2251,
+      "n_sectors": 2,
+      "crowdsap_pass_rows": 0,
+      "crowdsap_min": null
+    },
+    {
+      "target": "IRAS22495+5134",
+      "n_rows": 2251,
+      "n_sectors": 2,
+      "crowdsap_pass_rows": 0,
+      "crowdsap_min": null
+    }
+  ],
+  "notes": [
+    "Papers VIII and X VizieR identifiers returned catalog-not-found; no rows were invented.",
+    "Hillwig Table 2 parsed from arXiv HTML Table 2; 119 data rows.",
+    "Castro-Ginard HEALPix5 RUWE table not available at requested VizieR id; flag set False with null provenance.",
+    "No detrending, sigma clipping, band-mean subtraction, dynesty, celerite2, WWZ, or injection recovery ran locally.",
+    "The current package uses cached raw TESS FITS products, yielding 7 hot targets rather than the requested 15-25 expansion.",
+    "QLP FFI products did not publish flux-error or CROWDSAP columns; those fields are retained as null rather than imputed."
+  ]
+}

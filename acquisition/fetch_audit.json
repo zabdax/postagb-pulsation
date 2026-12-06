@@ -1,0 +1,92 @@
+[
+  {
+    "source": "hrivnak7",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/901/9/table1&-out.max=unlimited",
+    "status": 200,
+    "bytes": 3869,
+    "rows": 5,
+    "note": "columns=18",
+    "fetched_utc": "2026-12-02T14:05:09.600946+00:00"
+  },
+  {
+    "source": "hrivnak9",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/939/32/table1&-out.max=unlimited",
+    "status": 200,
+    "bytes": 4850,
+    "rows": 12,
+    "note": "columns=16",
+    "fetched_utc": "2026-12-02T14:05:18.689000+00:00"
+  },
+  {
+    "source": "hrivnak8",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/161/276&-out.max=unlimited",
+    "status": 200,
+    "bytes": 706,
+    "rows": 0,
+    "note": "#INFO\tError=Table or Catalog not found: J/AJ/161/276\t",
+    "fetched_utc": "2026-12-02T14:05:25.377559+00:00"
+  },
+  {
+    "source": "hrivnak10",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/168/172&-out.max=unlimited",
+    "status": 200,
+    "bytes": 706,
+    "rows": 0,
+    "note": "#INFO\tError=Table or Catalog not found: J/AJ/168/172\t",
+    "fetched_utc": "2026-12-02T14:05:29.099942+00:00"
+  },
+  {
+    "source": "oudmaijer",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/MNRAS/516/L61/post-agb&-out.max=unlimited",
+    "status": 200,
+    "bytes": 51261,
+    "rows": 249,
+    "note": "columns=17",
+    "fetched_utc": "2026-12-02T14:05:35.747659+00:00"
+  },
+  {
+    "source": "gonzalez",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/688/A209/tablea1&-out.max=unlimited",
+    "status": 200,
+    "bytes": 22327,
+    "rows": 157,
+    "note": "columns=11",
+    "fetched_utc": "2026-12-02T14:05:37.563866+00:00"
+  },
+  {
+    "source": "kluska",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/658/A36/table1&-out.max=unlimited",
+    "status": 200,
+    "bytes": 17160,
+    "rows": 85,
+    "note": "columns=19",
+    "fetched_utc": "2026-12-02T14:05:41.288999+00:00"
+  },
+  {
+    "source": "torun",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/469/799/catalog&-out.max=unlimited",
+    "status": 200,
+    "bytes": 49486,
+    "rows": 326,
+    "note": "columns=12",
+    "fetched_utc": "2026-12-02T14:05:49.096554+00:00"
+  },
+  {
+    "source": "ruwe_healpix5",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/688/A1/table1&-out.max=unlimited",
+    "status": 200,
+    "bytes": 720,
+    "rows": 0,
+    "note": "#INFO\tError=Table or Catalog not found: J/A+A/688/A1/table1\t",
+    "fetched_utc": "2026-12-02T14:05:51.638051+00:00"
+  },
+  {
+    "source": "hillwig_table2",
+    "url": "https://arxiv.org/html/2609.17830v1",
+    "status": 200,
+    "bytes": 15292,
+    "rows": 119,
+    "note": "Parsed from HTML Table 2, caption absent in markup",
+    "fetched_utc": "2026-12-02T14:05:51.638928+00:00"
+  }
+]

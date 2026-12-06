@@ -1,0 +1,138 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T14:05:41 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T14:05:41	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/658/A36/table1&-out.max=unlimited	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36580036
+#Name: J/A+A/658/A36
+#Title: Transition disks around evolved stars (Kluska+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/658/a36	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/658/a36	    IVOID of underlying data collection
+#INFO	creator=Kluska J.	    First author or institution
+#INFO	cites=bibcode:2022A&A...658A..36K	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/658/A36	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36580036	    Dataset identifier that can be used for citation
+#INFO	publication_date=2022-08-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_658_A36_table1:
+#Name: J/A+A/658/A36/table1
+#Title: Full list of Galactic sources
+#Column	IRAS	(A15)	IRAS name of the target	[ucd=meta.id;meta.main]
+#Column	Name	(a19)	Alternative name(s) of the target	[ucd=meta.id]
+#Column	RAJ2000	(A14)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A14)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Cat	(a13)	Category as defined in the paper (1)	[ucd=meta.code]
+#Column	H-Ks	(F5.2)	H-Ks color	[ucd=phot.color;em.IR.H;em.IR.K]
+#Column	e_H-Ks	(F5.2)	? Error on the H-Ks color	[ucd=stat.error;phot.color;em.IR.H]
+#Column	W1-W3	(F5.2)	? W1-W3 color	[ucd=phot.color;em.IR;em.IR]
+#Column	e_W1-W3	(F5.2)	? Error on the W1-W3 color	[ucd=stat.error]
+#Column	Teff	(I5)	Effective temperature of the star	[ucd=phys.temperature.effective]
+#Column	LIR	(I4)	Percentage of the infrared excess luminosity compared to the stellar luminosity	[ucd=phys.luminosity;em.IR]
+#Column	Porb	(F7.2)	? Orbital period of the binary	[ucd=time.period]
+#Column	ecc	(F5.2)	? Orbital eccentricity of the binary	[ucd=src.orbital.eccentricity]
+#Column	RVb	(A3)	[yes/no ] Does the target displays the RVb phenomenon [noyes]	[ucd=meta.note]
+#Column	[Fe/H]	(F4.1)	Iron to Hydrogen abundance normalised to Solar	[ucd=phys.abund.Fe]
+#Column	[Zn/Ti]	(F5.2)	? Zinc to Titanium abundance normalised to Solar	[ucd=phys.abund]
+#Column	TTurnOff	(I4)	? Turn off temperature of the depletion pattern of refractory elements	[ucd=phys.temperature]
+#Column	Ref	(A1)	Reference used to compile the data (2)	[ucd=meta.ref;instr.setup]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+IRAS	Name	RAJ2000	DEJ2000	Cat	H-Ks	e_H-Ks	W1-W3	e_W1-W3	Teff	LIR	Porb	ecc	RVb	[Fe/H]	[Zn/Ti]	TTurnOff	Ref	SimbadName
+ 	 	"h:m:s"	"d:m:s"	 	mag	mag	mag	mag	K	%	d	 	 	[Sun]	[Sun]	K	 	
+---------------	-------------------	--------------	--------------	-------------	-----	-----	-----	-----	-----	----	-------	-----	---	----	-----	----	-	---------------
+IRAS01427+4633 	BD+46.442          	01 45 47.03000	+46 49 00.9700	Cat. 1       	 0.46	 0.07	 2.83	 0.05	 6250	  16	 140.82	 0.00	no 	-0.7	-0.20	    	h	BD +46 442
+IRAS04166+5719 	TW Cam             	04 20 48.10000	+57 26 26.0000	Cat. 1       	 0.57	 0.05	 3.01	 0.08	 4800	  46	 662.20	 0.25	yes	-0.5	 0.30	1100	a	TW Cam
+IRAS04440+2605 	RV Tau             	04 47 06.80000	+26 10 44.0000	Cat. 1       	 0.61	 0.03	 3.67	 0.09	 4500	  39	1198.00	     	yes	-0.4	 0.50	1100	a	RV Tau
+IRAS06160-1701 	UY CMa             	06 18 16.36700	-17 02 34.7200	Cat. 1       	 0.59	 0.06	 3.84	 0.04	 5500	  69	       	     	no 	 0.0	 1.80	1000	a	UY CMa
+               	EZ Gem             	06 46 04.47000	+13 05 02.4000	Cat. 1       	 0.77	     	 2.43	 0.03	 6555	  53	       	     	no 	 0.0	     	    	b	EZ Gem
+IRAS06489-0118 	SZ Mon             	06 51 27.83620	-01 22 16.0180	Cat. 1       	 0.55	 0.07	 3.05	 0.04	 4700	  38	       	     	no 	-0.4	 0.80	1500	b	SZ Mon
+IRAS07008+1050 	HD52961            	07 03 39.63140	+10 46 13.0670	Cat. 1       	 0.45	 0.04	 2.13	 0.08	 6000	  16	1288.60	 0.23	yes	-4.8	 3.00	1100	a	HD 52961
+IRAS07140-2321 	SAO173329          	07 16 08.27100	-23 27 01.6100	Cat. 1       	 0.56	 0.04	 3.64	 0.04	 7000	  33	 115.90	 0.00	no 	-0.8	-0.10	    	a	SAO 173329
+IRAS08005-2356 	V510 Pup           	08 00 32.63000	-23 56 15.0000	Cat. 1       	 1.01	 0.04	 3.66	 0.09	 7000	  67	2654.00	 0.36	no 	-1.0	     	    	m	V510 Pup
+IRAS08544-4431 	V390 Vel           	08 56 14.18200	-44 43 10.7300	Cat. 1       	 0.97	 0.25	 3.14	 0.40	 7250	  29	 501.10	 0.20	no 	-0.5	 0.90	1200	a	V390 Vel
+IRAS09060-2807 	BZ Pyx             	09 08 10.10000	-28 19 10.0000	Cat. 1       	 0.99	 0.05	 2.91	 0.06	 6500	  74	 372.00	     	yes	-0.5	 0.20	    	a	BZ Pyx
+IRAS09144-4933 	                   	09 16 09.10000	-49 46 06.0000	Cat. 1       	 0.71	 0.04	 3.43	 0.08	 5750	  78	1762.00	 0.30	no 	-0.5	     	1400	a	IRAS 09144-4933
+IRAS09256-6324 	IW Car             	09 26 53.40000	-63 37 48.0000	Cat. 1       	 0.69	 0.26	 3.71	 0.20	 6700	  87	1449.00	     	yes	-1.0	 2.10	1100	a	IW Car
+IRAS09538-7622 	GP Cha             	09 53 58.50000	-76 36 53.0000	Cat. 1       	 0.80	 0.05	 3.00	 0.05	 5500	  95	       	     	yes	-0.5	 0.00	    	a	GP Cha
+IRAS10158-2844 	HR4049             	10 18 07.59030	-28 59 31.2010	Cat. 1       	 1.00	 0.30	 2.73	 0.12	 7500	  26	 430.60	 0.30	yes	-4.5	     	 800	a	HR 4049
+IRAS11000-6153 	HD95767            	11 02 04.31400	-62 09 42.8400	Cat. 1       	 0.82	 0.05	 3.36	 0.10	 7600	  84	1989.00	 0.25	yes	 0.1	     	    	a	HD 95767
+IRAS11118-5726 	GKCar              	11 14 01.30000	-57 43 09.0000	Cat. 1       	 0.49	 0.05	 4.06	 0.03	 5500	  64	       	     	no 	-1.3	 1.20	1000	a	GK Car
+IRAS11235-5921 	CN Cen             	11 25 47.87000	-59 37 55.9000	Cat. 1       	 0.43	 0.03	 3.29	 0.03	 5000	  45	       	     	no 	-1.0	     	    	b	CN Cen
+IRAS11385-5517 	HD101584           	11 40 58.80553	-55 34 25.8169	Cat. 1       	 1.12	 0.26	 3.53	 0.19	 7000	 135	       	     	no 	 0.0	     	    	j	HD 101584
+IRAS12185-4856 	SX Cen             	12 21 12.60000	-49 12 41.0000	Cat. 1       	 0.65	 0.04	 3.46	 0.06	 6000	  30	 564.30	 0.00	yes	-1.0	 1.50	1100	a	SX Cen
+IRAS12222-4652 	HD108015           	12 24 53.50100	-47 09 07.5100	Cat. 1       	 1.02	 0.05	 3.93	 0.09	 7000	 108	 906.30	 0.00	no 	-0.1	 0.10	    	a	HD 108015
+IRAS13085-6747 	PX Mus             	13 11 57.46000	-68 03 35.3000	Cat. 1       	 0.46	 0.03	 2.80	 0.03	 5000	  12	 770.00	     	yes	 0.0	     	    	b	PX Mus
+IRAS13258-8103 	                   	13 31 07.10000	-81 18 30.0000	Cat. 1       	 1.06	 0.03	 3.09	 0.04	 6000	 284	       	     	no 	 0.0	     	    	a	IRAS 13258-8103
+IRAS14524-6838 	EN TrA, HD131356   	14 57 00.68400	-68 50 22.8790	Cat. 1       	 0.63	 0.04	 3.57	 0.08	 6000	  78	1488.00	 0.32	no 	-0.5	 0.55	1300	a	EN TrA
+IRAS15469-5311 	                   	15 50 44.00000	-53 20 44.0000	Cat. 1       	 1.06	 0.05	 3.36	 0.09	 7500	  95	 390.20	 0.08	no 	 0.0	 1.80	1300	a	IRAS 15469-5311
+IRAS16230-3410 	                   	16 26 20.29000	-34 17 12.3000	Cat. 1       	 0.60	 0.05	 3.95	 0.04	 6250	  53	 649.80	 0.00	no 	-0.5	 1.00	1500	a	IRAS 16230-3410
+IRAS17038-4815 	                   	17 07 36.30000	-48 19 08.0000	Cat. 1       	 0.46	 0.04	 4.25	 0.06	 4750	  91	1394.00	 0.63	no 	-1.5	 0.70	1400	a	IRAS 17038-4815
+IRAS17111-1819 	HD155720           	17 14 03.07000	-18 22 39.5130	Cat. 1       	 0.36	 0.04	 3.36	 0.05	 4250	  19	 712.00	     	no 	-1.0	     	    	n	HD 155720
+IRAS17243-4348 	LR Sco             	17 27 56.10000	-43 50 48.0000	Cat. 1       	 0.79	 0.04	 3.40	 0.07	 6250	  79	 475.00	     	no 	 0.0	 0.80	1400	a	LR Sco
+IRAS17250-5951 	UY Ara             	17 29 28.94950	-59 54 02.0400	Cat. 1       	 0.53	 0.03	 3.55	 0.03	 5500	  52	       	     	no 	-1.0	 1.40	1000	b	UY Ara
+IRAS17279-1119 	HD 158616, V340 Sgr	17 30 46.92470	-11 22 08.2830	Cat. 1       	 0.69	 0.05	 2.50	 0.06	 7400	  29	 363.30	 0.00	no 	-0.7	 0.00	    	b	HD  158616
+IRAS17534+2603 	89 Her             	17 55 25.18890	+26 02 59.9660	Cat. 1       	 0.61	 0.28	 3.06	     	 6500	  42	 289.10	 0.29	no 	 0.0	 0.60	1500	a	89 Her
+IRAS17530-3348 	AI Sco             	17 56 18.50000	-33 48 47.0000	Cat. 1       	 0.61	 0.04	 3.10	 0.08	 5000	  60	 977.00	     	yes	 0.0	 0.30	1100	a	AI Sco
+IRAS18123+0511 	                   	18 14 49.40000	+05 12 55.0000	Cat. 1       	 0.64	 0.04	 3.77	 0.07	 5000	 117	       	     	no 	 0.0	     	    	a	IRAS 18123+0511
+IRAS18548-0552 	BZ Sct             	18 57 33.42000	-05 47 55.7000	Cat. 1       	 0.48	 0.03	 4.42	 0.03	 6250	  63	       	     	no 	-0.8	 1.30	1000	k	BZ Sct
+IRAS19135+3937 	                   	19 15 12.50000	+39 42 51.0000	Cat. 1       	 0.56	 0.03	 3.16	 0.04	 6000	  28	 126.97	 0.13	no 	-0.5	 0.50	1500	l	IRAS 19135+3937
+IRAS19157-0247 	V1801 Aql          	19 18 22.50000	-02 42 09.0000	Cat. 1       	 1.07	 0.04	 3.61	 0.07	 7750	  86	 119.80	 0.34	no 	 0.0	     	1500	a	IRAS 19157-0247
+IRAS19199+3950 	HP Lyr             	19 21 39.07000	+39 56 08.1000	Cat. 1       	 0.64	 0.03	 3.77	 0.05	 6300	  91	1818.00	 0.20	no 	-1.0	 2.60	1300	i	HP Lyr
+IRAS19370+0829 	EZ Aql             	19 39 29.67600	+08 36 27.9400	Cat. 1       	 0.62	 0.03	 3.02	 0.03	 5500	  25	       	     	no 	-1.0	     	    	b	EZ Aql
+IRAS19410+3733 	HD186438           	19 42 52.92000	+37 40 41.4600	Cat. 1       	 0.33	 0.02	 3.12	 0.06	 6500	  23	       	     	no 	-1.0	     	    	b	HD 186438
+IRAS19587+3928 	GK Cyg             	20 00 34.48000	+39 36 35.7000	Cat. 1       	 0.33	 0.03	 2.96	 0.03	 5250	  25	       	     	no 	 0.0	     	    	b	GK Cyg
+IRAS19580-3038 	V1711 Sgr          	20 01 07.98320	-30 30 38.8770	Cat. 1       	 0.49	 0.06	 3.44	 0.03	 5000	  51	       	     	no 	-1.2	     	    	b	V1711 Sgr
+IRAS20094+3721 	                   	20 11 16.81400	+37 30 52.0400	Cat. 1       	 0.37	 0.03	 3.53	 0.04	 5750	  16	       	     	no 	 0.0	     	    	n	IRAS 20094+3721
+IRAS20117+1634 	R_Sge              	20 14 03.80000	+16 43 35.0000	Cat. 1       	 0.67	 0.03	 3.27	 0.10	 5750	  92	       	     	no 	-0.5	 1.10	1200	a	R Sge
+IRAS20131+2554 	V*EF_Vul           	20 15 18.60000	+26 03 37.9400	Cat. 1       	 0.38	 0.06	 3.35	 0.03	 4250	  35	       	     	no 	 0.0	     	    	n	V* EF Vul
+IRAS20343+2625 	V Vul              	20 36 31.80000	+26 36 17.0000	Cat. 1       	 0.57	 0.06	 2.75	 0.08	 5250	  24	       	     	no 	 0.0	-0.10	    	a	V Vul
+IRAS20401+2550 	HD 340949          	20 42 20.66800	+26 01 22.3600	Cat. 1       	 0.34	 0.03	 2.44	 0.11	 5000	  18	       	     	no 	 0.0	     	    	n	HD  340949
+IRAS22223+5556 	BT Lac             	22 24 13.77000	+56 11 33.3000	Cat. 1       	 0.64	 0.04	 3.33	 0.03	 5250	  78	 650.00	     	yes	 0.0	 0.50	1400	b	BT Lac
+IRAS22327-1731 	HD213985           	22 35 27.52590	+39 56 08.1000	Cat. 1       	 0.89	 0.05	 3.18	 0.07	 8250	  45	 259.60	 0.21	yes	-1.0	     	1000	a	HD 213985
+IRAS05208-2035 	                   	05 22 59.42300	-20 32 53.0300	Cat. 3       	 0.25	 0.05	 4.38	 0.05	 4000	  39	 234.38	 0.00	no 	 0.0	     	    	a	IRAS 05208-2035
+IRAS06072+0953 	CT Ori             	06 09 57.99060	+09 52 31.8690	Cat. 3       	 0.26	 0.05	 4.18	 0.05	 5500	  55	       	     	no 	-2.0	 1.90	1200	a	CT Ori
+IRAS06165+3158 	                   	06 19 50.62500	+31 56 58.1600	Cat. 3       	 0.08	 0.03	 3.85	 0.04	 6555	   8	 262.60	 0.00	no 	 0.0	 0.00	    	b	IRAS 06165+3158
+IRAS06452-3456 	                   	06 47 00.50000	-34 59 53.0000	Cat. 3       	 0.29	 0.04	 2.70	 0.06	 6000	  11	 215.40	 0.00	no 	 0.0	     	    	i	IRAS 06452-3456
+IRAS07284-0940 	U Mon              	07 30 47.50000	-09 46 37.0000	Cat. 3       	 0.18	 0.32	 4.04	 0.32	 5000	  23	2550.00	 0.25	yes	-0.8	 0.00	    	a	U Mon
+IRAS07331+0021 	AI CMi             	07 35 41.15000	+00 14 58.0000	Cat. 3       	 0.28	 0.03	 3.80	 0.09	 6000	  21	       	     	no 	 0.0	     	    	e	AI CMi
+IRAS16278-5526 	GZ Nor             	16 31 53.20000	-55 33 08.0000	Cat. 3       	 0.21	 0.03	 3.56	 0.03	 4750	  22	       	     	no 	-2.0	 0.80	 800	c	GZ Nor
+IRAS19163+2745 	EP Lyr             	19 18 19.50000	+27 51 03.2000	Cat. 3       	 0.02	 0.04	 2.71	 0.03	 7000	   2	1151.00	 0.39	yes	-1.5	 1.30	 800	a	EP Lyr
+IRAS21216+1803 	AU Peg             	21 24 00.24390	+18 16 43.7780	Cat. 3       	 0.26	 0.03	 3.08	 0.05	 5750	  19	  53.00	     	no 	-0.2	     	    	n	AU Peg
+IRAS22251+5406 	                   	22 27 05.12000	+54 21 29.1600	Cat. 3       	 0.10	 0.05	 3.76	 0.04	 6125	  17	       	     	no 	 0.0	     	    	n	IRAS 22251+5406
+IRAS06034+1354 	DY Ori             	06 06 14.91000	+13 54 19.1000	Cat. 2       	 0.23	 0.02	 5.10	 0.05	 6000	  55	1248.00	 0.22	no 	-2.0	 2.10	1000	a	DY Ori
+IRAS06472-3713 	ST Pup             	06 48 56.41310	-37 16 33.3320	Cat. 2       	 0.16	 0.06	 5.30	 0.03	 5750	  72	 417.40	 0.00	no 	-1.5	 2.10	 800	a	ST Pup
+IRAS11472-0800 	AF Crt             	11 49 48.50000	-08 17 21.0000	Cat. 2       	 0.41	 0.03	 6.40	 0.02	 5750	 183	       	     	no 	-2.5	 3.40	1000	a	AF Crt
+IRAS12067-4508 	RU Cen             	12 09 23.70000	-45 25 35.0000	Cat. 2       	 0.24	 0.05	 4.95	 0.05	 6000	  40	1489.00	 0.62	no 	-2.0	 1.00	 800	a	RU Cen
+IRAS17233-4330 	V1504 Sco          	17 26 57.50000	-43 33 13.0000	Cat. 2       	 1.18	 0.04	 5.19	 0.03	 6250	 469	 735.00	     	yes	-1.0	 1.40	1000	a	IRAS 17233-4330
+IRAS18281+2149 	AC Her             	18 30 16.20000	+21 52 00.0000	Cat. 2       	 0.20	 0.02	 5.41	 0.08	 5500	  21	1188.90	 0.00	no 	-1.5	 1.00	1200	a	AC Her
+IRAS18564-0814 	AD Aql             	18 59 08.10000	-08 10 14.0000	Cat. 2       	 0.08	 0.03	 5.07	 0.03	 6300	  51	       	     	no 	-2.1	 2.50	1000	a	AD Aql
+IRAS06054+2237 	SS Gem             	06 08 35.10840	+22 37 01.9370	Cat. 4       	 0.12	 0.04	 0.83	 0.05	 5400	   1	       	     	no 	-1.0	 2.00	1100	b	SS Gem
+IRAS06338+5333 	HD46703            	06 37 52.42000	+53 31 01.9570	Cat. 4       	 0.05	 0.02	 2.25	 0.03	 6250	   2	 597.40	 0.30	no 	-1.5	 0.90	 800	a	HD 46703
+IRAS13110-5425 	HD114855           	13 14 08.26000	-54 41 34.6300	Cat. 4       	 0.11	 0.05	 0.38	 0.07	 6000	   2	       	     	no 	 0.0	     	    	g	HD 114855
+IRASF15240+1452	HD137569           	15 26 20.81000	+14 41 36.3300	Cat. 4       	 0.04	 0.02	 0.17	 0.03	12000	   0	 530.00	     	no 	-3.0	     	    	d	HD 137569
+IRAS16399-6247 	CPD-62 5428        	16 44 35.37000	-62 53 26.0000	Cat. 4       	 0.06	 0.03	 1.08	 0.03	 7500	   6	       	     	no 	-1.0	     	    	g	CPD -62 5428
+               	CC Lyr             	18 33 57.41470	+31 38 24.1810	Cat. 4       	 0.17	 0.03	 1.87	 0.03	 6250	   3	       	     	no 	-3.5	     	1000	f	CC Lyr
+IRAS18448-0545 	R_Sct              	18 47 28.95000	-05 42 18.5400	Cat. 4       	 0.16	 0.37	 1.00	 0.31	 4500	   3	       	     	no 	-0.5	     	    	b	R Sct
+IRAS20160+2734 	AU Vul             	20 18 05.88600	+27 44 03.6900	Cat. 4       	 0.20	 0.05	 1.09	 0.06	 6000	   6	       	     	no 	 0.0	     	    	n	AU Vul
+               	BD+394926          	22 46 11.22730	+40 06 26.2940	Cat. 4       	 0.02	 0.02	 0.64	 0.03	 7500	   0	 871.70	     	no 	-2.9	 2.00	1000	a	BD +39 4926
+IRAS06108+2743 	SU Gem             	06 14 00.02270	+27 42 12.2180	Cat. 0       	 1.45	 0.04	 3.10	 0.08	 5750	 792	 690.00	     	yes	-0.7	 0.50	1400	a	SU Gem
+IRAS06176-1036 	HD 44179           	06 19 58.21600	-10 38 14.6910	Cat. 0       	 1.44	 0.25	 4.48	 0.28	 7500	1034	 317.60	 0.27	no 	-3.3	     	1000	a	HD  44179
+IRAS08011-3627 	AR Pup             	08 03 01.10000	-36 35 47.0000	Cat. 0       	 1.51	 0.05	 3.66	 0.40	 6000	 915	1250.00	     	yes	-1.0	     	1200	a	AR Pup
+IRAS15556-5444 	                   	15 59 32.10000	-54 53 18.0000	Cat. 0       	 1.16	 0.04	 3.94	 0.08	 6000	 265	       	     	no 	 0.0	     	    	a	IRAS 15556-5444
+IRAS18158-3445 	                   	18 19 13.60000	-34 44 32.0000	Cat. 0       	 1.27	 0.04	 3.19	 0.04	 6500	 262	       	     	no 	 0.0	     	    	a	IRAS 18158-3445
+IRAS19125+0343 	BD+03 3950         	19 15 01.18090	+03 48 42.7030	Cat. 0       	 1.29	 0.04	 3.38	 0.14	 7750	 133	 519.70	 0.24	yes	-0.5	 2.30	1400	a	BD +03 3950
+IRAS19472+4254 	DF Cyg             	19 48 53.94230	+43 02 14.5290	Cat. 0       	 1.16	 0.02	 2.90	 0.04	 4800	  51	 784.00	     	yes	 0.0	-0.70	    	b	DF Cyg
+IRAS19548+1951 	RS Sge             	19 57 06.38000	+19 59 43.7000	Cat. 0       	 1.35	 0.04	 2.85	 0.05	 6000	 308	       	     	yes	 0.0	     	    	b	RS Sge
+IRAS20056+1834 	QY Sge             	20 07 54.80000	+18 42 57.0000	Cat. 0       	 1.36	 0.04	 4.43	 0.07	 5850	 574	       	     	no 	-0.4	 1.20	1500	a	QY Sge
+IRAS10456-5712 	HD93662            	10 47 38.39650	-57 28 02.6790	Uncategorized	 0.35	 0.30	     	     	 4250	  44	 572.00	     	no 	 0.0	     	    	 	HD 93662
+
