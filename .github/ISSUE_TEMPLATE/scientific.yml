@@ -1,0 +1,18 @@
+name: Scientific or numerical check
+description: Question or verification note on methodology, priors, frozen data, or summary CSV values.
+labels: ["science"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: File path, value key, or pipeline stage
+      description: Key in docs/NUMBERS.md, CSV in results/summary_tables/, or script/pipeline path.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Expected value/behavior, calculation used, and environment details.
+    validations:
+      required: true

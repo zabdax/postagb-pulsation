@@ -1,0 +1,30 @@
+name: verify
+
+# Level 0 + Level 1 of docs/REPRODUCING.md plus likelihood/value parity tests:
+# checksums of the frozen data, pipeline and results, byte-identical
+# regeneration of every verified summary CSV and value ledger, and the
+# dense-Cholesky and summary-value pytest suite. Never refits a model.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproducibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -q numpy pandas pyarrow scipy matplotlib celerite2 dynesty pytest
+      - name: Checksums, summary tables, verified values and number ledger
+        run: python scripts/check_reproducibility.py
+      - name: Likelihood math, v3.8 models and value parity tests
+        run: pytest -v
