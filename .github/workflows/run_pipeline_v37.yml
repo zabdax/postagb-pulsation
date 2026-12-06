@@ -67,7 +67,7 @@ jobs:
           python-version: "3.11"
       - name: Install cool stack
         run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy celerite2 dynesty
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: prepared-state
           path: q1_postagb_output/prepared/
@@ -97,7 +97,7 @@ jobs:
           python-version: "3.11"
       - name: Install calib stack
         run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy celerite2 dynesty
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: prepared-state
           path: q1_postagb_output/prepared/
@@ -122,7 +122,7 @@ jobs:
           python-version: "3.11"
       - name: Install TESS stack
         run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy astroquery lightkurve
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: prepared-state
           path: q1_postagb_output/prepared/
@@ -147,19 +147,19 @@ jobs:
           python-version: "3.11"
       - name: Install assemble stack
         run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: prepared-state
           path: q1_postagb_output/prepared/
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: cool-shard-*
           path: q1_postagb_output/checkpoints/
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: calib-w*
           path: q1_postagb_output/results/
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: tess-results
           path: q1_postagb_output/results/
