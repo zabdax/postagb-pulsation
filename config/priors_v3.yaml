@@ -1,0 +1,132 @@
+# config/priors_v3.yaml
+# FROZEN at Gate 0. Do not edit after inspecting population outputs.
+
+version: "3.0"
+frozen_at_gate: 0
+status: frozen_signed_off
+
+global_rules:
+  no_post_hoc_changes: true
+  programmatic_macros: "paper/macros.tex from src/05_adjudication.py"
+  zero_hardcoded_numbers_in_latex: true
+  nulls_are_results: true
+  q_interpretation: "model-comparison descriptor only; never a direct physical damping measurement"
+  gamma_ratio_interpretation: "model-comparison descriptor conditional on assumed driving model"
+  work_integrals: "spatial localization diagnostics only"
+
+resolution:
+  t_res_relation: "T_res = 2 Q P0 / pi"
+  required_baseline: "about 6.4 Q P0 for full resolution"
+  analytical_ceiling: "Q_res ~ 0.16 t_obs / P"
+  ceiling_status: "analytical prior; to be REPLACED by measured completeness curve from Run 0"
+  above_ceiling: "report as lower limit, never point measurement"
+
+models:
+  M0_stationary_single:
+    type: "sum of K sinusoids"
+    K: 1
+    period_prior: "log-uniform"
+    period_bounds_cool_days: [15, 250]
+    period_bounds_hot_days: [0.05, "min(100, T_base / 5)"]
+    role: "coherent single mode; separates M0 from M1 in H1"
+  M1_stationary_multimode:
+    type: "sum of K sinusoids"
+    K: [2, 3]
+    period_prior: "log-uniform, ordered P1 < P2"
+    period_bounds_cool_days: [15, 250]
+    period_bounds_hot_days: [0.05, "min(100, T_base / 5)"]
+    phase_lag_required_days: "pi/2 amplitude-phase synchrony"
+    note: "do NOT use double Lomb-Scargle as M1/M2 discriminant"
+  M2_finite_coherence_sho:
+    kernel: "celerite2 SHOTerm"
+    primary_parameterization: "inverse quality factor kappa = 1/Q in [0, 2]"
+    primary_prior: "Half-Normal(kappa; sigma_kappa = 0.5), truncated to [0, 2]"
+    parameterization_rationale: "kappa -> 0 nests the coherent limit smoothly; no artificial truncation wall at Q_res; permits recovery of injected Q in {15, 50, 200} and avoids falsely inflating Delta ln Z_M1-M2; damping-rate form also mitigates the Kyutoku 2026 likelihood-geometry bias"
+    anchor_source: "Foreman-Mackey et al. 2017 (Q=1/sqrt(2) Harvey limit); Bowman 2022 Q 0.18-2.15 median 0.48"
+    sensitivity_priors:
+      bounded_loguniform_Q: [0.3, "min(30, Q_res)"]
+      truncated_gaussian_lnQ: "ln Q ~ N(ln(1/sqrt(2)), sigma=1), truncated at Q_res"
+      role: "labeled sensitivity checks only; not used for primary evidence computation"
+    Q_res_application: "post-processing ONLY: flag unresolved posteriors as Q lower limits; NEVER truncate the sampling prior"
+    discarded_prior: "Q_max = 500 (no sourced provenance)"
+  M3_secular_drift:
+    model: "chirped sinusoid plus linear baseline term"
+    discarded_prior: "flat U(-5,+5) d/yr (thermal-pulse prior, 5+ orders above quiescent)"
+    quiescent_regime_dpyr: [1.0e-8, 6.0e-3]
+    thermal_pulse_regime_dpyr: [0.6, 5.0]
+    primary_prior: "symmetric signed log-uniform on |Pdot| in [1e-4, 5.0] d/yr (sign drawn +/- with equal weight)"
+    null_upper_limit_scan: "profile-likelihood 95% upper-limit scan down to 1e-5 d/yr for null detections"
+    discarded: "split regimes or signed-log on |Pdot|; gap between 6e-3 and 0.6 d/yr is closed by this continuous prior"
+    reality_statistic: "Lombard-Koen D_i = Delta(O-C)_i / (E_{i+1} - E_i) for short periods"
+    multi_mode_check: "Mackebrandt 2020 mode-inconsistent drifts"
+    default_verdict: NULL
+  M4_red_noise_null:
+    kernel_options: ["celerite2 Matern32Term", "celerite2 RealTerm (DRW)"]
+    forbidden: "Matérn-5/2 (not implemented in celerite2)"
+    timescale_bound: "observing window"
+
+injection_grids:
+  M2_Q: [5, 15, 50, 200]
+  M1_period_ratio: 1.05
+  M1_amplitude_ratios: [0.3, 0.5, 0.8]
+  M3_pdot_dpyr: [-0.2, -0.5, -1.5]
+  M3_quiescent_benchmarks: true
+  eddington_plakidis_epsilon_over_P: [0.002, 0.005, 0.0136, 0.020, 0.050]
+  class_mapping:
+    A5_F2_delta_sct_sx_phe: "<= 0.002 (Percy 2007)"
+    RV_Tau_SRd: "0.005-0.02 (Percy 2007)"
+    Mira: "0.01-0.05 (Percy 2007); classic 0.0136 from Turner 2009 proceedings"
+  realizations_per_star: 50
+  timestamps: "exact empirical timestamps and survey boundaries"
+
+calibration_targets:
+  evidence_roc: "Delta ln Z decision, not legacy pre-whitening false-doublet rate"
+  m1_false_positive_rate_max: 0.01
+  wwz_significance: "Monte Carlo on exact seasonal window; never white-noise F-distribution"
+  drift_floor: "99th percentile spurious |Pdot| per target from random-walk injection"
+  legacy_period_recovery_tolerance: 0.02
+  ml_saturated_scatter_max_mag: 0.05
+
+adjudication_gates:
+  H1_doublets:
+    require_beating_gate: "T_base >= 2.5 T_beat (applies to M1_pass)"
+    resolution_gate_scope: "T_base >= 6.4 Q_95% P0 applies ONLY to certifying a resolved finite-Q M2_pass; it must NOT block an M1_pass that clears the beating gate, calibrated Delta ln Z, pi/2 lag and two non-crossing WWZ ridges"
+    otherwise: "INCONCLUSIVE / LOWER_LIMIT on Q"
+    M1_pass: "Delta ln Z calibrated AND pi/2 amplitude-phase lag AND two persistent non-crossing WWZ ridges AND T_base >= 2.5 T_beat"
+    M2_pass: "Delta ln Z calibrated AND resolved posterior with Q_95% <= T_base/(6.4 P0); otherwise emit LOWER_LIMIT on Q"
+    trend_reporting: "Q(Teff) pooled and stratified by sed_class; stratified primary"
+  H2_population_split:
+    regression: "log P = alpha + beta log L + gamma log Teff"
+    stratify_by: [sed_class, rv_tau_flag, ruwe_tier, luminosity_cut]
+    luminosity_cuts_lsun: [1000, 2500]
+    report_sample_loss: true
+  H3_drift:
+    default: NULL
+    pass_conditions:
+      - "Delta ln Z_M3-M2 >= calibrated threshold"
+      - "Pdot < 0 at >= 3 sigma"
+      - "|Pdot| above 99th-percentile injected floor"
+      - "Lombard-Koen where relevant"
+      - "consistent drift signs across independent modes"
+    otherwise: "95% upper limits vs Miller Bertolami 2016"
+  H4_hot_tess:
+    default: "contested null"
+    search_period_max_days: 100
+    detection_conditions:
+      - "period stable across >= 2 TESS sectors"
+      - "Delta ln Z_(M1 or M2)-M4 >= calibrated threshold"
+      - "(Q_5% >= 15) OR (Q_lower_limit >= 10)"
+    deliverable: "upper limit on coherent pulsator fraction"
+
+manuscript:
+  class: aastex701
+  invalid_class_options: [arxiv]
+  valid_class_options: [preprint, linenumbers, twocolumn]
+  abstract_max_words_main: 250
+  abstract_max_words_rnaas: 150
+  uat_concepts_max: 6
+  uat_id_source: "astrothesaurus.org concept-select or UAT.rdf; never invent IDs"
+  bibliography: "author-year natbib with aasjournalv7.bst and real .bib"
+  numeric_manual_thebibliography: "reproducible but not AAS compliant"
+  em_dashes: 0
+  tables_over_200_rows: MRT

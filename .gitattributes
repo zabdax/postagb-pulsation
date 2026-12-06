@@ -1,0 +1,24 @@
+# Source and prose: normalise to LF everywhere so SHA-256 manifests are
+# identical on Windows, macOS and Linux checkouts.
+*.py    text eol=lf
+*.md    text eol=lf
+*.tex   text eol=lf
+*.bib   text eol=lf
+*.bst   text eol=lf
+*.cls   text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.svg   text eol=lf
+*.cff   text eol=lf
+*.txt   text eol=lf
+*.sha256 text eol=lf
+SHA256SUMS text eol=lf
+
+# Frozen data and results: byte-exact, never converted (checksummed).
+data/**     -text
+results/**  -text
+acquisition/raw_fetches/** -text
+*.parquet   binary
+*.pdf       binary
+*.png       binary
+*.gif       binary

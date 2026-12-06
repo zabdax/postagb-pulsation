@@ -1,0 +1,142 @@
+# config/cuts_v3.yaml
+# FROZEN at Gate 0. Do not edit after inspecting population outputs.
+# All thresholds below are preregistered project rules unless a source is named.
+
+version: "3.0"
+frozen_at_gate: 0
+status: frozen_signed_off
+
+seed_catalogs:
+  torun:
+    reference: "Szczerba et al. 2007, 2012"
+    role: seed_merge
+  oudmaijer_2022:
+    reference: "Oudmaijer, Jones & Vioque 2022, MNRASL 516, L61, arXiv:2208.02832"
+    expected_objects: 185
+    expected_underluminous: 53
+    luminosity_threshold_lsun: 1000
+  gonzalez_santamaria_2024:
+    reference: "Gonzalez-Santamaria et al. 2024, A&A 688, A209, arXiv:2406.07196"
+    initial_candidates: 146
+    removed_too_hot_or_uncertain_id: 28
+    astrometric_subset: 118
+    confirmed: 69
+    note: "118 is not 'reliable astrometry'; it follows Teff and identification cuts."
+  kluska_2022:
+    reference: "Kluska et al. 2022, A&A, arXiv:2201.13155"
+    expected_objects: 85
+    class: "post-AGB binaries with circumbinary discs"
+  hrivnak_benchmarks:
+    reference: "Papers I-X"
+    role: mandatory_calibration_anchors
+  hillwig_2026:
+    reference: "Hillwig, Hrivnak & Jones 2026, arXiv:2609.17830v1"
+    retained_post_agb_objects: 119
+    table_2: "spectral types, Teff, L, R used as PPN-core proxies"
+    status: preprint_not_peer_reviewed
+
+astrometry:
+  parallax_zero_point: gaiadr3_zeropoint
+  distances: "Bailer-Jones geometric/photogeometric"
+  exclude_l_gt_lsun: 30000
+  exclude_r_gt_rsun: 200
+  ruwe_fixed:
+    gold:
+      ruwe_lt: 1.4
+      parallax_snr_ge: 5
+    silver:
+      ruwe_min: 1.4
+      ruwe_max: 2.5
+      confirmation: "spectroscopic log g or literature distance"
+    exclude_low_l: "RUWE > 2.5 unless independently confirmed"
+    provenance: "protocol-internal design choice, not a published standard"
+  ruwe_sky_varying:
+    reference: "Castro-Ginard et al. 2024, A&A 688, A1, arXiv:2404.14127"
+    healpix_level: 5
+    comparison_counts: {sky_varying: 74785, fixed_1p4: 55754, fixed_1p25: 70848}
+    note: "Sky-varying sample is ~34% larger; fixed cut misses ~25% of that sample."
+  ruwe_interpretation: "positive binary indicator only; never proof of singleness"
+
+luminosity:
+  method_priority: "Wesenheit PLC over single-epoch SED for pulsators"
+  wesenheit_index: "WI = V - 2.55 (V-I)"
+  plc_equation: "M_bol,WI = -3.59 log P0 + 18.79 - mu + BC + 2.55 (V-I)_0"
+  mu_lmc: 18.49
+  coefficient_source: "Mohorian 2025 PhD thesis, arXiv:2510.21070"
+  method_source: "Manick et al. 2018, A&A 618, A21 (WI form only; different PLC fits)"
+  ambiguous_band_lsun: [1000, 2500]
+  ambiguity_resolution_requirement_lsun: 500
+  report_class_stability_under_both_cuts: true
+
+stratification_axes:
+  - name: sed_class
+    values: [disc, shell, non_infrared]
+  - name: rv_tau_flag
+    values: [RV_Tau, non_RV_Tau]
+  - name: period_regime
+    separators_days: [4, 20]
+    values: [short, intermediate, long]
+    provenance: "Bono et al. 2020; Yacob et al. 2022 empirical period minima"
+  - name: baseline_metrics
+    fields: [baseline_years, baseline_cycles]
+  - name: ruwe_tier
+    fields: [fixed_Gold_Silver_Exclude_L, healpix5_binary_flag]
+  - name: teff_regime
+    tiers:
+      Tier_A_cool_post_agb: "4500 <= Teff <= 8500 K and L >= 2500 Lsun"
+      Transition: "4500 <= Teff <= 8500 K and 1000 < L < 2500 Lsun"
+      Tier_B_cool_post_rgb: "4500 <= Teff <= 8500 K and L <= 1000 Lsun"
+      Warm_A_Transition: "8500 < Teff < 10000 K"
+      Tier_C_hot: "Teff >= 10000 K"
+
+photometry_router:
+  bright_cool:
+    condition: "g < 11.8 mag"
+    streams: ["ASAS-SN v1.0 ML saturated photometry", "ASAS-3", "Hrivnak V,Rc legacy tables"]
+    mask: [ASAS-SN_SP2, ZTF]
+    ml_reference: "Winecki & Kochanek 2024, ApJ, arXiv:2404.15405; g 4-14.5, scatter 0.037 vs 0.22 mag"
+    ml_option_host: "ASAS-SN Sky Patrol v1.0, not SP2"
+  intermediate:
+    condition: "11.8 <= g < 13.0 mag"
+    streams: ["ASAS-SN SP2 V,g", "ATLAS forced photometry c,o"]
+    mask: [saturated_ZTF_epochs]
+  faint_north:
+    condition: "g >= 13.0 mag and dec > -28 deg"
+    streams: ["ZTF DR23/DR24 g,r,i", "ASAS-SN SP2", "ATLAS forced photometry"]
+    ztf_catflags: 0
+    ztf_cadence_days: 3
+    ztf_cadence_source: "Bellm et al. 2019, arXiv:1902.01932; Phase II is 2 days"
+    ztf_saturation_mag: [12.5, 13.2]
+    ztf_saturation_source: "ZTF Science Data System Explanatory Supplement"
+    dec_cut_note: "-28 deg is footprint shorthand; survey design cut is -31 deg for field centres"
+  faint_south:
+    condition: "g >= 13.0 mag and dec <= -28 deg"
+    streams: ["ASAS-SN SP2", "ATLAS forced photometry", "OGLE", "ASAS-3"]
+    note: "no ZTF coverage south of -28 deg; southern archival surveys supply the baseline"
+  hot_tier_c:
+    streams: ["TESS 2-min SPOC", "TESS FFI via lightkurve"]
+    crowdsap_min: 0.80
+    crowdsap_provenance: "published FFI target-selection heuristic, adopted as preregistered rule"
+
+qc:
+  timestamps: "BJD TDB"
+  timestamp_source: "Eastman et al. 2010, PASP 122, 935"
+  ztf_native_timestamps: "heliocentric MJD; conversion mandatory"
+  min_clean_epochs_per_stream: 80
+  min_baseline_periods: 5
+  epoch_rules_provenance: "preregistered project convention"
+  band_streams: "keep tagged by index b; never mean-subtract and concatenate"
+  crowding:
+    asas_sn_psf_fwhm_arcsec: 16
+    gaia_neighbour_flux_radius_arcsec: 8
+    note: "16 arcsec is PSF FWHM, not aperture radius"
+  slow_baseline_term:
+    activate_when_power_at_p_gt_days: 400
+    tau_long_min_days: 500
+
+stop_go:
+  gate_0: "sign-off required before any compute"
+  gate_1: "pilot diagnostics and 5 verification reports"
+  gate_2: "target counts across all 6 axes"
+  gate_3: "convergence ESS > 500 and locked calibration"
+  gate_4: "adjudication counts and zero-hardcoded-number audit"

@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------------
+# Manuscript & local-only material (never committed in the reproducibility repo)
+# ---------------------------------------------------------------------------
+/paper/
+/dist/
+/_local/
+q1_postagb_output/
+q1_postagb_deliverables.zip
+*.zip
+
+# ---------------------------------------------------------------------------
+# Re-downloadable archive caches written by acquisition/ scripts
+# ---------------------------------------------------------------------------
+acquisition/tess_fits/
+acquisition/cool_cache/
+acquisition/tess_fetch_audit.json
+acquisition/hillwig_gaia_coords.csv
+
+# ---------------------------------------------------------------------------
+# Pipeline / audit scratch directories and runtime logs
+# ---------------------------------------------------------------------------
+results/validation_v37_stress/_cloud_bundle/
+results/validation_v37_stress/_pipeline_cwd/
+results/validation_v37_stress/*.log
+results/test_artifacts_v37/
+results/validation_v38_final/_pipeline_cwd/
+
+# ---------------------------------------------------------------------------
+# Python / tooling / OS noise
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.err
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
