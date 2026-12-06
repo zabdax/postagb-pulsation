@@ -1,0 +1,11 @@
+# Q1 Pipeline v3.7 Run Audit Report
+- Cool targets fitted: 12 (min ESS = 1224.8, hit_maxcall = 0)
+- SED classes: {'shell': 11, 'unknown': 1}
+- H2 clean tiers (RUWE <= 2.5): {'Exclude_L': 5, 'Tier_A': 5, 'Tier_B': 1, 'Transition': 1}
+- Resolved finite-Q targets: 11 / 12
+- Oscillatory SHO beats M4 red noise (Delta ln Z >= 5): 6 / 12
+- SHO beats fair M1_AM comparator (Delta ln Z <= -5): 12 / 12
+- H3 secular drift detections clearing EP floor: 0 / 12
+- Calibrated 1% FP Delta ln Z_crit = 5.00 (empirical M2 P99 = -133.8, M1 TPR = 100.0%)
+- TESS hot targets analyzed: 18 (detections = 1)
+- ASAS-SN ML CSVs: none provided
