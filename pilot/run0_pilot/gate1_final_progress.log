@@ -1,0 +1,4 @@
+[2026-11-25 10:43:02] GATE1 FINAL GRID START nreal=1 nlive=100 workers=2
+[2026-11-25 10:43:02] ML CSVs present: 0 pending manual placement
+[2026-11-25 10:50:36] TARGET IRAS07134+1005 ERROR operands could not be broadcast together with shapes (331,) (92,) 
+[2026-11-25 10:52:34] TARGET IRAS22272+5435 ERROR operands could not be broadcast together with shapes (788,) (28,) 
