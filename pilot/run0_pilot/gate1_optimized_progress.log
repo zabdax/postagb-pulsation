@@ -1,0 +1,8 @@
+[2026-11-25 11:17:15] GATE1 OPTIMIZED START nreal=50 nlive=200 workers=8 maxepoch=2000
+[2026-11-25 11:17:15] ML CSVs: 0 pending manual placement
+[2026-11-25 11:17:16] DATA IRAS22272+5435 N=788 baseline=3680d bands=[np.str_('Rc'), np.str_('V')]
+[2026-11-25 11:17:16] DATA IRAS07134+1005 N=331 baseline=3400d bands=[np.str_('Rc'), np.str_('V')]
+[2026-11-25 11:17:16] DATA IRAS19500-1709 N=593 baseline=3677d bands=[np.str_('Rc'), np.str_('V')]
+[2026-11-25 11:17:16] DATA IRAS22223+4327 N=783 baseline=3680d bands=[np.str_('Rc'), np.str_('V')]
+[2026-11-25 11:17:16] DATA IRAS05341+0852 N=88 baseline=2977d bands=[np.str_('Rc'), np.str_('V')]
+[2026-11-25 11:17:33] DATA IRAS04296+3429 N=1161 baseline=2752d bands=['zg', 'zr']

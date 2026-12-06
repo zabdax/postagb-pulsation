@@ -1,0 +1,40 @@
+name: Reproduction problem
+description: A checksum, value-regeneration, or rerun verification check failed.
+labels: ["reproducibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please run `python scripts/check_reproducibility.py` and `pytest -v` first and include their complete output.
+  - type: dropdown
+    id: level
+    attributes:
+      label: Verification level
+      description: See docs/REPRODUCING.md.
+      options:
+        - "0. Checksums (scripts/checksums.py --check)"
+        - "1. Values & summary CSVs (scripts/check_reproducibility.py)"
+        - "2. Mathematical parity & clean-room refit (pytest / verify_reproducibility.py)"
+        - "3. Full pipeline rerun (pipeline/kaggle_q1_postagb_pipeline_v37.py)"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: Exact command and full output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, and versions of numpy, pandas, scipy, dynesty and celerite2.
+    validations:
+      required: true

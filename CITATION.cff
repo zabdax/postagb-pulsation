@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code, archival data bundle, or verification outputs, please
+  cite this repository.
+title: >-
+  postagb-pulsation: Code, Archival Data, and Reproducibility Package
+type: software
+version: 3.8.0
+date-released: 2026-12-06
+license: MIT
+repository-code: https://github.com/zabdax/postagb-pulsation
+authors:
+  - family-names: Shaad
+    given-names: Zubayer Hasan
+    orcid: https://orcid.org/0009-0002-2322-8553
+    affiliation: Government Tolaram College
+keywords:
+  - post-AGB stars
+  - stellar pulsation
+  - Gaussian processes
+  - nested sampling
+  - Bayesian model comparison
+  - TESS
+  - reproducibility

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reproduction guide
+    url: ../../blob/main/docs/REPRODUCING.md
+    about: Verification levels (checksums, values, clean-room refits, full rerun).
+  - name: Provenance of frozen inputs and outputs
+    url: ../../blob/main/docs/PROVENANCE.md
+    about: SHA-256 provenance from archival data to verified pipeline outputs.

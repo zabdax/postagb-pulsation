@@ -1,0 +1,8 @@
+=== MONITOR START 2026-11-25 11:11:54 ===
+00:00:00 | ckpt 1/6000 | models[M1=1] | [2026-11-25 11:10:07] DATA IRAS20000+3239 N=112 baseline=2000d bands=['zg', 'zr'] | workers=2
+00:05:00 | ckpt 2/6000 | models[M1=2] | [2026-11-25 11:13:10] DATA IRAS05341+0852 N=88 baseline=2977d bands=[np.str_('Rc'), np.str_('V')] | workers=0
+00:10:01 | ckpt 0/6000 | models[none] | [2026-11-25 11:17:33] DATA IRAS04296+3429 N=1161 baseline=2752d bands=['zg', 'zr'] | workers=0
+CRASHED | no worker process alive (2 consecutive checks) and no COMPLETE marker | last: [2026-11-25 11:17:33] DATA IRAS04296+3429 N=1161 baseline=2752d bands=['zg', 'zr']
+=== MONITOR END 2026-11-25 11:21:56 reason=CRASHED ===
+=== MONITOR START (v2, corrected worker filter) 2026-11-25 11:22:39 ===
+00:00:00 | ckpt 0/6000 | models[none] | [2026-11-25 11:17:33] DATA IRAS04296+3429 N=1161 baseline=2752d bands=['zg', 'zr'] | workers=2

@@ -1,0 +1,26 @@
+# Python >= 3.10. The authoritative v3.7 run used Python 3.11 on ubuntu-latest
+# (GitHub Actions run 47267449760, 2026-12-04) with unpinned latest releases;
+# the lower bounds below are the versions verified locally for the
+# verification scripts and tests.
+
+# Core numerics (all stages)
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+matplotlib>=3.9
+pyarrow>=16
+pyyaml>=6.0
+astropy>=6.0
+
+# Bayesian model ladder (pipeline --stage cool / calib)
+celerite2>=0.3
+dynesty>=2.1
+
+# Archive access (pipeline --stage prepare / tess, acquisition/)
+astroquery>=0.4.7
+lightkurve>=2.4
+requests>=2.31
+beautifulsoup4>=4.12
+
+# Test suite
+pytest>=8.0

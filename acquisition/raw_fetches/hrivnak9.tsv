@@ -1,0 +1,62 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T14:05:13 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T14:05:13	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/939/32/table1&-out.max=unlimited	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_19390032
+#Name: J/ApJ/939/32
+#Title: Photometric monitoring from 2008-2018 of 11 PPNe (Hrivnak+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/apj/939/32	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/939/32	    IVOID of underlying data collection
+#INFO	creator=Hrivnak B.J.	    First author or institution
+#INFO	cites=bibcode:2022ApJ...939...32H	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/939/32	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19390032	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_939_32_table1:
+#Name: J/ApJ/939/32/table1
+#Title: *List of C-rich protoplanetary nebulae (PPNs) observed
+#Column	Name	(A16)	IRAS identifier; except flagged	[ucd=meta.id;meta.main]
+#Column	f_Name	(A1)	Flag on Name (1)	[ucd=meta.code]
+#Column	2MASS	(A17)	2MASS identifier	[ucd=meta.id.cross]
+#Column	Gaia	(I19)	? Gaia identifier	[ucd=meta.id.cross]
+#Column	f_Gaia	(A1)	e: not included in the Gaia catalog	[ucd=meta.code]
+#Column	RAJ2000	(A10)	2MASS hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	2MASS degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F5.1)	[24/208.9] Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F5.1)	[-21/17.1] Galactic latitude	[ucd=pos.galactic.lat]
+#Column	Vmag	(F4.1)	[8.2/14.2] V magnitude (2)	[ucd=phot.mag;em.opt.V]
+#Column	B-V	(F4.1)	[0.5/2.8]? B-V color index (2)	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	SpT	(a10)	Spectral type	[ucd=src.spType]
+#Column	OName	(a21)	Other name(s)	[ucd=meta.id]
+#Column	Np	(I3)	Number of photometry measurements for this PPN (link to Table 3)	[ucd=meta.number]
+#Column	LC	(A2)	Interactive LC Plot	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+Name	f_Name	2MASS	Gaia	f_Gaia	RAJ2000	DEJ2000	GLON	GLAT	Vmag	B-V	SpT	OName	Np	LC	Simbad
+ 	 	 	 	 	"h:m:s"	"d:m:s"	deg	deg	mag	mag	 	 	 	 	
+----------------	-	-----------------	-------------------	-	----------	---------	-----	-----	----	----	----------	---------------------	---	--	------
+IRAS Z02229+6208	c	02264179+6221219 	 513671461473684352	 	02 26 41.8	+62 21 22	133.7	  1.5	12.1	 2.8	G8-K0 0-Ia	                     	156	LC	Simbad
+IRAS 04296+3429 	 	04325697+3436123 	 173086700992466688	 	04 32 57.0	+34 36 12	166.2	 -9.0	14.2	 2.0	G0 Ia     	                     	 93	LC	Simbad
+IRAS 05113+1347 	 	05140775+1350282 	3388902129107252992	 	05 14 07.8	+13 50 28	188.9	-14.3	12.4	 2.1	G8 Ia     	                     	 63	LC	Simbad
+IRAS 05341+0852 	 	05365506+0854087 	3334854780347915520	 	05 36 55.1	+08 54 09	196.2	-12.1	13.6	 1.8	G2 0-Ia   	                     	 47	LC	Simbad
+IRAS 07134+1005 	 	07161025+0959480 	3156171118495247360	 	07 16 10.3	+09 59 48	206.7	 10.0	 8.2	 0.9	F5 I      	HD 56126, CY CMi     	168	LC	Simbad
+IRAS 07430+1115 	 	07455139+1108196 	3151417586128916864	 	07 45 51.4	+11 08 19	208.9	 17.1	12.6	 1.9	G5 0-Ia   	                     	105	LC	Simbad
+IRAS 19500-1709 	 	19525269-1701503 	6871175064823382912	 	19 52 52.7	-17 01 50	 24.0	-21.0	 8.7	 0.5	F3 I      	HD 187885, V5122 Sgr 	302	LC	Simbad
+IRAS 20000+3239 	 	20015951+3247328 	2034134414507432064	 	20 01 59.5	+32 47 33	 69.7	  1.2	13.3	 2.7	G8 Ia     	                     	  0	LC	Simbad
+IRAS 22223+4327 	 	22243142+4343109 	1958757291756223104	 	22 24 31.4	+43 43 11	 96.8	-11.6	 9.7	 0.9	G0 Ia     	V448 Lac             	402	LC	Simbad
+IRAS 22272+5435 	 	J22291039+5451062	2006425553228658816	 	22 29 10.4	+54 51 06	103.3	 -2.5	 9.0	 2.0	G5 Ia     	HD 235858, V354 Lac  	405	LC	Simbad
+IRAS 23304+6147 	 	J23324479+6203491	2015785313459952128	 	23 32 44.8	+62 03 49	113.9	  0.6	13.1	 2.3	G2 Ia     	                     	203	LC	Simbad
+AFGL 2688       	d	J21021878+3641412	                   	e	21 02 18.8	+36 41 41	 80.2	 -6.5	12.2	    	F5 Iae    	Egg Nebula, V1610 Cyg	245	LC	Simbad
+

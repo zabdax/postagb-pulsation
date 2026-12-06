@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/postagb-pulsation-audit-compute/postagb-pulsation-audit-compute
+collecting ... collected 14 items / 3 deselected / 11 selected
+
+tests/test_v38_models.py::test_m1h_eq1_dense_equivalence[False] PASSED   [  9%]
+tests/test_v38_models.py::test_m1h_eq1_dense_equivalence[True] PASSED    [ 18%]
+tests/test_v38_models.py::test_m1h_matches_generator_better_than_m1 PASSED [ 27%]
+tests/test_v38_models.py::test_m1h_occam_equals_m1 PASSED                [ 36%]
+tests/test_v38_models.py::test_m4_2ou_eq2_dense_equivalence PASSED       [ 45%]
+tests/test_v38_models.py::test_m4_ou_and_mat52_eq2_dense_equivalence PASSED [ 54%]
+tests/test_v38_models.py::test_ordered_pair_transform_uniform_and_evidence_parity PASSED [ 63%]
+tests/test_v38_models.py::test_write_error_ledger PASSED                 [ 72%]
+tests/test_likelihood_math_v37.py::test_woodbury_eq1_dense_equivalence PASSED [ 81%]
+tests/test_likelihood_math_v37.py::test_gp_eq2_dense_equivalence PASSED  [ 90%]
+tests/test_likelihood_math_v37.py::test_prior_parity_and_occam_sign_bruteforce PASSED [100%]
+
+====================== 11 passed, 3 deselected in 10.15s =======================

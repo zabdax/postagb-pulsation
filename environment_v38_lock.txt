@@ -1,0 +1,43 @@
+# environment_v38_lock.txt -- package versions for the v3.8 verification
+#
+# Two environments matter, and they are NOT the same:
+#
+# (A) Cloud compute: GitHub Actions run 47412202172 on
+#     zabdax/postagb-pulsation-audit-compute (.github/workflows/final_audit_v38.yml).
+#     The workflow installs UNPINNED packages with `-q`:
+#       pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy celerite2 dynesty pytest
+#     and no `pip freeze` was saved. Direct inspection of the full run
+#     47412202172 GitHub Actions log archive (all 22 job logs / 44 files;
+#     runner image ubuntu-26.04, version 20261129.15.1) confirms that `-q`
+#     suppressed all `Successfully installed` output, so the resolved versions
+#     of dynesty, celerite2, astropy, numpy and scipy for that run are truly
+#     omitted from both the logs and the repository. Recorded facts only
+#     (results/validation_v38_final/pytest_v38_cloud.log and `21_gate.txt`):
+#       python   3.11.18   (Linux runner, /opt/hostedtoolcache)
+#       pytest   9.2.0
+#       pluggy   1.7.0
+#       dynesty    NOT RECORDED
+#       celerite2  NOT RECORDED
+#       astropy    NOT RECORDED
+#       numpy      NOT RECORDED
+#       scipy      NOT RECORDED
+#     The v3.7 frozen run (Actions run 47267449760) likewise did not record
+#     resolved versions; requirements.txt gives lower bounds only.
+#
+# (B) Local verification environment (Windows 11, Python 3.12.10), used for
+#     the v3.8 table/value build, E1 seed check (no nested sampling), and pytest.
+#     Versions read with importlib.metadata on that date:
+dynesty==3.2.0
+celerite2==0.3.3
+astropy==6.1.7
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+matplotlib==3.10.9
+pyarrow==24.0.0
+PyYAML==6.0.3
+pytest==9.0.3
+PyMuPDF==1.28.0
+#
+# To pin a future cloud rerun, add `pip freeze > pip_freeze.txt` to the
+# workflow and archive it with the results.

@@ -1,0 +1,220 @@
+{
+  "created_utc": "2026-12-02T14:58:02.282242+00:00",
+  "products": [
+    {
+      "file": "hlsp_qlp_tess_ffi_s0012-0000000123620304_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS16594-4656",
+      "sector": 12,
+      "rows": 1289,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0016-0000000067218936_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS22495+5134",
+      "sector": 16,
+      "rows": 1121,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0016-0000000325666569_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS22023+5249",
+      "sector": 16,
+      "rows": 1121,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0017-0000000067218936_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS22495+5134",
+      "sector": 17,
+      "rows": 1130,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0017-0000000325666569_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS22023+5249",
+      "sector": 17,
+      "rows": 1130,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0044-0000000184839746_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS07171+1823",
+      "sector": 44,
+      "rows": 3278,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0045-0000000184839746_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS07171+1823",
+      "sector": 45,
+      "rows": 3439,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0054-0000000249764291_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS19336-0400",
+      "sector": 54,
+      "rows": 3106,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0066-0000000123620304_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS16594-4656",
+      "sector": 66,
+      "rows": 12154,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0081-0000000249764291_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "IRAS19336-0400",
+      "sector": 81,
+      "rows": 11076,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2022138205153-s0052-0000000402831061-0224-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 52,
+      "rows": 16749,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2022302161335-s0058-0000000402831061-0247-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 58,
+      "rows": 18836,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0022-0000000086268441_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "BD+13_2491",
+      "sector": 22,
+      "rows": 1235,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0046-0000000086268441_tess_v01_llc.fits",
+      "status": "skipped",
+      "note": "fewer than 100 valid cadences"
+    },
+    {
+      "file": "hlsp_qlp_tess_ffi_s0049-0000000086268441_tess_v01_llc.fits",
+      "status": "ok",
+      "target": "BD+13_2491",
+      "sector": 49,
+      "rows": 3413,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "hlsp_tess-spoc_tess_phot_0000000402831061-s0052_tess_v1_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 52,
+      "rows": 3322,
+      "pipeline": "SPOC_PDCSAP"
+    },
+    {
+      "file": "hlsp_tess-spoc_tess_phot_0000000402831061-s0058_tess_v1_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 58,
+      "rows": 11230,
+      "pipeline": "SPOC_PDCSAP"
+    },
+    {
+      "file": "hlsp_tess-spoc_tess_phot_0000000402831061-s0059_tess_v1_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 59,
+      "rows": 9368,
+      "pipeline": "SPOC_PDCSAP"
+    },
+    {
+      "file": "hlsp_tess-spoc_tess_phot_0000000402831061-s0073_tess_v1_lc.fits",
+      "status": "skipped",
+      "note": "read error: cannot reshape array of size 10857 into shape (11601,)"
+    },
+    {
+      "file": "tess2022138205153-s0052-0000000402831061-0224-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 52,
+      "rows": 16749,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2022302161335-s0058-0000000402831061-0247-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 58,
+      "rows": 18836,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2022330142927-s0059-0000000402831061-0248-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 59,
+      "rows": 15623,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2023341045131-s0073-0000000402831061-0268-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 73,
+      "rows": 10875,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2024114025118-s0078-0000000188549171-0273-s_lc.fits",
+      "status": "skipped",
+      "note": "read error: cannot reshape array of size 5000 into shape (13003,)"
+    },
+    {
+      "file": "tess2024114025118-s0078-0000000402831061-0273-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 78,
+      "rows": 12677,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2024142205832-s0079-0000000402831061-0274-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 79,
+      "rows": 19072,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2024300212641-s0085-0000000402831061-0282-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 85,
+      "rows": 15041,
+      "pipeline": "QLP_SAP"
+    },
+    {
+      "file": "tess2024326142117-s0086-0000000402831061-0283-s_lc.fits",
+      "status": "ok",
+      "target": "IRAS01005+7910",
+      "sector": 86,
+      "rows": 11177,
+      "pipeline": "QLP_SAP"
+    }
+  ]
+}
