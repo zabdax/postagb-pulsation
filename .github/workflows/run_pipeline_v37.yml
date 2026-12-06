@@ -1,0 +1,182 @@
+name: Run pipeline v3.7 (full rerun)
+
+# The workflow that produced the frozen results (compute repo
+# zabdax/postagb-pulsation-audit-compute, run 47267449760), with two changes:
+#   * the archival bundle is read from data/bundle/ instead of being unzipped;
+#   * the pipeline lives at pipeline/kaggle_q1_postagb_pipeline_v37.py.
+# Optional: reuse the frozen prepared state instead of re-querying the archives.
+
+on:
+  workflow_dispatch:
+    inputs:
+      use_frozen_prepared:
+        description: "Reuse results/v37/prepared/ instead of running the prepare stage (exact cool-star inputs)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  PIPELINE: pipeline/kaggle_q1_postagb_pipeline_v37.py
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify frozen inputs
+        run: python scripts/checksums.py --check
+      - name: Install prepare stack
+        if: ${{ !inputs.use_frozen_prepared }}
+        run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy astroquery
+      - name: Run prepare stage (Kluska SED + VizieR + ZTF nobs>=50)
+        if: ${{ !inputs.use_frozen_prepared }}
+        run: python -u "$PIPELINE" --stage prepare
+      - name: Restore frozen prepared state
+        if: ${{ inputs.use_frozen_prepared }}
+        run: |
+          mkdir -p q1_postagb_output
+          cp -r results/v37/prepared q1_postagb_output/prepared
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prepared-state
+          path: q1_postagb_output/prepared/
+          retention-days: 5
+
+  cool:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install cool stack
+        run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy celerite2 dynesty
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-state
+          path: q1_postagb_output/prepared/
+      - name: Run cool shard ${{ matrix.shard }}/6
+        run: python -u "$PIPELINE" --stage cool --shard-idx ${{ matrix.shard }} --num-shards 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cool-shard-${{ matrix.shard }}
+          path: q1_postagb_output/checkpoints/
+          if-no-files-found: warn
+          retention-days: 5
+
+  calib:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        window: [0, 1, 2]
+        part: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install calib stack
+        run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy celerite2 dynesty
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-state
+          path: q1_postagb_output/prepared/
+      - name: Run calib window ${{ matrix.window }} part ${{ matrix.part }}
+        run: python -u "$PIPELINE" --stage calib --window-idx ${{ matrix.window }} --part-idx ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calib-w${{ matrix.window }}-p${{ matrix.part }}
+          path: q1_postagb_output/results/injection_calibration_w*.csv
+          if-no-files-found: warn
+          retention-days: 5
+
+  tess:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install TESS stack
+        run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy astroquery lightkurve
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-state
+          path: q1_postagb_output/prepared/
+      - name: Run TESS hot-star census (4-core parallel)
+        run: python -u "$PIPELINE" --stage tess
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tess-results
+          path: q1_postagb_output/results/tess_hot_census.csv
+          if-no-files-found: warn
+          retention-days: 5
+
+  assemble:
+    needs: [prepare, cool, calib, tess]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install assemble stack
+        run: pip install -q numpy scipy pandas matplotlib pyarrow pyyaml astropy
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-state
+          path: q1_postagb_output/prepared/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cool-shard-*
+          path: q1_postagb_output/checkpoints/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: calib-w*
+          path: q1_postagb_output/results/
+      - uses: actions/download-artifact@v4
+        with:
+          name: tess-results
+          path: q1_postagb_output/results/
+      - name: Assemble final figures, tables, macros and deliverables ZIP
+        run: python -u "$PIPELINE" --stage assemble
+      - name: Compare with the frozen v3.7 results
+        run: python scripts/compare_rerun.py q1_postagb_output | tee q1_postagb_output/RERUN_COMPARISON.txt
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q1_postagb_deliverables
+          path: q1_postagb_deliverables.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q1_postagb_audit_summary
+          path: |
+            q1_postagb_output/RUN_AUDIT_REPORT.md
+            q1_postagb_output/RERUN_COMPARISON.txt
+            q1_postagb_output/paper/macros.tex
+            q1_postagb_output/paper/tables_generated.tex
