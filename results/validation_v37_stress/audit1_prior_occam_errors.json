@@ -1,0 +1,26 @@
+{
+  "offset_parity": [
+    {
+      "sigma_mu": 0.15,
+      "lin_vs_gp_zero_err": 3.552713678800501e-15,
+      "quad_vs_woodbury_err": 3.552713678800501e-14,
+      "quad_vs_gp_err": 1.4210854715202004e-14
+    },
+    {
+      "sigma_mu": 0.5,
+      "lin_vs_gp_zero_err": 3.552713678800501e-15,
+      "quad_vs_woodbury_err": 4.618527782440651e-14,
+      "quad_vs_gp_err": 0.0
+    },
+    {
+      "sigma_mu": 1.25,
+      "lin_vs_gp_zero_err": 7.105427357601002e-15,
+      "quad_vs_woodbury_err": 5.3290705182007514e-14,
+      "quad_vs_gp_err": 3.552713678800501e-15
+    }
+  ],
+  "occam_1d_err": 0.0,
+  "occam_2d_err": 0.0,
+  "occam_1x_value": -3.847508125214282,
+  "occam_2x_value": -7.6950162504285675
+}
