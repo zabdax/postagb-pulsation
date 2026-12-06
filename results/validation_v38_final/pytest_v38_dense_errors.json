@@ -1,0 +1,8 @@
+{
+  "M1H_trend_scaled=False": 1.3983481039758772e-11,
+  "M1H_trend_scaled=True": 2.2737367544323206e-11,
+  "M4_2OU": 2.6716406864579767e-12,
+  "M4_OU": 3.062439191126032e-12,
+  "M4_Mat52_celerite_vs_dense": 2.0090461831046014e-05,
+  "M4_Mat52_rel_cov_error_vs_exact_info": 1.0284856169110211e-05
+}
