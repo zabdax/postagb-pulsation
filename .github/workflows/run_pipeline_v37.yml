@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p q1_postagb_output
           cp -r results/v37/prepared q1_postagb_output/prepared
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: prepared-state
           path: q1_postagb_output/prepared/
@@ -73,7 +73,7 @@ jobs:
           path: q1_postagb_output/prepared/
       - name: Run cool shard ${{ matrix.shard }}/6
         run: python -u "$PIPELINE" --stage cool --shard-idx ${{ matrix.shard }} --num-shards 6
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: cool-shard-${{ matrix.shard }}
@@ -103,7 +103,7 @@ jobs:
           path: q1_postagb_output/prepared/
       - name: Run calib window ${{ matrix.window }} part ${{ matrix.part }}
         run: python -u "$PIPELINE" --stage calib --window-idx ${{ matrix.window }} --part-idx ${{ matrix.part }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: calib-w${{ matrix.window }}-p${{ matrix.part }}
@@ -128,7 +128,7 @@ jobs:
           path: q1_postagb_output/prepared/
       - name: Run TESS hot-star census (4-core parallel)
         run: python -u "$PIPELINE" --stage tess
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: tess-results
@@ -168,11 +168,11 @@ jobs:
       - name: Compare with the frozen v3.7 results
         run: python scripts/compare_rerun.py q1_postagb_output | tee q1_postagb_output/RERUN_COMPARISON.txt
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: q1_postagb_deliverables
           path: q1_postagb_deliverables.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: q1_postagb_audit_summary
           path: |
