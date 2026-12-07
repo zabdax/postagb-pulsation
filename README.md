@@ -64,6 +64,7 @@ manuscript PDF or LaTeX source files are distributed here).
 |---|---|---|
 | Stationary doublet vs. damped oscillator calibration (`v3.7`) | **0 / 300** false positives (95% upper bound `1.2%` two-sided, `1.0%` one-sided) and **75 / 75** true positives (`95.2%` two-sided, `96.1%` one-sided lower bound) at `ΔlnZ_crit = +5.0`, from `558` realizations (`1,116` fits) | `injection_calibration.csv` |
 | Coherent comparators vs. `M₂` on the `12` cool stars | **12 / 12** prefer `M₂`: `ΔlnZ(M₁−M₂)` = `−19.2` to `−1,776.5`; `ΔlnZ(M₁,AM−M₂)` = `−28.4` to `−1,779.6`; `ΔlnZ(M₁,H−M₂)` (`v3.8`) = `−38.7` to `−1,728.3` | `table2_ladder.csv` |
+| Red-noise residuals on both sides (`v3.9`, `M₁,RN` vs best of `M₂`/`M₂,RN`) | **10 / 10** Hrivnak shells still prefer the oscillator, by `7.7–32.5` nats; injected doublet + red noise loses to white-residual `M₁`→`M₂` in `20/20` but gives `0/20` false oscillations under `M₁,RN` | [`rn_real12.csv`](results/validation_v39_rn/rn_real12.csv) |
 | Cool-sample `v3.8` tier breakdown (`12` stars) | **4** kernel-robust `Osc. (R)` · **2** low-`Q` kernel-sensitive `Osc. (K)` · **4** `Border` · **2** `Aperiodic` | `classification_v38.csv` |
 | Damping quality & amplitude (`6` oscillatory stars) | `σ₅₀ = 0.030–0.100 mag`; **4** keep resolved `Q₅₀ = 1.81–3.58` across tested windows; `IRAS 23304+6147` (`Q > 6.1`) and `IRAS 04296+3429` (`Q > 12.2` unguided `[15, 250] d`) are lower limits | `tableA1_period_window.csv` |
 | Alternative red-noise kernels (`6` oscillatory stars) | Against two-component OU (`M₄,2OU`), all **6 / 6** keep `+33.46` to `+130.53`; against Matérn-5/2 (`M₄,5/2`), **4 / 6** stay `≥ +16.86`, while `AFGL 2688` (`+3.65`) and `IRAS 22272+5435` (`+4.57`) fall below `+5` | `tableA3_alt_models.csv` |
@@ -215,9 +216,9 @@ All frozen SHA-256 digests (`data/`, `pipeline/`, `results/v37/`) and compute ru
 
 <a id="stress-audit"></a>
 
-## <img src="docs/assets/icons/audit.svg" width="16" height="16" alt=""> Stress audit & v3.8 validation
+## <img src="docs/assets/icons/audit.svg" width="16" height="16" alt=""> Stress audit & v3.8/v3.9 validation
 
-Five independent audits (`results/validation_v37_stress/`, summarized in [`STRESS_AUDIT_SUMMARY.md`](results/validation_v37_stress/STRESS_AUDIT_SUMMARY.md)) and the `v3.8` extensions (`results/validation_v38_final/`, [`FINAL_STRESS_REPORT.md`](results/validation_v38_final/FINAL_STRESS_REPORT.md)) test the frozen likelihoods without modifying them:
+Five independent audits (`results/validation_v37_stress/`, summarized in [`STRESS_AUDIT_SUMMARY.md`](results/validation_v37_stress/STRESS_AUDIT_SUMMARY.md)) the `v3.8` extensions (`results/validation_v38_final/`, [`FINAL_STRESS_REPORT.md`](results/validation_v38_final/FINAL_STRESS_REPORT.md)), and the `v3.9` red-noise-residual audit (`results/validation_v39_rn/`) test the frozen likelihoods without modifying them:
 
 | Audit | Scope | Outcome |
 |---|---|---|
@@ -226,6 +227,7 @@ Five independent audits (`results/validation_v37_stress/`, summarized in [`STRES
 | **3. Stress calibration** | `350` `v3.7` realizations (`120k` ceiling) + `360` uncapped `v3.8` records (`10⁶` ceiling) | `0 / 120` false oscillations across pooled uncapped + unaffected `07134` nulls; `M₁,H` recovers `60/60` linear `harm+cubic` where `M₁` fails (`0/60`) |
 | **4. Alt. comparators** | `M₁,3mode`, `M₄,OU`, `M₄,Mat52`, `M₄,2OU` on the `6` oscillatory stars | `M₂` beats `M₁,3mode` (`139.8–1,429.9` nats), `M₄,OU` (`33.5–129.4`), and `M₄,2OU` (`33.5–130.5`); `4/6` stay `≥ +16.86` against `M₄,Mat52` |
 | **5. Correlations & E1** | Exact Kendall `τ` tests (`v3.7`) + `E1` GLS seed check (`scripts/audit_gls_seed_accuracy_e1.py`) | `σ₅₀` tracks `P₁` monotonically (`p ≤ 0.017`); `E1` recovers `236–240 / 240` doublet seeds within `3%` vs `9/60` (`Q=2`) and `25/60` (`Q=5`) for `M₂` |
+| **6. Red-noise residuals (`v3.9`)** | `M₁,RN` and `M₂,RN` (Matérn-3/2 residuals) on all `12` stars + `80` exact-cadence injections ([`RN_AUDIT_REPORT.md`](results/validation_v39_rn/RN_AUDIT_REPORT.md)) | White-residual `M₁` margins overstate the case (coherent + red-noise truth loses to `M₂` in `20/20`); with red noise on both sides the oscillator still wins in `10/10` shells (`7.7–32.5` nats), `0/20` false oscillations, `0/60` false coherent; `Q` rises when red noise is added |
 
 <a id="repository-map"></a>
 

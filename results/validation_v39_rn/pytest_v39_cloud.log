@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/postagb-pulsation-audit-compute/postagb-pulsation-audit-compute
+collecting ... collected 3 items
+
+tests/test_v39_rn.py::test_m1rn_dense PASSED                             [ 33%]
+tests/test_v39_rn.py::test_m2rn_dense PASSED                             [ 66%]
+tests/test_v39_rn.py::test_m1rn_reduces_to_m1 PASSED                     [100%]
+
+============================== 3 passed in 3.49s ===============================

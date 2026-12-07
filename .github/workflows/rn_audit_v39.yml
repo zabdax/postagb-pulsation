@@ -1,0 +1,117 @@
+name: RN audit v3.9 (coherent doublet + red noise vs SHO)
+
+on:
+  push:
+    branches:
+      - rn-audit-v39
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+  DEPS: numpy scipy pandas matplotlib pyarrow pyyaml astropy celerite2 dynesty pytest
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q $DEPS
+      - name: Dense-Cholesky gate (M1_RN, M2_RN)
+        run: |
+          mkdir -p results/validation_v39_rn
+          pytest -v tests/test_v39_rn.py | tee results/validation_v39_rn/pytest_v39_cloud.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v39-gate
+          path: results/validation_v39_rn/
+          retention-days: 14
+
+  real:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q $DEPS
+      - name: Real-star fits shard ${{ matrix.shard }}/6
+        run: python -u scripts/run_v39_rn.py --part real --shard-idx ${{ matrix.shard }} --num-shards 6 --workers 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v39-real-${{ matrix.shard }}
+          path: results/validation_v39_rn/ckpt_real/
+          if-no-files-found: warn
+          retention-days: 14
+
+  calib:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q $DEPS
+      - name: Calibration shard ${{ matrix.shard }}/10
+        run: python -u scripts/run_v39_rn.py --part calib --shard-idx ${{ matrix.shard }} --num-shards 10 --workers 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v39-calib-${{ matrix.shard }}
+          path: results/validation_v39_rn/ckpt_calib/
+          if-no-files-found: warn
+          retention-days: 14
+
+  assemble:
+    needs: [real, calib]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q $DEPS
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v39-real-*
+          path: results/validation_v39_rn/ckpt_real/
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v39-calib-*
+          path: results/validation_v39_rn/ckpt_calib/
+          merge-multiple: true
+      - name: Assemble CSVs
+        run: python -u scripts/run_v39_rn.py --assemble
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation_v39_rn_bundle
+          path: |
+            results/validation_v39_rn/
+            !results/validation_v39_rn/_pipeline_cwd/
+          retention-days: 30

@@ -6,8 +6,8 @@ title: >-
   postagb-pulsation: Stochastic Damping, Mode Identifiability, and Secular
   Period-Drift Limits Across Post-AGB Evolution (Reproducibility Package)
 type: software
-version: 3.8.0
-date-released: 2026-12-06
+version: 3.9.0
+date-released: 2026-12-07
 license: MIT
 repository-code: https://github.com/zabdax/postagb-pulsation
 url: https://github.com/zabdax/postagb-pulsation
