@@ -5,6 +5,7 @@ Manifests (sha256sum-compatible, paths relative to the manifest's folder):
   data/SHA256SUMS          every input file under data/
   results/v37/SHA256SUMS   every frozen v3.7 deliverable
   pipeline/SHA256SUMS      the authoritative pipeline and its history
+  results/validation_v39_rn/SHA256SUMS   the v3.9 red-noise audit outputs
 
 Usage:
   python scripts/checksums.py --check   # exit 1 on any mismatch (default)
@@ -21,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFESTS = [ROOT / "data", ROOT / "results" / "v37", ROOT / "pipeline"]
+MANIFESTS = [ROOT / "data", ROOT / "results" / "v37", ROOT / "pipeline", ROOT / "results" / "validation_v39_rn"]
 NAME = "SHA256SUMS"
 
 

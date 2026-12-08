@@ -742,6 +742,11 @@ def test_table_and_summary_values_parity():
         assert int(row["n_obs"]) == int(r["n_obs"])
         assert np.isclose(row["p1"], r["p1"], rtol=1e-11, atol=1e-12)
         assert row["sed_class"] == r["sed_class"]
+        if np.isfinite(r["teff"]):
+            assert np.isclose(row["teff_cat"], r["teff"], rtol=1e-11, atol=1e-9)
+    spec = pd.read_csv(ROOT / "data" / "literature" / "spec_teff_hrivnak2022.csv").set_index("target")
+    for name, tspec in spec["teff_spec_k"].items():
+        assert int(t1.loc[name, "teff_spec_hrivnak2022"]) == int(tspec)
 
     t3 = pd.read_csv(SUMMARY_DIR / "table3_drift_ep.csv").set_index("target")
     ep_by = ep_c.set_index("canon")
@@ -754,8 +759,10 @@ def test_table_and_summary_values_parity():
 
     t4 = pd.read_csv(SUMMARY_DIR / "table4_tess.csv").set_index("target")
     assert len(t4) == len(tess) == 18
+    # The summary table reports the corrected designation of BPS CS 22946-0005 (frozen v3.7: IRAS 2946-0005).
+    rename = {"IRAS 2946-0005": "BPS CS 22946-0005"}
     for _, r in tess.iterrows():
-        row = t4.loc[r["target"]]
+        row = t4.loc[rename.get(r["target"], r["target"])]
         assert int(row["detections"]) == int(r["detections"])
         assert np.isclose(row["amp_ul_999_mmag"], r["amp_ul_999_mmag"], rtol=1e-11, atol=1e-12)
 

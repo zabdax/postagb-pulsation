@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """One-command reproducibility check (Level 0 + Level 1 in the README).
 
-  1. Checksums   data/, results/v37/ and pipeline/ match their SHA256SUMS.
+  1. Checksums   data/, results/v37/, pipeline/ and results/validation_v39_rn/ match
+                 their SHA256SUMS.
   2. Values      results/summary_tables/* are regenerated from results/v37/,
-                 results/validation_v37_stress/ and results/validation_v38_final/
+                 results/validation_v37_stress/, results/validation_v38_final/ and
+                 results/validation_v39_rn/
                  by scripts/compute_verified_values.py and must be byte-identical
                  to the committed files.
   3. Ledger      docs/NUMBERS.md agrees with results/summary_tables/summary_values_v38.json.

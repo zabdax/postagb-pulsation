@@ -31,12 +31,22 @@ DELIV = ROOT / "results" / "v37"
 STRESS = ROOT / "results" / "validation_v37_stress"
 V38 = ROOT / "results" / "validation_v38_final"
 OUT = ROOT / "results" / "summary_tables"
+V39 = ROOT / "results" / "validation_v39_rn"
+SPEC_TEFF = ROOT / "data" / "literature" / "spec_teff_hrivnak2022.csv"
+# The frozen v3.7 catalog mangled BPS CS 22946-0005 (RA 01:16:52.9, Dec -22:12:09) into an
+# invalid IRAS designation; the summary tables report the correct name.
+DESIGNATION_FIX = {"IRAS 2946-0005": "BPS CS 22946-0005"}
 
 V37_RUN = "47267449760"
 STRESS_RUN = "47367107582"
 V38_RUN = (
     (V38 / "ACTIONS_RUN_ID").read_text(encoding="utf-8").strip()
     if (V38 / "ACTIONS_RUN_ID").exists()
+    else "unknown"
+)
+V39_RUN = (
+    (V39 / "ACTIONS_RUN_ID").read_text(encoding="utf-8").strip()
+    if (V39 / "ACTIONS_RUN_ID").exists()
     else "unknown"
 )
 
@@ -487,9 +497,13 @@ def export_summary_tables(d: dict, s: dict, v: dict, cls: pd.DataFrame) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     c, ep, tess = d["cool"], d["ep"], d["tess"]
 
-    t1 = c.sort_values("canon")[
+    spec = pd.read_csv(SPEC_TEFF).set_index("target")["teff_spec_k"]
+    t1 = c.sort_values("canon").rename(columns={"teff": "teff_cat"})
+    t1["teff_spec_hrivnak2022"] = t1["target"].map(spec).astype("Int64")
+    t1 = t1[
         ["target", "bands", "n_obs", "baseline_yr", "baseline_cycles", "p1",
-         "p2_over_p1", "teff", "lum", "ruwe", "sed_class", "tier_h2_clean"]
+         "p2_over_p1", "teff_cat", "teff_spec_hrivnak2022", "lum", "ruwe", "sed_class",
+         "tier_h2_clean"]
     ]
     t1.to_csv(OUT / "table1_sample.csv", **CSV_OPTS)
 
@@ -525,12 +539,25 @@ def export_summary_tables(d: dict, s: dict, v: dict, cls: pd.DataFrame) -> None:
     )
     t3.to_csv(OUT / "table3_drift_ep.csv", **CSV_OPTS)
 
+    tess = tess.assign(target=tess["target"].replace(DESIGNATION_FIX))
     t4 = tess.sort_values("target")[
         ["target", "teff", "n_sectors", "n_cadences", "baseline_d",
          "crowdsap_status", "peak_period_d", "peak_power", "thresh_999",
          "amp_ul_999_mmag", "n_sectors_confirm", "detections"]
     ]
     t4.to_csv(OUT / "table4_tess.csv", **CSV_OPTS)
+
+    # v3.9 red-noise-residual comparators (paper Table A4), in descending Delta lnZ(M2 - M4) order.
+    rn = pd.read_csv(V39 / "rn_real12.csv").set_index("canon")
+    rn["coh_minus_osc"] = rn["M1RN_lnz"] - rn[["lnz_M2", "M2RN_lnz"]].max(axis=1)
+    rn["dlnz_M1_M2"] = c.set_index("canon").loc[rn.index, "dlnz_M1_M2"]
+    rn["_ord"] = c.set_index("canon").loc[rn.index, "dlnz_M2_M4"]
+    rn["min_ess"] = rn[["M1RN_ess", "M2RN_ess"]].min(axis=1)
+    tA4 = rn.sort_values("_ord", ascending=False)[
+        ["target", "dlnz_M1_M2", "dlnz_M1RN_M2", "dlnz_M1RN_M2RN", "coh_minus_osc",
+         "dlnz_M2RN_M2", "dlnz_M2RN_M4", "M2RN_Q_50", "M2RN_Q_025", "M2RN_Q_95", "min_ess"]
+    ]
+    tA4.to_csv(OUT / "tableA4_rn.csv", **CSV_OPTS)
 
     u = v["ung"].copy()
     u["ord"] = -u.canon.map(c.set_index("canon").dlnz_M2_M4)
@@ -615,19 +642,20 @@ def export_summary_tables(d: dict, s: dict, v: dict, cls: pd.DataFrame) -> None:
 
     cls.to_csv(OUT / "classification_v38.csv", **{**CSV_OPTS, "index": True})
 
-    readme = f"""# Verified Summary Tables (v3.8)
+    readme = f"""# Verified Summary Tables (v3.9)
 
 Regenerate with `python scripts/compute_verified_values.py` (no model refits).
 
 | File | Generating script | Source data |
 |---|---|---|
-| `table1_sample.csv` | `scripts/compute_verified_values.py` | `results/v37/results/cool_sample_results.csv` |
+| `table1_sample.csv` | `scripts/compute_verified_values.py` | `results/v37/results/cool_sample_results.csv`, `data/literature/spec_teff_hrivnak2022.csv` |
 | `table2_ladder.csv` | same | `results/v37/results/cool_sample_results.csv`, `results/validation_v38_final/m1h_all12.csv`, `m4_2ou_osc6.csv` |
 | `table3_drift_ep.csv` | same | `results/v37/results/cool_sample_results.csv`, `ep_floors_summary.csv`, `results/validation_v37_stress/profile_pdot_constant_check.csv` |
-| `table4_tess.csv` | same | `results/v37/results/tess_hot_census.csv` |
+| `table4_tess.csv` | same | `results/v37/results/tess_hot_census.csv` (designation `IRAS 2946-0005` corrected to `BPS CS 22946-0005`) |
 | `tableA1_period_window.csv` | same | `results/validation_v38_final/unguided_all12.csv` |
 | `tableA2_stress_grid.csv` | same | `results/validation_v37_stress/expanded_calibration*.csv`, `results/validation_v38_final/expanded_calib_v38.csv` |
 | `tableA3_alt_models.csv` | same | `results/validation_v37_stress/alt_models_osc6.csv`, `results/validation_v38_final/m4_2ou_osc6.csv` |
+| `tableA4_rn.csv` | same | `results/validation_v39_rn/rn_real12.csv` (v3.9 red-noise comparators) |
 | `classification_v38.csv` | same | Derived data-driven tiers across all 12 cool stars |
 | `summary_values_v38.json` | same | Core v3.7, v3.7 stress, and v3.8 verification summary values |
 
@@ -636,6 +664,7 @@ Provenance:
 - Stress audit (Audits 2-4): Actions run `{STRESS_RUN}` (`scripts/audit_*.py`).
 - Audit 1 dense profile grid: `tests/test_likelihood_math_v37.py::test_profile_pdot_ul95_constant_and_table3_impact`.
 - v3.8 extensions: Actions run `{V38_RUN}` (`scripts/run_v38_final.py`, `scripts/v38_models.py`).
+- v3.9 red-noise comparators: Actions run `{V39_RUN}` (`scripts/run_v39_rn.py`, `scripts/v39_rn_models.py`).
 """
     (OUT / "README.md").write_text(readme, encoding="utf-8", newline="\n")
 

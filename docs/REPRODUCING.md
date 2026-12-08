@@ -66,4 +66,4 @@ python pipeline/kaggle_q1_postagb_pipeline_v37.py --stage tess
 python pipeline/kaggle_q1_postagb_pipeline_v37.py --stage assemble
 ```
 
-Outputs write to `q1_postagb_output/` (git-ignored). For `v3.8` extensions, see `.github/workflows/final_audit_v38.yml` and `scripts/run_v38_final.py`. Nested-sampling runs across different library versions can vary by a few tenths of a nat in `ln Z`; `compare_rerun.py` checks that all decisive verdicts (`|Delta ln Z| >= 5`) and resolved-`Q`/drift flags agree.
+Outputs write to `q1_postagb_output/` (git-ignored). For `v3.8` extensions, see `.github/workflows/final_audit_v38.yml` and `scripts/run_v38_final.py`. For the `v3.9` red-noise comparators, run `pytest -v tests/test_v39_rn.py`, then `python scripts/run_v39_rn.py --part real` and `--part calib` (with `--shard-idx`/`--num-shards` to split work) and `python scripts/run_v39_rn.py --assemble`; `.github/workflows/rn_audit_v39.yml` runs the same steps on Actions. Nested-sampling runs across different library versions can vary by a few tenths of a nat in `ln Z`; `compare_rerun.py` checks that all decisive verdicts (`|Delta ln Z| >= 5`) and resolved-`Q`/drift flags agree.

@@ -1,0 +1,14 @@
+postagb-pulsation
+Copyright (c) 2026 Zubayer Hasan Shaad
+
+The MIT license in LICENSE covers the code, documentation, derived result tables
+and figures written for this project. Third-party material redistributed in this
+repository keeps its own terms:
+
+* Archival photometry and catalog rows under data/ and acquisition/raw_fetches/
+  come from public archives (VizieR/CDS, IRSA/ZTF DR24, ASAS-SN Sky Patrol v2,
+  ESA Gaia DR3, NASA TESS via MAST). Cite the original sources listed in
+  data/README.md when you reuse them.
+* data/literature/spec_teff_hrivnak2022.csv reproduces spectroscopic effective
+  temperatures compiled by Hrivnak et al. (2022, ApJ 939, 32, Table 5); cite that
+  paper and the original analyses it lists.

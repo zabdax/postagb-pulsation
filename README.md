@@ -8,8 +8,8 @@
 
 [![verify](https://img.shields.io/github/actions/workflow/status/zabdax/postagb-pulsation/verify.yml?branch=main&label=reproducibility%20check&logo=githubactions&logoColor=white&style=flat-square)](https://github.com/zabdax/postagb-pulsation/actions/workflows/verify.yml)
 [![pipeline](https://img.shields.io/badge/pipeline-v3.7%20frozen-24292f?style=flat-square)](pipeline/)
-[![validation](https://img.shields.io/badge/validation-v3.8%20verified-24292f?style=flat-square)](results/validation_v38_final/)
-[![tests](https://img.shields.io/badge/pytest-19%20passed-2ea44f?style=flat-square)](tests/)
+[![validation](https://img.shields.io/badge/validation-v3.9%20verified-24292f?style=flat-square)](results/validation_v39_rn/)
+[![tests](https://img.shields.io/badge/pytest-22%20passed-2ea44f?style=flat-square)](tests/)
 <br>
 [![python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 [![dynesty](https://img.shields.io/badge/sampler-dynesty-57606a?style=flat-square)](https://github.com/joshspeagle/dynesty)
@@ -64,7 +64,7 @@ manuscript PDF or LaTeX source files are distributed here).
 |---|---|---|
 | Stationary doublet vs. damped oscillator calibration (`v3.7`) | **0 / 300** false positives (95% upper bound `1.2%` two-sided, `1.0%` one-sided) and **75 / 75** true positives (`95.2%` two-sided, `96.1%` one-sided lower bound) at `ΔlnZ_crit = +5.0`, from `558` realizations (`1,116` fits) | `injection_calibration.csv` |
 | Coherent comparators vs. `M₂` on the `12` cool stars | **12 / 12** prefer `M₂`: `ΔlnZ(M₁−M₂)` = `−19.2` to `−1,776.5`; `ΔlnZ(M₁,AM−M₂)` = `−28.4` to `−1,779.6`; `ΔlnZ(M₁,H−M₂)` (`v3.8`) = `−38.7` to `−1,728.3` | `table2_ladder.csv` |
-| Red-noise residuals on both sides (`v3.9`, `M₁,RN` vs best of `M₂`/`M₂,RN`) | **10 / 10** Hrivnak shells still prefer the oscillator, by `7.7–32.5` nats; injected doublet + red noise loses to white-residual `M₁`→`M₂` in `20/20` but gives `0/20` false oscillations under `M₁,RN` | [`rn_real12.csv`](results/validation_v39_rn/rn_real12.csv) |
+| Red-noise residuals on both sides (`v3.9`, `M₁,RN` vs best of `M₂`/`M₂,RN`) | **10 / 10** Valparaiso shells (the ten with pointed Valparaiso photometry) still prefer the oscillator, by `7.7–32.5` nats; injected doublet + red noise loses to white-residual `M₁`→`M₂` in `20/20` but gives `0/20` false oscillations under `M₁,RN` | [`rn_real12.csv`](results/validation_v39_rn/rn_real12.csv) |
 | Cool-sample `v3.8` tier breakdown (`12` stars) | **4** kernel-robust `Osc. (R)` · **2** low-`Q` kernel-sensitive `Osc. (K)` · **4** `Border` · **2** `Aperiodic` | `classification_v38.csv` |
 | Damping quality & amplitude (`6` oscillatory stars) | `σ₅₀ = 0.030–0.100 mag`; **4** keep resolved `Q₅₀ = 1.81–3.58` across tested windows; `IRAS 23304+6147` (`Q > 6.1`) and `IRAS 04296+3429` (`Q > 12.2` unguided `[15, 250] d`) are lower limits | `tableA1_period_window.csv` |
 | Alternative red-noise kernels (`6` oscillatory stars) | Against two-component OU (`M₄,2OU`), all **6 / 6** keep `+33.46` to `+130.53`; against Matérn-5/2 (`M₄,5/2`), **4 / 6** stay `≥ +16.86`, while `AFGL 2688` (`+3.65`) and `IRAS 22272+5435` (`+4.57`) fall below `+5` | `tableA3_alt_models.csv` |
@@ -103,13 +103,13 @@ Full machine-readable CSV: [`results/summary_tables/table2_ladder.csv`](results/
 </details>
 
 <details>
-<summary><b>The model ladder (v3.7 + v3.8)</b></summary>
+<summary><b>The model ladder (v3.7 + v3.8 + v3.9)</b></summary>
 <br>
 
 All models are fitted jointly across every photometric band using analytic
 Woodbury marginal likelihoods with per-band offsets and amplitude scales
 (`M₀`, `M₁`, `M₁,AM`, `M₁,H`, `M₃`) or `celerite2` Gaussian processes (`M₂`,
-`M₄`, `M₄,OU`, `M₄,5/2`, `M₄,2OU`) evaluated with `dynesty` (`250` live points,
+`M₄`, `M₄,OU`, `M₄,5/2`, `M₄,2OU`, `M₁,RN`, `M₂,RN`) evaluated with `dynesty` (`250` live points,
 up to `2.5 M` calls on real stars, base seed `20261202`).
 
 | Model | Scope | Definition |
@@ -122,6 +122,8 @@ up to `2.5 M` calls on real stars, base seed `20261202`).
 | `M₃` | `v3.7` | Linearly chirping coherent mode (`\|Pdot\| in [10⁻⁴, 5]` d yr⁻¹) |
 | `M₄` | `v3.7` | Aperiodic Matérn-3/2 red noise (`celerite2` `Matern32Term`) |
 | `M₄,OU` / `M₄,5/2` / `M₄,2OU` | Audit / `v3.8` | Ornstein–Uhlenbeck (`RealTerm`), 3-pole Matérn-5/2, and ordered two-OU sum |
+| `M₁,RN` | `v3.9` | Coherent doublet `M₁` with Matérn-3/2 red-noise residuals (priors of `M₄`) |
+| `M₂,RN` | `v3.9` | Damped oscillator `M₂` plus the same Matérn-3/2 red-noise term |
 
 </details>
 
@@ -236,7 +238,7 @@ Five independent audits (`results/validation_v37_stress/`, summarized in [`STRES
 ```text
 postagb-pulsation/
 ├── pipeline/                       authoritative v3.7 code + history/ (v3.3, v3.4, v3.6) + SHA256SUMS
-├── data/                           checksummed inputs: bundle/kaggle_bundle/, raw/, SHA256SUMS
+├── data/                           checksummed inputs: bundle/kaggle_bundle/, raw/, literature/, SHA256SUMS
 ├── acquisition/                    scripts and raw archive fetches that built the bundle
 ├── config/                         frozen selection cuts (cuts_v3.yaml) and priors (priors_v3.yaml)
 ├── pilot/                          Gate 1 pilot scripts, logs, and diagnostics (historical)
@@ -244,16 +246,17 @@ postagb-pulsation/
 │   ├── v37/                        47 frozen v3.7 deliverable files + SHA256SUMS
 │   ├── validation_v37_stress/      Audits 1-5 CSVs, JSON error ledgers, checkpoints, summary
 │   ├── validation_v38_final/       v3.8 CSVs, JSON ledgers, checkpoints, stress report, E1 seed check
-│   └── summary_tables/             table1..4, tableA1..A3, classification_v38.csv, summary_values_v38.json
-├── scripts/                        compute_verified_values, check_reproducibility, v3.8 runners, audits
-├── tests/                          dense-Cholesky math, v3.8 models, and CSV/value parity pytest suite
+│   ├── validation_v39_rn/          v3.9 red-noise audit: CSVs, checkpoints, cloud test log, report + SHA256SUMS
+│   └── summary_tables/             table1..4, tableA1..A4, classification_v38.csv, summary_values_v38.json
+├── scripts/                        compute_verified_values, check_reproducibility, v3.8/v3.9 runners, audits
+├── tests/                          dense-Cholesky math, v3.8/v3.9 models, and CSV/value parity pytest suite
 ├── docs/
 │   ├── NUMBERS.md                  87 core values AST-traced to frozen data
 │   ├── PROVENANCE.md               SHA-256 chain from raw inputs to verified outputs
 │   ├── REPRODUCING.md              Levels 0-3 verification instructions
 │   └── assets/                     light/dark lightcurve SVGs and icons (scripts/make_readme_assets.py)
-├── .github/                        CI workflows (verify.yml, run_pipeline_v37.yml, final_audit_v38.yml) & templates
-└── CITATION.cff · CONTRIBUTING.md · LICENSE · REPO_STATUS.md · requirements.txt · environment_v38_lock.txt
+├── .github/                        CI workflows (verify.yml, run_pipeline_v37.yml, final_audit_v38.yml, rn_audit_v39.yml) & templates
+└── CITATION.cff · CONTRIBUTING.md · LICENSE · NOTICE · REPO_STATUS.md · requirements.txt · environment_v38_lock.txt
 ```
 
 <a id="data-sources"></a>
@@ -271,9 +274,9 @@ If you use this code, data bundle, or verification outputs, please cite the soft
 ```bibtex
 @software{Shaad2026postagb,
   author  = {Shaad, Zubayer Hasan},
-  title   = {postagb-pulsation: Code, Archival Data, and Reproducibility Package},
+  title   = {postagb-pulsation: Stochastic Damping, Mode Identifiability, and Secular Period-Drift Limits Across Post-AGB Evolution (Reproducibility Package)},
   year    = {2026},
-  version = {3.8.0},
+  version = {3.9.0},
   url     = {https://github.com/zabdax/postagb-pulsation}
 }
 ```
