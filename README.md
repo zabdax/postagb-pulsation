@@ -7,7 +7,7 @@
 <p>Code, archival photometry, frozen sampler outputs, and a one-command reproducibility check</p>
 
 [![verify](https://img.shields.io/github/actions/workflow/status/zabdax/postagb-pulsation/verify.yml?branch=main&label=reproducibility%20check&logo=githubactions&logoColor=white&style=flat-square)](https://github.com/zabdax/postagb-pulsation/actions/workflows/verify.yml)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24961193-1682d4?style=flat-square)](https://doi.org/10.5281/zenodo.24961193)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24961193.svg)](https://doi.org/10.5281/zenodo.24961193)
 [![release](https://img.shields.io/badge/release-v3.9-24292f?style=flat-square)](https://github.com/zabdax/postagb-pulsation/releases/tag/v3.9)
 [![pipeline](https://img.shields.io/badge/pipeline-v3.7%20frozen-24292f?style=flat-square)](pipeline/)
 [![tests](https://img.shields.io/badge/pytest-22%20passed-2ea44f?style=flat-square)](tests/)
