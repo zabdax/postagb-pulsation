@@ -7,7 +7,8 @@
 <p>Code, archival photometry, frozen sampler outputs, and a one-command reproducibility check</p>
 
 [![verify](https://img.shields.io/github/actions/workflow/status/zabdax/postagb-pulsation/verify.yml?branch=main&label=reproducibility%20check&logo=githubactions&logoColor=white&style=flat-square)](https://github.com/zabdax/postagb-pulsation/actions/workflows/verify.yml)
-[![release](https://img.shields.io/badge/release-v3.9-24292f?style=flat-square)](CITATION.cff)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24961193-1682d4?style=flat-square)](https://doi.org/10.5281/zenodo.24961193)
+[![release](https://img.shields.io/badge/release-v3.9-24292f?style=flat-square)](https://github.com/zabdax/postagb-pulsation/releases/tag/v3.9)
 [![pipeline](https://img.shields.io/badge/pipeline-v3.7%20frozen-24292f?style=flat-square)](pipeline/)
 [![tests](https://img.shields.io/badge/pytest-22%20passed-2ea44f?style=flat-square)](tests/)
 <br>
@@ -265,8 +266,9 @@ Details and original references: [`data/README.md`](data/README.md). Third-party
 
 ## <img src="docs/assets/icons/cite.svg" width="16" height="16" alt=""> Citation
 
-If you use this code, the data bundle or the verified outputs, please cite the software
-package ([`CITATION.cff`](CITATION.cff)):
+If you use this code, the data bundle or the verified outputs, please cite the archived
+software package, [doi:10.5281/zenodo.24961193](https://doi.org/10.5281/zenodo.24961193)
+([`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
 @software{Shaad2026postagb,
@@ -274,9 +276,14 @@ package ([`CITATION.cff`](CITATION.cff)):
   title   = {postagb-pulsation: Stochastic Damping, Mode Identifiability, and Secular Period-Drift Limits Across Post-AGB Evolution (Reproducibility Package)},
   year    = {2026},
   version = {3.9.0},
-  url     = {https://github.com/zabdax/postagb-pulsation}
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.24961193},
+  url     = {https://doi.org/10.5281/zenodo.24961193}
 }
 ```
+
+The DOI above identifies release `v3.9`; the concept DOI
+[10.5281/zenodo.24961192](https://doi.org/10.5281/zenodo.24961192) always resolves to the latest archived version.
 
 Questions and reports are welcome through GitHub [issues](https://github.com/zabdax/postagb-pulsation/issues/new/choose); see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 

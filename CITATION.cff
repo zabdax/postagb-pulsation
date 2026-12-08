@@ -8,6 +8,14 @@ title: >-
 type: software
 version: 3.9.0
 date-released: 2026-12-08
+doi: 10.5281/zenodo.24961193
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24961193
+    description: Zenodo archive of release v3.9
+  - type: doi
+    value: 10.5281/zenodo.24961192
+    description: Zenodo concept DOI (all versions)
 license: MIT
 repository-code: https://github.com/zabdax/postagb-pulsation
 url: https://github.com/zabdax/postagb-pulsation
