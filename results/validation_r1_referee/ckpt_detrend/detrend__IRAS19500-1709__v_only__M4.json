@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS19500-1709",
+  "target": "IRAS 19500-1709",
+  "variant": "v_only",
+  "model": "M4",
+  "n_obs": 293,
+  "lnz": 681.5931583635022,
+  "ess": 1123.7379751910894,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS19500-1709__v_only__M4",
+  "elapsed_s": 28.780128479003906
+}

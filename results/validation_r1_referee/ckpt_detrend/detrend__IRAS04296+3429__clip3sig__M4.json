@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS04296+3429",
+  "target": "IRAS 04296+3429",
+  "variant": "clip3sig",
+  "model": "M4",
+  "n_obs": 1312,
+  "lnz": 2989.7922237279386,
+  "ess": 1790.442214104946,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS04296+3429__clip3sig__M4",
+  "elapsed_s": 192.2986776828766
+}

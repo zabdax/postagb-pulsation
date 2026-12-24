@@ -1,0 +1,12 @@
+{
+  "canon": "AFGL2688",
+  "target": "AFGL 2688",
+  "variant": "spline500",
+  "model": "M4",
+  "n_obs": 450,
+  "lnz": 1196.4525452846574,
+  "ess": 1415.262312063145,
+  "hit_maxcall": false,
+  "task": "detrend__AFGL2688__spline500__M4",
+  "elapsed_s": 88.81514477729797
+}

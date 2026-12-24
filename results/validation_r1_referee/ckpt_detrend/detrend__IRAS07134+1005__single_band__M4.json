@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS07134+1005",
+  "target": "IRAS 07134+1005",
+  "variant": "single_band",
+  "model": "M4",
+  "n_obs": 167,
+  "lnz": 376.09218479717117,
+  "ess": 1087.8298666165433,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS07134+1005__single_band__M4",
+  "elapsed_s": 45.90027642250061
+}

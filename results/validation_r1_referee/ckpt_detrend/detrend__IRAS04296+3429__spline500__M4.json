@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS04296+3429",
+  "target": "IRAS 04296+3429",
+  "variant": "spline500",
+  "model": "M4",
+  "n_obs": 1321,
+  "lnz": 1960.9347690608581,
+  "ess": 1795.0610846954642,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS04296+3429__spline500__M4",
+  "elapsed_s": 356.85003113746643
+}

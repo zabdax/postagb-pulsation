@@ -1,0 +1,8 @@
+{
+  "canon": "IRAS20000+3239",
+  "variant": "v_only",
+  "model": "M4",
+  "skipped": true,
+  "task": "detrend__IRAS20000+3239__v_only__M4",
+  "elapsed_s": 0.46738433837890625
+}

@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS20000+3239",
+  "target": "IRAS 20000+3239",
+  "variant": "single_band",
+  "model": "M4",
+  "n_obs": 561,
+  "lnz": -205.2519071642423,
+  "ess": 1371.799331385673,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS20000+3239__single_band__M4",
+  "elapsed_s": 79.94235730171204
+}

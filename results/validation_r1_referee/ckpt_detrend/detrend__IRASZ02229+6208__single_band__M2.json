@@ -1,0 +1,15 @@
+{
+  "canon": "IRASZ02229+6208",
+  "target": "IRAS Z02229+6208",
+  "variant": "single_band",
+  "model": "M2",
+  "n_obs": 155,
+  "lnz": 297.9728820649135,
+  "ess": 1097.1258797059863,
+  "hit_maxcall": false,
+  "Q_50": 1.461651879185557,
+  "Q_95": 2.2777014404871405,
+  "sigma_50": 0.13005411750091983,
+  "task": "detrend__IRASZ02229+6208__single_band__M2",
+  "elapsed_s": 24.849897384643555
+}

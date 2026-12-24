@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS20000+3239",
+  "target": "IRAS 20000+3239",
+  "variant": "clip3sig",
+  "model": "M4",
+  "n_obs": 790,
+  "lnz": 49.36411190658417,
+  "ess": 1584.8606505724229,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS20000+3239__clip3sig__M4",
+  "elapsed_s": 95.83046269416809
+}

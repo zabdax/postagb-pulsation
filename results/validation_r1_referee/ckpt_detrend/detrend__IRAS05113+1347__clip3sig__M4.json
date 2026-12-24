@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS05113+1347",
+  "target": "IRAS 05113+1347",
+  "variant": "clip3sig",
+  "model": "M4",
+  "n_obs": 115,
+  "lnz": 191.07431854633177,
+  "ess": 1290.8606376910125,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS05113+1347__clip3sig__M4",
+  "elapsed_s": 72.30682587623596
+}

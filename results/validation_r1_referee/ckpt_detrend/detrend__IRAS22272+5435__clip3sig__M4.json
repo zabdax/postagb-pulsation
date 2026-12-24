@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS22272+5435",
+  "target": "IRAS 22272+5435",
+  "variant": "clip3sig",
+  "model": "M4",
+  "n_obs": 1131,
+  "lnz": 2665.4784515323163,
+  "ess": 1567.661944184202,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS22272+5435__clip3sig__M4",
+  "elapsed_s": 327.9967987537384
+}

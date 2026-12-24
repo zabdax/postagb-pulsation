@@ -2,7 +2,7 @@
 
 <h1>postagb-pulsation</h1>
 
-<p><b>Stochastic Damping, Mode Identifiability, and Secular Period-Drift Limits Across Post-AGB Evolution</b></p>
+<p><b>Short-Lived Oscillations, Not Coherent Beating, in Cool Post-AGB Stars</b></p>
 
 <p>Code, archival photometry, frozen sampler outputs, and a one-command reproducibility check</p>
 
@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24961193.svg)](https://doi.org/10.5281/zenodo.24961193)
 [![release](https://img.shields.io/badge/release-v3.9-24292f?style=flat-square)](https://github.com/zabdax/postagb-pulsation/releases/tag/v3.9)
 [![pipeline](https://img.shields.io/badge/pipeline-v3.7%20frozen-24292f?style=flat-square)](pipeline/)
-[![tests](https://img.shields.io/badge/pytest-22%20passed-2ea44f?style=flat-square)](tests/)
+[![tests](https://img.shields.io/badge/pytest-25%20passed-2ea44f?style=flat-square)](tests/)
 <br>
 [![python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 [![dynesty](https://img.shields.io/badge/sampler-dynesty-57606a?style=flat-square)](https://github.com/joshspeagle/dynesty)
@@ -18,7 +18,8 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--2322--8553-a6ce39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0002-2322-8553)
 [![license](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE)
 
-[Findings](#findings) &nbsp;·&nbsp;
+[Current results](#current) &nbsp;·&nbsp;
+[v3.9 findings](#findings) &nbsp;·&nbsp;
 [Reproduce](#reproduce) &nbsp;·&nbsp;
 [Models](#models) &nbsp;·&nbsp;
 [Validation](#validation) &nbsp;·&nbsp;
@@ -55,7 +56,7 @@ here, without refitting a model. The accompanying manuscript is not distributed 
 repository.
 
 > [!IMPORTANT]
-> **What feeds the published numbers.** The frozen pipeline
+> **What feeds the v3.9 numbers.** The frozen pipeline
 > [`pipeline/kaggle_q1_postagb_pipeline_v37.py`](pipeline/kaggle_q1_postagb_pipeline_v37.py) and its outputs in
 > [`results/v37/`](results/v37/), plus three validation layers that reuse its likelihoods unchanged:
 > [`validation_v37_stress/`](results/validation_v37_stress/),
@@ -64,9 +65,39 @@ repository.
 > [`pipeline/history/`](pipeline/history/) and the pilot in [`pilot/`](pilot/) are kept for provenance only.
 > See [`REPO_STATUS.md`](REPO_STATUS.md).
 
+<a id="current"></a>
+
+## Current results (after v3.9)
+
+The main analysis now leaves the periods free over 15-250 d and allows red noise in both competing models.
+**This changes one headline of v3.9: coherent beating is rejected in seven of the ten well-observed shells, not in all ten.**
+
+| Question | Result | Files |
+|---|---|---|
+| Do the stars beat coherently? | Rejected in **7 of 10** shells, by 7.9 to 31.8 in ln Z. Inconclusive in IRAS 05113+1347 and IRAS 05341+0852 (about 100 epochs each) and in IRAS Z02229+6208 (depends on the noise model). | [`main_results.csv`](results/summary_main/main_results.csv) |
+| How reliable is the test? | 450 simulated light curves on the real dates. With 300 or more epochs, 3 of 240 beating stars are mistaken for damped oscillators; with about 100 epochs, 22 of 60. All 150 simulated oscillators are identified. | [`simulations.csv`](results/summary_main/simulations.csv) |
+| How strong is the damping? | Typical Q = 2.4 (68% interval 1.7-3.2), or 3.1 (2.2-4.4) with red noise included. | [`hierarchical.json`](results/revision_r2/hierarchical.json) |
+| Does the spline create the oscillation in IRAS 19500-1709? | No. It survives by 17.0 when the slow dimming is modelled and not filtered out. | [`without_spline.csv`](results/summary_main/without_spline.csv) |
+| Random driving or chaos? | Open for most stars. R Sct has a similarly low Q but is strongly nonlinear. | [`revision_r2/chaos/`](results/revision_r2/chaos/) |
+| Period drift? | None detected; limits from a single drifting sinusoid are not valid for these stars. | [`drift.csv`](results/summary_main/drift.csv) |
+| Do the numbers hold in a second program? | Yes. [`r6_independent.py`](scripts/r6_independent.py) shares no code with the rest and uses a different sampler. | [`independent_check.csv`](results/summary_main/independent_check.csv) |
+
+Plans written before the fits: [`five/PLAN.md`](five/PLAN.md), [`review/PLAN.md`](review/PLAN.md), [`wider_search/CUTS.md`](wider_search/CUTS.md).
+Reply to the external review: [`review/RESPONSE.md`](review/RESPONSE.md).
+
+Rebuild the current tables and figures from the stored fits (about a minute, no refitting; LaTeX fragments and figures go to an ignored `paper/` folder):
+
+```bash
+python scripts/r7_summary.py
+python scripts/r2_macros.py && python scripts/r4_macros.py && python scripts/r5_macros.py && python scripts/r2_figures.py
+```
+
+The fits ran on GitHub Actions; the workflows are in [`docs/cloud_workflows/`](docs/cloud_workflows/) and the runs in [byzubooo-svg/RFG_Stars](https://github.com/byzubooo-svg/RFG_Stars/actions).
+The Zenodo record is release v3.9 and does not contain this section's results yet.
+
 <a id="findings"></a>
 
-## <img src="docs/assets/icons/results.svg" width="16" height="16" alt=""> Key findings
+## <img src="docs/assets/icons/results.svg" width="16" height="16" alt=""> Findings of v3.9 (narrow period windows; partly superseded, see above)
 
 | Question | Result | Source |
 |---|---|---|

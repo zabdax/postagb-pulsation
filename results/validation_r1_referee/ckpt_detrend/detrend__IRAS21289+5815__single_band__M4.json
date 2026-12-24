@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS21289+5815",
+  "target": "IRAS 21289+5815",
+  "variant": "single_band",
+  "model": "M4",
+  "n_obs": 1082,
+  "lnz": 2158.401536713748,
+  "ess": 1135.6855828778694,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS21289+5815__single_band__M4",
+  "elapsed_s": 41.88382434844971
+}

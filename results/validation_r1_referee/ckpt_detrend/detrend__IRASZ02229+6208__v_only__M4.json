@@ -1,0 +1,12 @@
+{
+  "canon": "IRASZ02229+6208",
+  "target": "IRAS Z02229+6208",
+  "variant": "v_only",
+  "model": "M4",
+  "n_obs": 146,
+  "lnz": 261.9747770911849,
+  "ess": 1043.3005010771064,
+  "hit_maxcall": false,
+  "task": "detrend__IRASZ02229+6208__v_only__M4",
+  "elapsed_s": 20.632238149642944
+}

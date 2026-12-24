@@ -1,0 +1,15 @@
+{
+  "canon": "AFGL2688",
+  "target": "AFGL 2688",
+  "variant": "clip3sig",
+  "model": "M2",
+  "n_obs": 450,
+  "lnz": 1201.7928677726163,
+  "ess": 1408.1281837071185,
+  "hit_maxcall": false,
+  "Q_50": 1.8871832330302367,
+  "Q_95": 2.953369388568768,
+  "sigma_50": 0.03355351494988087,
+  "task": "detrend__AFGL2688__clip3sig__M2",
+  "elapsed_s": 174.53095531463623
+}

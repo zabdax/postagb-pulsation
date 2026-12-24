@@ -1,0 +1,15 @@
+{
+  "canon": "AFGL2688",
+  "target": "AFGL 2688",
+  "variant": "single_band",
+  "model": "M2",
+  "n_obs": 234,
+  "lnz": 586.1970149146061,
+  "ess": 1098.2080391591924,
+  "hit_maxcall": false,
+  "Q_50": 1.8926591945865938,
+  "Q_95": 3.0825984635772605,
+  "sigma_50": 0.026347979755269188,
+  "task": "detrend__AFGL2688__single_band__M2",
+  "elapsed_s": 36.769548177719116
+}

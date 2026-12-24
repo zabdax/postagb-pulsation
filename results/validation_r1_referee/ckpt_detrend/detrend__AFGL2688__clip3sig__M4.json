@@ -1,0 +1,12 @@
+{
+  "canon": "AFGL2688",
+  "target": "AFGL 2688",
+  "variant": "clip3sig",
+  "model": "M4",
+  "n_obs": 450,
+  "lnz": 1193.4834978339422,
+  "ess": 1375.4521171018994,
+  "hit_maxcall": false,
+  "task": "detrend__AFGL2688__clip3sig__M4",
+  "elapsed_s": 48.272088050842285
+}

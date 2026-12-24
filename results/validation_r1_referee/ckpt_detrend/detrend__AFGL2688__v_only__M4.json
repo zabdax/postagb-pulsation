@@ -1,0 +1,12 @@
+{
+  "canon": "AFGL2688",
+  "target": "AFGL 2688",
+  "variant": "v_only",
+  "model": "M4",
+  "n_obs": 216,
+  "lnz": 506.41601055166757,
+  "ess": 1074.233956170603,
+  "hit_maxcall": false,
+  "task": "detrend__AFGL2688__v_only__M4",
+  "elapsed_s": 25.986477375030518
+}

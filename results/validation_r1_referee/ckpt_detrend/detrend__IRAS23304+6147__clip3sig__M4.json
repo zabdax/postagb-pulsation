@@ -1,0 +1,12 @@
+{
+  "canon": "IRAS23304+6147",
+  "target": "IRAS 23304+6147",
+  "variant": "clip3sig",
+  "model": "M4",
+  "n_obs": 389,
+  "lnz": 1012.6089650078005,
+  "ess": 1355.9937258022626,
+  "hit_maxcall": false,
+  "task": "detrend__IRAS23304+6147__clip3sig__M4",
+  "elapsed_s": 86.38477373123169
+}
