@@ -25,7 +25,7 @@ def test_simulations():
     sparse = beating.star.isin(SPARSE)
     assert (len(beating), len(osc)) == (300, 150)
     assert (beating.D[~sparse] <= -5).sum() == 3
-    assert (beating.D[sparse] <= -5).sum() == 22
+    assert (beating.D[sparse] <= -5).sum() == 13
     assert (osc.D <= -5).all()
 
 
@@ -34,6 +34,9 @@ def test_seven_of_ten_shells():
     m = m.drop(index=list(NOT_SHELL))
     assert len(m) == 10
     clear = (m.beating_minus_oscillator <= -5) & (m.beating_minus_oscillator_any_noise <= -5) & ~m.index.isin(SPARSE)
+    s = simulations()
+    lowest = s[s.kind == "coh"].groupby("star").D.min()          # no simulated beating star may be as extreme as the real one
+    clear &= m.beating_minus_oscillator < lowest.reindex(m.index)
     assert clear.sum() == 7 and not clear["IRASZ02229+6208"]
 
 

@@ -74,13 +74,19 @@ The main analysis now leaves the periods free over 15-250 d and allows red noise
 
 | Question | Result | Files |
 |---|---|---|
-| Do the stars beat coherently? | Rejected in **7 of 10** shells, by 7.9 to 31.8 in ln Z. Inconclusive in IRAS 05113+1347 and IRAS 05341+0852 (about 100 epochs each) and in IRAS Z02229+6208 (depends on the noise model). | [`main_results.csv`](results/summary_main/main_results.csv) |
-| How reliable is the test? | 450 simulated light curves on the real dates. With 300 or more epochs, 3 of 240 beating stars are mistaken for damped oscillators; with about 100 epochs, 22 of 60. All 150 simulated oscillators are identified. | [`simulations.csv`](results/summary_main/simulations.csv) |
-| How strong is the damping? | Typical Q = 2.4 (68% interval 1.7-3.2), or 3.1 (2.2-4.4) with red noise included. | [`hierarchical.json`](results/revision_r2/hierarchical.json) |
-| Does the spline create the oscillation in IRAS 19500-1709? | No. It survives by 17.0 when the slow dimming is modelled and not filtered out. | [`without_spline.csv`](results/summary_main/without_spline.csv) |
-| Random driving or chaos? | Open for most stars. R Sct has a similarly low Q but is strongly nonlinear. | [`revision_r2/chaos/`](results/revision_r2/chaos/) |
+| Do the stars beat coherently? | Rejected in **7 of 10** shells, by 11.5 to 31.4 in ln Z, also against modes of varying amplitude, harmonics, and a third mode. Inconclusive in IRAS 05113+1347, IRAS 05341+0852 (about 100 epochs each), and IRAS Z02229+6208. | [`main_results.csv`](results/summary_main/main_results.csv) |
+| How reliable is the test? | 450 simulated light curves on the real dates. With 300 or more epochs, 3 of 240 beating stars are mistaken for damped oscillators; with about 100 epochs, 13 of 60. All 150 simulated oscillators are identified. | [`simulations.csv`](results/summary_main/simulations.csv) |
+| Do the stars oscillate at all? | Six of the ten do, against six noise models. Four are undecided. | [`main_results.csv`](results/summary_main/main_results.csv) |
+| How strong is the damping? | Typical Q = 2.7 (68% interval 1.8-3.9). | [`population_current.json`](results/revision_r2/population_current.json) |
+| Does the spline create the oscillation in IRAS 19500-1709? | No. It survives by 17.2 when the slow dimming is modelled and not filtered out. | [`without_spline.csv`](results/summary_main/without_spline.csv) |
+| Random driving or chaos? | Open. No significant nonlinearity in the shells; R Sct has a similarly low Q but is strongly nonlinear. | [`revision_r2/chaos/`](results/revision_r2/chaos/) |
 | Period drift? | None detected; limits from a single drifting sinusoid are not valid for these stars. | [`drift.csv`](results/summary_main/drift.csv) |
 | Do the numbers hold in a second program? | Yes. [`r6_independent.py`](scripts/r6_independent.py) shares no code with the rest and uses a different sampler. | [`independent_check.csv`](results/summary_main/independent_check.csv) |
+
+> [!NOTE]
+> **Corrected on 2026-12-27.** The Valparaiso photometry comes without errors for single measurements. The pipeline had assigned 0.015 mag;
+> the published range is 0.005-0.010 mag. The results above use 0.005 mag plus a fitted noise term (`VUO_ERR=0.005 SIM_JIT=0.006` for the scripts).
+> The results with the old value are in [`results/errors_0015/`](results/errors_0015/). They give the same seven rejections of beating.
 
 Plans written before the fits: [`five/PLAN.md`](five/PLAN.md), [`review/PLAN.md`](review/PLAN.md), [`wider_search/CUTS.md`](wider_search/CUTS.md).
 Reply to the external review: [`review/RESPONSE.md`](review/RESPONSE.md).
@@ -89,6 +95,7 @@ Rebuild the current tables and figures from the stored fits (about a minute, no 
 
 ```bash
 python scripts/r7_summary.py
+python scripts/r9_population.py
 python scripts/r2_macros.py && python scripts/r4_macros.py && python scripts/r5_macros.py && python scripts/r2_figures.py
 ```
 

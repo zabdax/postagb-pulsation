@@ -13,6 +13,9 @@ nm = lambda c: c.replace("IRAS", "IRAS ").replace("AFGL", "AFGL ").replace("-", 
 PRI, LIK, POST = "#9a9a9a", "#d07a1f", "#2b5c9e"; TN = truncnorm(0, 4, loc=0, scale=.5)
 
 
+def post(c): f = R2 / f"posteriors/real_{c}_M2RN.npz"; return f if f.exists() else R2 / f"posteriors/real_{c}_M2.npz"   # oscillator with red noise; M2 for the two survey stars
+
+
 def dens(x, g, lo, hi):
     """KDE with reflection at the prior bounds."""
     k = gaussian_kde(np.r_[x, 2 * lo - x, 2 * hi - x], bw_method=0.22 * (x.std() / np.r_[x, 2 * lo - x, 2 * hi - x].std())  if x.std() > 0 else None)
@@ -22,7 +25,7 @@ def dens(x, g, lo, hi):
 def prior_lik_post():
     fig, ax = plt.subplots(12, 3, figsize=(7.1, 9.0)); L = [(np.log(1e-3), 0.0), (np.log(15), np.log(250)), (np.log(.5), np.log(50))]
     for i, c in enumerate(STARS):
-        s = np.load(R2 / f"posteriors/real_{c}_M2.npz")["samples"].astype(float)[:6000]; X = [np.log(s[:, 0]), np.log(s[:, 1]), -np.log(np.clip(s[:, 2], .02, 2))]
+        s = np.load(post(c))["samples"].astype(float)[:6000]; X = [np.log(s[:, 0]), np.log(s[:, 1]), -np.log(np.clip(s[:, 2], .02, 2))]
         for j, (x, (lo, hi)) in enumerate(zip(X, L)):
             a = ax[i, j]; g = np.linspace(lo, hi, 700); po = dens(x, g, lo, hi)
             pr = np.full_like(g, 1 / (hi - lo)) if j < 2 else TN.pdf(np.exp(-g)) * np.exp(-g)
@@ -37,12 +40,12 @@ def prior_lik_post():
 
 
 def population():
-    H = json.loads((R2 / "hierarchical.json").read_text()); B = H["real"]["baseline"]; G = np.load(R2 / "hier_baseline_grid.npz")
+    B = json.loads((R2 / "population_current.json").read_text())["baseline"]; G = np.load(R2 / "hier_baseline_grid.npz")
     fig, ax = plt.subplots(1, 3, figsize=(7.1, 2.9), gridspec_kw=dict(width_ratios=[1.25, 1, 1])); a = ax[0]
     for i, c in enumerate(B["stars"][::-1]):
-        q = 1 / np.clip(np.load(R2 / f"posteriors/real_{c}_M2.npz")["samples"][:, 2], .01, 2); r = np.percentile(q, [2.5, 50, 97.5]); s = B["Q_shrunk"][c]
+        q = 1 / np.clip(np.load(post(c))["samples"][:, 2], .01, 2); r = np.percentile(q, [2.5, 50, 97.5]); s = B["Q_shrunk"][c]
         a.plot(r[[0, 2]], [i + .16] * 2, color="#9a9a9a", lw=1.2); a.plot(r[1], i + .16, "o", color="#9a9a9a", ms=3.5); a.plot([s[0], s[2]], [i - .16] * 2, color=POST, lw=1.6); a.plot(s[1], i - .16, "o", color=POST, ms=4)
-    m = B["median_Q"]; a.axvspan(m[0], m[4], color=LIK, alpha=.18, lw=0); a.axvline(m[2], color=LIK, lw=1); a.set_yticks(range(len(B["stars"]))); a.set_yticklabels([nm(c) for c in B["stars"][::-1]], fontsize=7); a.set_xscale("log"); a.minorticks_off(); a.set_xticks([.5, 1, 2, 5, 10, 20]); a.set_xticklabels(["0.5", "1", "2", "5", "10", "20"]); a.set_xlabel("Quality factor $Q$")
+    m = B["median_Q"]; a.axvspan(m[0], m[4], color=LIK, alpha=.18, lw=0); a.axvline(m[2], color=LIK, lw=1); a.set_yticks(range(len(B["stars"]))); a.set_yticklabels([nm(c) for c in B["stars"][::-1]], fontsize=7); a.set_xscale("log"); a.minorticks_off(); a.set_xticks([.5, 1, 2, 5, 10, 20, 50]); a.set_xticklabels(["0.5", "1", "2", "5", "10", "20", "50"]); a.set_xlabel("Quality factor $Q$")
     a.set_title("(a) Individual and joint fits", fontsize=8, loc="left"); a = ax[1]
     p = G["pms"].T; o = np.sort(p.ravel())[::-1]; cs = o.cumsum(); lv = [o[np.searchsorted(cs, v)] for v in (.95, .68)]; a.contourf(np.exp(G["MU"]), G["S"], p, levels=[*lv, p.max() * 1.01], colors=["#b9cce3", "#5f8bbf"]); a.set_xscale("log"); a.minorticks_off(); a.set_xticks([1, 2, 5, 10]); a.set_xticklabels(["1", "2", "5", "10"]); a.set_xlim(.6, 12); a.set_xlabel("Typical $Q$"); a.set_ylabel("Scatter in $\\ln Q$"); a.set_title("(b) Population", fontsize=8, loc="left"); a = ax[2]
     a.plot(G["FR"], G["pf"] / G["pf"].max(), color=POST, lw=1.4); a.fill_between(G["FR"], G["pf"] / G["pf"].max(), color=POST, alpha=.3, lw=0); a.axhline(1 / len(G["FR"]) / G["pf"].max(), color=PRI, ls="--", lw=1.1); a.set_yticks([]); a.set_xlim(0, 1); a.set_ylim(0, 1.08); a.set_xlabel("Fraction that oscillate"); a.set_title("(c) Fraction", fontsize=8, loc="left")

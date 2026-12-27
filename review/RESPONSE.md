@@ -31,3 +31,38 @@ Statements attributed to cited papers were compared with the abstracts, and with
 Only the abstract was available for Van Winckel 2003, Koenig 1999, Lombard & Koen 1993, Foster 1996, Buchler 2004, Plachy 2018, Kluska 2022, Szczerba 2007, Lindegren 2021, Breger 2002, and Hrivnak 2015 and 2024. No text was available for Eddington & Plakidis 1929 and Kass & Raftery 1995. Software and survey papers were checked for bibliographic details only.
 
 The main fits were repeated with a second program that shares no code with the first (`scripts/r6_independent.py`, `results/summary_main/independent_check.csv`), and the population model, error rates, coverage, correlation, and multiple-test corrections were recomputed separately.
+
+# Second round of reviews (2026-12-27)
+
+## Review 1
+| Comment | Checked | What was done |
+|---|---|---|
+| Table 5 shows old narrow-window values | Correct, and the text was affected too | Table 5 is now built from the free-period fits with the class names of Table 3. The sentence that three of the five stars favor red noise did not hold for these fits and is gone: four of the five are undecided. |
+| Kendall trend does not match Fig. 3a | Correct | Computed for the ten shells from the plotted values: tau = 0.56, p = 0.03. The two stars without pointed photometry are left out, and the text says why. |
+| Table A2 differs slightly from Table 3 | Correct | The note says that these are separate runs of the first analysis. |
+| Name the noise models | Correct | All six are listed, and the same six are now used for every star. |
+| Add p_quad to Table 4 | Agreed | Added. |
+| "Published" in Table A10 (was A9) | Correct | Now "Nominal". |
+| Lead with the heterogeneous mix in Section 2.2 | Agreed | Reordered. |
+| "At Q = 2" missing; "R. Sct"; unresolved markers in Table 3 | Not present in the source | These come from text extraction of the PDF. |
+| New Zenodo release | Correct | To be made by the author. |
+
+## Review 2
+| Comment | Assessment | What was done |
+|---|---|---|
+| Physical interpretation underdetermined | Agreed; it is a limit of the data | Stated more plainly in Section 5.1, with the comparison that would settle it. |
+| Small, biased sample | Agreed; already stated | The headline now also gives the count without AFGL 2688 (six of nine). |
+| Dependence on the noise model | Agreed | Six noise models for every star, compared like with like. |
+| Title slightly strong | A matter of taste; the reviewer calls the change optional | Kept. The abstract and conclusions limit the claim to well-sampled stars. |
+| Compare with physical pulsation models | Beyond this paper | Named as the next step. |
+| Fuller physical alternatives | Partly possible | Three richer coherent models were added (Table A6). None rescues beating. |
+
+## Internal review: problems found by neither reviewer
+Plans were written before the fits where possible (`review/PLAN.md`, F to K); exceptions are marked there.
+1. **Photometric errors.** The archived Valparaiso tables list no error for single measurements. The pipeline assigned 0.015 mag and the paper called it a formal error. The published range is 0.005-0.010 mag. The whole main analysis was repeated with 0.005 mag plus fitted jitter. Old results: `results/errors_0015/`.
+   * Unchanged: beating rejected in the same seven shells, now by 11.5 to 31.4; the no-spline result for IRAS 19500-1709; no drift.
+   * Changed: IRAS 07134+1005 is undecided (was a kernel-sensitive oscillator); most shells need a fast noise component; typical Q is 2.7 (was 2.4 without and 3.1 with noise); the weak sign of nonlinearity is gone; R Sct-like nonlinearity is disfavored in IRAS 22272+5435 and no longer in IRAS 19500-1709; the five added stars raise the typical Q.
+   * The definition of the classes was changed after these results had been seen, because a single oscillator was being compared with two-component noise. The outcome of the old rule is given in Section 4.3.
+2. **Only one coherent model had red noise.** Varying amplitudes, harmonics, and a third mode were added.
+3. **Noise stronger than the signal had not been simulated.** 140 such light curves were added; three pass both criteria.
+4. **Adequacy was never tested.** Forecast errors now have the expected variance. Outliers exist in five shells; removing them changes nothing.
