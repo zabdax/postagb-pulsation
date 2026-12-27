@@ -95,3 +95,21 @@ Plans were written before the fits where possible (`review/PLAN.md`, F to K); ex
 * Appendix A.5 gave a range for doublets with harmonics (15.2 to 57.1) from the first analysis that conflicted with Table A6 (4.7 to 42.6). It now uses Table A6.
 * The note of Table A2 said its values differ "slightly" from Table 3. Some differ a lot, and the note says so.
 * Unresolved upper ends of Q are now marked in Table 5 as in Table 3. Table 4 follows the order of Table 3, Table A7 names the star above each block, and Table A4 has one decimal like the other tables.
+
+# Fourth round (27 December 2026)
+| Comment | Assessment | What was done |
+|---|---|---|
+| Equation (4): the oscillator can still be told from a sinusoid at this limit | Correct | Explanation rewritten: the limit marks where the upper bound on Q is no longer set by the data. The formula is unchanged. |
+| Figure 4: likelihood of IRAS 23304+6147 climbs to Q = 50 | An artefact of our plot | Samples above 50 had been moved to the edge. Plotted correctly the likelihood falls. 1.0% of the posterior lies above Q = 50, against 3.2% of the prior. |
+| One coherent mode with red noise was not tested | Correct | Fitted for the ten shells. Disfavoured by 8.8 to 30.8 in the seven (Table A6). |
+| One noise term cannot describe fast and slow variability | Correct, and it matters | Two noise terms allowed on both sides instead of an argument from the old errors (PLAN, L). All seven verdicts hold, but IRAS 22223+4327 falls from 18.4 to 6.2. In 40 simulations for this star one is as extreme (PLAN, M). The paper calls this case weaker. |
+| Same issue for Q (our own follow-up) | - | With a second noise term the typical Q is 3.9 (2.5-5.8) instead of 2.7 (1.8-3.9). Both are in the abstract. |
+| Nonlinearity test uses the oscillator alone | Justified, but had not been explained | The data are averaged in bins of P/16, wider than the fast noise is correlated. Explained in Section 3.7, with the caveat for IRAS 06530-0213. |
+| 11.5 appears in no table; convergence with three modes | Correct | Table A6 has a column for every variant and one for the best of all. Agreement between runs: 1.6 for three modes, 2.6 at most. |
+| Reason for leaving out a single Ornstein-Uhlenbeck term | Correct | Replaced by a test: adding it changes the typical Q by less than 0.01. |
+| Luminosities of three stars with high RUWE in Table 1 | Correct | Removed. |
+| Time warp formula missing | Correct | Restored; the noise term is evaluated on the same axis. |
+| Table 5 without Q_res | Correct | Column added. |
+| Clipped label in Figure 5; star order in Figures 4 to 6 | Correct | Fixed. |
+| Table 2 defines the drifting model with M2; labels a-d missing in Table A3; markers in Table 3; missing "At" | Not so in the current version | None needed. |
+| Unified Zenodo release | Agreed | To be made by the author. |

@@ -8,7 +8,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parents[1]; R2 = ROOT / "results" / "revision_r2"; FIG = ROOT / "paper" / "figures"; FIG.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42, "font.family": "DejaVu Sans"})
-STARS = ["IRAS22223+4327", "IRAS04296+3429", "IRAS23304+6147", "IRAS19500-1709", "IRAS22272+5435", "AFGL2688", "IRASZ02229+6208", "IRAS07134+1005", "IRAS05113+1347", "IRAS05341+0852", "IRAS20000+3239", "IRAS21289+5815"]
+STARS = ["IRAS04296+3429", "IRAS23304+6147", "IRAS22223+4327", "IRAS19500-1709", "IRAS22272+5435", "AFGL2688", "IRAS07134+1005", "IRAS05113+1347", "IRASZ02229+6208", "IRAS05341+0852", "IRAS20000+3239", "IRAS21289+5815"]
 nm = lambda c: c.replace("IRAS", "IRAS ").replace("AFGL", "AFGL ").replace("-", "\u2212")
 PRI, LIK, POST = "#9a9a9a", "#d07a1f", "#2b5c9e"; TN = truncnorm(0, 4, loc=0, scale=.5)
 
@@ -16,8 +16,9 @@ PRI, LIK, POST = "#9a9a9a", "#d07a1f", "#2b5c9e"; TN = truncnorm(0, 4, loc=0, sc
 def post(c): f = R2 / f"posteriors/real_{c}_M2RN.npz"; return f if f.exists() else R2 / f"posteriors/real_{c}_M2.npz"   # oscillator with red noise; M2 for the two survey stars
 
 
-def dens(x, g, lo, hi):
-    """KDE with reflection at the prior bounds."""
+def dens(x, g, lo, hi, open_top=False):
+    """KDE with reflection at the prior bounds. open_top: the range plotted ends below the largest values, so nothing is reflected or moved there."""
+    if open_top: return 2 * gaussian_kde(np.r_[x, 2 * lo - x], bw_method=0.22 * (x.std() / np.r_[x, 2 * lo - x].std()))(g)
     k = gaussian_kde(np.r_[x, 2 * lo - x, 2 * hi - x], bw_method=0.22 * (x.std() / np.r_[x, 2 * lo - x, 2 * hi - x].std())  if x.std() > 0 else None)
     return 3 * k(g)
 
@@ -25,9 +26,9 @@ def dens(x, g, lo, hi):
 def prior_lik_post():
     fig, ax = plt.subplots(12, 3, figsize=(7.1, 9.0)); L = [(np.log(1e-3), 0.0), (np.log(15), np.log(250)), (np.log(.5), np.log(50))]
     for i, c in enumerate(STARS):
-        s = np.load(post(c))["samples"].astype(float)[:6000]; X = [np.log(s[:, 0]), np.log(s[:, 1]), -np.log(np.clip(s[:, 2], .02, 2))]
+        s = np.load(post(c))["samples"].astype(float)[:6000]; X = [np.log(s[:, 0]), np.log(s[:, 1]), -np.log(np.clip(s[:, 2], 1e-5, 2))]
         for j, (x, (lo, hi)) in enumerate(zip(X, L)):
-            a = ax[i, j]; g = np.linspace(lo, hi, 700); po = dens(x, g, lo, hi)
+            a = ax[i, j]; g = np.linspace(lo, hi, 700); po = dens(x, g, lo, hi, j == 2)
             pr = np.full_like(g, 1 / (hi - lo)) if j < 2 else TN.pdf(np.exp(-g)) * np.exp(-g)
             lk = np.where(pr > 1e-6, po / pr, 0); lk[po < 2e-2 * po.max()] = np.nan; m = po.max()
             a.fill_between(np.exp(g), po / m, color=POST, alpha=.35, lw=0); a.plot(np.exp(g), po / m, color=POST, lw=1); a.plot(np.exp(g), pr / m if j == 2 else pr / m, color=PRI, lw=1.2, ls="--"); a.plot(np.exp(g), lk / np.nanmax(lk), color=LIK, lw=.9)
@@ -36,13 +37,14 @@ def prior_lik_post():
         ax[i, 0].text(.02, .95, nm(c), transform=ax[i, 0].transAxes, va="top", fontsize=7.5)
     for j, t in enumerate(["Amplitude $\\sigma$ (mag)", "Period $P$ (d)", "Quality factor $Q$"]): ax[11, j].set_xlabel(t)
     h = [plt.Line2D([], [], color=PRI, ls="--", lw=1.2), plt.Line2D([], [], color=LIK, lw=1), plt.Line2D([], [], color=POST, lw=1)]
-    fig.legend(h, ["Prior", "Marginal likelihood", "Posterior"], loc="upper center", ncol=3, frameon=False); fig.subplots_adjust(.02, .055, .985, .965, .12, .28); fig.savefig(FIG / "fig_r2_prior_like_post.pdf"); plt.close(fig)
+    fig.legend(h, ["Prior", "Marginal likelihood", "Posterior"], loc="upper center", ncol=3, frameon=False); fig.subplots_adjust(.02, .055, .985, .965, .12, .28); fig.savefig(FIG / "fig_r2_prior_like_post.pdf", bbox_inches="tight", pad_inches=.06); plt.close(fig)
 
 
 def population():
     B = json.loads((R2 / "population_current.json").read_text())["baseline"]; G = np.load(R2 / "population_current_grid.npz")
     w = G["pms"].sum(1); assert abs(np.exp(np.interp(.5, w.cumsum() / w.sum(), G["MU"])) / B["median_Q"][2] - 1) < .03, "grid and summary come from different runs"
     fig, ax = plt.subplots(1, 3, figsize=(7.1, 2.9), gridspec_kw=dict(width_ratios=[1.25, 1, 1])); a = ax[0]
+    B["stars"] = [c for c in STARS if c in B["stars"]]
     for i, c in enumerate(B["stars"][::-1]):
         q = 1 / np.clip(np.load(post(c))["samples"][:, 2], .01, 2); r = np.percentile(q, [2.5, 50, 97.5]); s = B["Q_shrunk"][c]
         a.plot(r[[0, 2]], [i + .16] * 2, color="#9a9a9a", lw=1.2); a.plot(r[1], i + .16, "o", color="#9a9a9a", ms=3.5); a.plot([s[0], s[2]], [i - .16] * 2, color=POST, lw=1.6); a.plot(s[1], i - .16, "o", color=POST, ms=4)
@@ -50,7 +52,7 @@ def population():
     a.set_title("(a) Individual and joint fits", fontsize=8, loc="left"); a = ax[1]
     p = G["pms"].T; o = np.sort(p.ravel())[::-1]; cs = o.cumsum(); lv = [o[np.searchsorted(cs, v)] for v in (.95, .68)]; a.contourf(np.exp(G["MU"]), G["S"], p, levels=[*lv, p.max() * 1.01], colors=["#b9cce3", "#5f8bbf"]); a.set_xscale("log"); a.minorticks_off(); a.set_xticks([1, 2, 5, 10]); a.set_xticklabels(["1", "2", "5", "10"]); a.set_xlim(.6, 12); a.set_xlabel("Typical $Q$"); a.set_ylabel("Scatter in $\\ln Q$"); a.set_title("(b) Population", fontsize=8, loc="left"); a = ax[2]
     a.plot(G["FR"], G["pf"] / G["pf"].max(), color=POST, lw=1.4); a.fill_between(G["FR"], G["pf"] / G["pf"].max(), color=POST, alpha=.3, lw=0); a.axhline(1 / len(G["FR"]) / G["pf"].max(), color=PRI, ls="--", lw=1.1); a.set_yticks([]); a.set_xlim(0, 1); a.set_ylim(0, 1.08); a.set_xlabel("Fraction that oscillate"); a.set_title("(c) Fraction", fontsize=8, loc="left")
-    fig.tight_layout(w_pad=1); fig.savefig(FIG / "fig_r2_population.pdf"); plt.close(fig)
+    fig.tight_layout(w_pad=1); fig.savefig(FIG / "fig_r2_population.pdf", bbox_inches="tight", pad_inches=.06); plt.close(fig)
 
 
 def linearity():

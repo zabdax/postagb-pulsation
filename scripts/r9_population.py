@@ -17,19 +17,20 @@ def noises(s):
 
 load0 = H.load
 def run(stars, osc="M2RN", reds="all", **kw):
-    red = {s: float(np.logaddexp.reduce(z) - np.log(len(z))) for s in stars for z in [noises(s) if reds == "all" else noises(s)[:2]]}
+    red = {s: float(np.logaddexp.reduce(z) - np.log(len(z))) for s in stars for z in [noises(s) + ([best(s, "u")] if reds == "six" else []) if reds != "single" else noises(s)[:2]]}
     H.load = lambda d, tag, c, m: dict(lnz=red[c]) if m in ("M4", "M52") else load0(R4 / "posteriors" if c in FIVE else P, tag, c, m); H._C.clear()
     r, g = H.infer(stars, P, "real", osc=osc, **kw); H.load = load0; return r, g
 
 
 if __name__ == "__main__":
     out = {}; r, g = run(V9); out["baseline"] = r; np.savez(D / "population_current_grid.npz", MU=H.MU, S=H.S, FR=H.FR, **g)
-    for n, st, kw in (("oscillator_alone", V9, dict(osc="M2", reds="single")), ("with_AFGL2688", F.VALPO, {}), ("dense_seven", [s for s in V9 if s not in ("IRAS05113+1347", "IRAS05341+0852")], {}), ("single noise models only", V9, dict(reds="single")), ("scatter prior x0.5", V9, dict(s_scale=.35)), ("scatter prior x2", V9, dict(s_scale=1.4)), ("nine_plus_five", V9 + FIVE, {})): out[n] = run(st, **kw)[0]
+    for n, st, kw in (("oscillator_alone", V9, dict(osc="M2", reds="single")), ("with_AFGL2688", F.VALPO, {}), ("dense_seven", [s for s in V9 if s not in ("IRAS05113+1347", "IRAS05341+0852")], {}), ("single noise models only", V9, dict(reds="single")), ("scatter prior x0.5", V9, dict(s_scale=.35)), ("scatter prior x2", V9, dict(s_scale=1.4)), ("nine_plus_five", V9 + FIVE, {}), ("with single OU", V9, dict(reds="six"))): out[n] = run(st, **kw)[0]
     for n, r in out.items(): print(f"{n:26s} Q {r['median_Q']} s {r['scatter_lnQ']} f {r['f_osc']}")
     print({k: out["baseline"][k] for k in ("P_osc", "Q_new_star", "min_ess")}); (D / "population_current.json").write_text(json.dumps(out, indent=1))
     K = lambda c: "".join(dict(zip("0123456789", "Zero One Two Three Four Five Six Seven Eight Nine".split())).get(h, h if h.isalpha() else "") for h in c.split("+")[0].split("-")[0]).replace("IRAS", ""); f1, f2 = (lambda x: f"{x:.1f}"), (lambda x: f"{x:.2f}"); M = {}
     for tag, n in (("", "baseline"), ("Alone", "oscillator_alone"), ("Dense", "dense_seven"), ("Ext", "nine_plus_five")):
         r = out[n]; q, f = r["median_Q"], r["f_osc"]; M |= {f"PopQ{tag}": f1(q[2]), f"PopQ{tag}Lo": f1(q[1]), f"PopQ{tag}Hi": f1(q[3]), f"PopQ{tag}LL": f1(q[0]), f"PopQ{tag}HH": f1(q[4]), f"PopF{tag}": f2(f[2]), f"PopF{tag}LL": f2(f[0])}
+    d6 = abs(out["with single OU"]["median_Q"][2] - out["baseline"]["median_Q"][2]); M["PopSixDiff"] = "0.01" if d6 < .01 else f"{np.ceil(d6 * 10) / 10:.1f}"
     v = [out[n]["median_Q"][2] for n in ("baseline", "with_AFGL2688", "dense_seven", "single noise models only", "scatter prior x0.5", "scatter prior x2")]; B = out["baseline"]
     M |= {"PopVarMin": f1(min(v)), "PopVarMax": f1(max(v)), "PopS": f2(B["scatter_lnQ"][2]), "PopNewLo": f1(B["Q_new_star"][0]), "PopNewHi": f"{B['Q_new_star'][2]:.0f}", "PopMinEss": f"{min(B['min_ess'].values()):.0f}"} | {f"PopP{K(c)}": ("$>$0.99" if p > .99 else f2(p)) for c, p in B["P_osc"].items()}
     L = {}

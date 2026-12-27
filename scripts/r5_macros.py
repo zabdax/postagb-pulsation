@@ -50,7 +50,7 @@ for s in order:
     ok = s in V10; dash = "\\nodata"
     rows.append(rule + f"{tx(s)} & " + (f"{num(P[s][2])} [{num(P[s][0])}, {num(P[s][4])}] & {NC[s]:.0f}" if ok else f"{dash} & {dash}") + f" & {sg(Dh[s])} & {sg(on[s])} & {sg(o4[s])} & " + (f"{Q[s][2]:.2f} [{Q[s][0]:.2f}, {Q[s][4]:.2f}]{'' if res[s] else '$^{{\\rm a}}$'} & {QR[s]:.1f} & {QA[s][2]:.2f}" if ok else f"{dash} & {dash} & {dash}") + f" & {cls[s]} \\\\")
 H = ["Target", "$P$ [95\\%]", "$N_{\\rm cyc}$", "Coherent${-}$osc.", "Osc.${-}$noise", "$M_2-M_4$", "$Q$ [$Q_{025}, Q_{95}$]", "$Q_{\\rm res}$", "$Q$ ($M_2$)", "Class"]
-H2 = ["", "(d)", "", "(red noise allowed)", "(best of each)", "", "", "", "", ""]
+H2 = ["", "(d)", "", "(RN allowed)", "(best of each)", "", "", "", "", ""]
 hd = lambda h: " & ".join(f"\\colhead{{{x}}}" for x in h)
 NOTE = "All fits leave the periods free over 15--250~d. Differences are in $\\ln Z$. ``Coherent${-}$osc.''\\ is $\\ln Z_{M_{1,\\rm RN}} - \\max(\\ln Z_{M_2}, \\ln Z_{M_{2,\\rm RN}})$, in which both hypotheses include red noise; negative values favor the oscillator. ``Best noise'' is the most competitive of the red-noise kernels tested for that star. $N_{\\rm cyc} = T_{\\rm base}/P$ and $Q_{\\rm res} = 0.16\\,N_{\\rm cyc}$. $Q$ is from $M_2$ and $Q_{\\rm RN}$ from the oscillator with red noise. Osc.~(R): oscillator preferred by at least 5 over every noise kernel; Osc.~(K): over Mat\\'ern-3/2 noise only; Undecided: $|\\ln Z_{M_2} - \\ln Z_{M_4}| < 5$. $^{\\rm a}$Upper end of $Q$ unresolved ($Q_{95} > Q_{\\rm res}$)."
 def table(name, cols, cap, lab, heads, body, note, size="\\scriptsize"):
@@ -73,9 +73,23 @@ for s in V10:
     z = {}
     for m in ("CA", "CH", "C3"): r = [J(R8 / f"rich/{s}_{m}_{k}.json") for k in (0, 1)]; assert not any(x["hit"] for x in r); z[m] = max(x["lnz"] for x in r); spread[s, m] = abs(r[0]["lnz"] - r[1]["lnz"])
     RI[s] = {m: v - max(Z[s]["o"], Z[s]["o3"]) for m, v in z.items()} | {"c3": Dh[s]}
+# one coherent mode, and two noise components on both sides (PLAN, L)
+R10 = R / "results/revision_r10"; TN = {}
+for s in V10:
+    z = {}
+    for m in ("s3", "s5", "s33", "s35", "c33", "c35", "o33", "o35"): r = [J(R10 / f"{s}_{m}_{k}.json") for k in (0, 1)]; assert not any(x["hit"] for x in r), (s, m); z[m] = max(x["lnz"] for x in r); spread[s, m] = abs(r[0]["lnz"] - r[1]["lnz"])
+    TN[s] = z; ob = max(Z[s]["o"], Z[s]["o3"]); oa = max(Z[s]["o"], Z[s]["o3"], Z[s]["o5"], z["o33"], z["o35"]); c2 = max(z[m] for m in ("s33", "s35", "c33", "c35"))
+    RI[s] |= {"s3": z["s3"] - ob, "m52": Db[s], "two": c2 - oa}
+    RI[s]["all"] = max(Z[s]["c3"], Z[s]["c5"], z["s3"], z["s5"], c2, *(RI[s][m] + ob for m in ("CA", "CH", "C3"))) - oa
+print("two noise terms", {s: {m: round(v, 1) for m, v in RI[s].items()} | {"o_gain": round(max(TN[s]["o33"], TN[s]["o35"]) - max(Z[s]["o3"], Z[s]["o5"]), 1), "c_gain": round(max(TN[s]["c33"], TN[s]["c35"]) - max(Z[s]["c3"], Z[s]["c5"]), 1)} for s in V10}); print("spread r10", max(v for (s, m), v in spread.items() if m in TN[V10[0]]))
+SM = [J(f) for f in sorted((R10 / "sim22223").glob("*.json"))]; assert len(SM) == 40 and not any(x["hit"] for x in SM); _d = [x["D_all"] for x in SM]; six = [s for s in ("AFGL2688", "IRAS04296+3429", "IRAS07134+1005", "IRAS19500-1709", "IRAS22272+5435", "IRAS23304+6147")]
+M |= {"TnSimN": str(len(_d)), "TnSimK": W(sum(x <= -5 for x in _d)), "TnSimKnum": str(sum(x <= -5 for x in _d)), "TnSimMin": f"{min(_d):.1f}", "TnSimRight": W(sum(x >= 5 for x in _d)), "SixMin": f"{min(-max(RI[s].values()) for s in six):.1f}", "TnStar": f"{-max(RI['IRAS22223+4327'].values()):.1f}"}
+M["OtherSpread"] = f"{max(v for (s, m), v in spread.items() if m not in ('c3', 'c5')):.1f}"
+from math import erf; _k = np.load(R / "results/revision_r2/posteriors/real_IRAS23304+6147_M2RN.npz")["samples"][:, 2]; M |= {"TailFifty": f"{100 * (_k < .02).mean():.1f}", "TailFiftyPrior": f"{100 * erf(.02 / .5 / 2 ** .5) / erf(2 / .5 / 2 ** .5):.1f}"}
 rich = {s: max(v.values()) for s, v in RI.items()}; print("richer coherent models", {s: {m: round(x, 1) for m, x in v.items()} for s, v in RI.items()})
 RN = {"CA": "varying amplitude", "CH": "harmonics", "C3": "three modes", "c3": "two modes"}
-table("tab_r8_rich", "lrrrr", "Richer Coherent Models", "tab:rich", [["Target", "Two modes", "Varying amplitude", "Harmonics", "Three modes"]], [f"{tx(s)} & " + " & ".join(sg(RI[s][m]) for m in ("c3", "CA", "CH", "C3")) + " \\\\" for s in order if s in V10], "See text.", "\\footnotesize")
+table("tab_r8_rich", "lrrrrrrrr", "Richer Coherent Models", "tab:rich", [["Target", "Two modes", "One mode", "Varying", "Harmonics", "Three modes", "Mat\\'ern-5/2", "Two noise", "Best of"], ["", "", "", "amplitude", "", "", "allowed", "terms", "all"]], [f"{tx(s)} & " + " & ".join(sg(RI[s][m]) for m in ("c3", "s3", "CA", "CH", "C3", "m52", "two", "all")) + " \\\\" for s in order if s in V10], "See text.", "\\footnotesize")
+M["RichSpread"] = f"{max(v for (s, m), v in spread.items() if m in ('CA', 'CH', 'C3')):.1f}"; M["RichSpreadThree"] = f"{max(v for (s, m), v in spread.items() if m == 'C3'):.1f}"
 for m, t in (("CH", "Harm"), ("C3", "Three")): v = [-RI[s][m] for s in V10]; M |= {f"RichAll{t}Min": f"{min(v):.1f}", f"RichAll{t}Max": f"{max(v):.1f}"}
 gain = {s: Z[s]["o3"] - Z[s]["o"] for s in V10}; fast = [s for s in V10 if gain[s] >= 5]; M |= {"FastN": W(len(fast)), "FastNames": names(fast), "FastMin": f"{min(gain[s] for s in fast):.0f}", "FastMax": f"{max(gain[s] for s in fast):.0f}", "FastRest": f"{max(gain[s] for s in V10 if s not in fast):.1f}", "FastRhoMin": f"{min(F1[s, 'o3']['pct'][4][2] for s in fast):.0f}", "FastRhoMax": f"{max(F1[s, 'o3']['pct'][4][2] for s in fast):.0f}"}
 # relative strength of noise and signal in the fitted doublets
@@ -87,9 +101,9 @@ kt = kendalltau([P[s][2] for s in V10], [F1[s, "o3"]["pct"][0][2] for s in V10],
 R4 = R / "results/revision_r4"; QF = {}; rows = []; fz = {}
 for s in FIVE:
     z = Z[s]; a4 = z["o"] - z["3"]; n2 = max([z["3"], z["5"]] + [J(R4 / f"red2/{s}_{m}.json")["lnz"] for m in ("2OU", "M4M4", "M4M52")]); am = max(z["o"], z["o3"], z["o5"]) - n2; q, qn, p1, p2 = F1[s, "o"]["Q"], F1[s, "o3"]["Q"], F1[s, "o"]["pct"][1], F1[s, "o3"]["pct"][1]; fz[s] = klass(am); r = J(R4 / f"primary/{s}.json"); ur = "" if qn[4] <= r["baseline_yr"] * 365.25 / p2[2] / 6.4 else "$^{\\rm a}$"; l = J(R4 / f"chaos/{s}.json")["p"]; lq = J(D / f"quad/{s}.json")["p"]
-    rows.append(f"{tx(s)} & {r['n_obs']} & {r['baseline_yr']:.2f} & {num(p2[2])} [{num(p2[0])}, {num(p2[4])}] & {sg(Dh[s])} & {sg(am)} & {sg(a4)} & {qn[2]:.1f} [{num(qn[0])}, {num(qn[4])}]{ur} & {q[2]:.1f} & {l:.3f} & {lq:.3f} & {fz[s]} \\\\")
+    rows.append(f"{tx(s)} & {r['n_obs']} & {r['baseline_yr']:.2f} & {num(p2[2])} [{num(p2[0])}, {num(p2[4])}] & {sg(Dh[s])} & {sg(am)} & {sg(a4)} & {qn[2]:.1f} [{num(qn[0])}, {num(qn[4])}]{ur} & {r["baseline_yr"] * 365.25 / p2[2] / 6.4:.1f} & {q[2]:.1f} & {l:.3f} & {lq:.3f} & {fz[s]} \\\\")
     k = key(s); M |= {f"FvOM{k}": f"{a4:.1f}", f"FvOB{k}": f"{am:.1f}", f"FvP{k}": f"{p1[2]:.0f}", f"FvPN{k}": f"{p2[2]:.0f}", f"FvQ{k}": f"{q[2]:.1f}", f"FvQN{k}": f"{qn[2]:.1f}", f"FvQNLo{k}": f"{qn[0]:.1f}", f"FvQNHi{k}": num(qn[4])}
-table("tab_r5_five", "lrrrrrrlrrrl", "The Five Additional ZTF Stars", "tab:five", [["Target", "$N_{\\rm obs}$", "$T_{\\rm base}$", "$P$ [95\\%]", "Coherent${-}$osc.", "Osc.${-}$noise", "$M_2-M_4$", "$Q$ [$Q_{025}, Q_{95}$]", "$Q$ ($M_2$)", "$p$", "$p_{\\rm quad}$", "Class"], ["", "", "(yr)", "(d)", "(red noise allowed)", "(best of each)", "", "", "", "", "", ""]], rows, "See text."); print("five", fz)
+table("tab_r5_five", "lrrrrrrlrrrrl", "The Five Additional ZTF Stars", "tab:five", [["Target", "$N_{\\rm obs}$", "$T_{\\rm base}$", "$P$ [95\\%]", "Coherent${-}$osc.", "Osc.${-}$noise", "$M_2-M_4$", "$Q$ [$Q_{025}, Q_{95}$]", "$Q_{\\rm res}$", "$Q$ ($M_2$)", "$p$", "$p_{\\rm quad}$", "Class"], ["", "", "(yr)", "(d)", "(RN allowed)", "(best of each)", "", "", "", "", "", "", ""]], rows, "See text."); print("five", fz)
 
 # ---------------------------------------------------------------- B. calibration
 C = [J(f) for f in sorted((D / "calib").glob("*.json"))]; dc = np.array([c["D"] for c in C if c["kind"] == "coh"]); do = np.array([c["D"] for c in C if c["kind"] == "osc"]); hit = sum(c[m]["hit"] for c in C for m in ("c3", "o", "o3"))
@@ -105,7 +119,7 @@ SP = ["IRAS05113+1347", "IRAS05341+0852"]; DN = [s for s in V10 if s not in SP]
 for tag, G0 in (("Sparse", SP), ("Dense", DN)):
     x = np.array([c["D"] for c in C if c["kind"] == "coh" and c["star"] in G0]); k0 = int((x <= -5).sum()); M |= {f"Cal{tag}N": str(len(x)), f"Cal{tag}K": str(k0), f"Cal{tag}Pct": f"{100 * k0 / len(x):.0f}", f"Cal{tag}Hi": f"{hi1(k0, len(x)):.1f}", f"Cal{tag}Right": str(int((x >= 5).sum())), f"Cal{tag}RightPct": f"{100 * (x >= 5).mean():.0f}", f"Cal{tag}Min": f"{x.min():.1f}"}
 sure = [s for s in DN if Dh[s] <= -5 and Db[s] <= -5 and rich[s] <= -5 and not any(c["star"] == s and c["kind"] == "coh" and c["D"] <= Dh[s] for c in C)]
-M |= {"RevSureN": W(len(sure)), "RevSureNames": names(sure), "RevSureMin": f"{min(min(-Dh[s], -Db[s], -rich[s]) for s in sure):.1f}", "RevSureRichMin": f"{min(-rich[s] for s in sure):.1f}", "RevSureNoAfgl": W(len([s for s in sure if s != "AFGL2688"])), "RevSureMax": f"{max(-Dh[s] for s in sure):.1f}", "RevSureSimMin": f"{min(c['D'] for c in C if c['kind'] == 'coh' and c['star'] in sure):.1f}", "RevSureSimN": str(sum(c["kind"] == "coh" and c["star"] in sure for c in C)), "RevSureMainMin": f"{min(-Dh[s] for s in sure):.1f}"} | {f"RevDB{key(s)}": f"{-Db[s]:.1f}" for s in S12}
+M |= {"RevSureN": W(len(sure)), "RevSureNames": names(sure), "RevSureMin": f"{min(min(-Dh[s], -Db[s], -rich[s]) for s in sure):.1f}", "SureAllMin": f"{min(-RI[s]['all'] for s in sure):.1f}", "SureAllMax": f"{max(-RI[s]['all'] for s in sure):.1f}", "SureOneMin": f"{min(-RI[s]['s3'] for s in sure):.1f}", "SureOneMax": f"{max(-RI[s]['s3'] for s in sure):.1f}", "SureTwoMin": f"{min(-RI[s]['two'] for s in sure):.1f}", "SureTwoMax": f"{max(-RI[s]['two'] for s in sure):.1f}", "RevSureRichMin": f"{min(-rich[s] for s in sure):.1f}", "RevSureNoAfgl": W(len([s for s in sure if s != "AFGL2688"])), "RevSureMax": f"{max(-Dh[s] for s in sure):.1f}", "RevSureSimMin": f"{min(c['D'] for c in C if c['kind'] == 'coh' and c['star'] in sure):.1f}", "RevSureSimN": str(sum(c["kind"] == "coh" and c["star"] in sure for c in C)), "RevSureMainMin": f"{min(-Dh[s] for s in sure):.1f}"} | {f"RevDB{key(s)}": f"{-Db[s]:.1f}" for s in S12}
 print("SURE", sure)
 
 HD = [J(f) for f in (R8 / "hidden").glob("*.json")]; assert not any(h["hit"] for h in HD); hd_ = [h["c3"] - max(h["o"], h["o3"]) <= -5 for h in HD]; hb = [a and max(h["o"], h["o3"]) - max(h["3"], h["5"]) >= 5 for a, h in zip(hd_, HD)]
@@ -151,6 +165,7 @@ LT = []
 for s in order:
     v = J(R / f"results/revision_r2/chaos/{s}.json"); LT.append(f"{tx(s)} & {v['n_used']} & " + (f"{v['T']:.1f} & {v['crit95']:.1f} & {v['p']:.3f} & {QD[s]['p']:.3f} & {v['power']['rsct']['power']:.2f} & {v['power']['roessler']['power']:.2f}" if v["testable"] else " & ".join(["\\nodata"] * 6)) + " \\\\")
 table("tab_r5_linearity", "lrrrrrrr", "Test for Nonlinear Dynamics", "tab:lin", [["Target", "$n$", "$T$", "95\\% null", "$p$", "$p_{\\rm quad}$", "Power (R Sct)", "Power (R\\\"ossler)"]], LT, "See text.", "\\footnotesize")
+for s in fast: M[f"ChaosQ{key(s)}"] = f"{J(R / f'results/revision_r2/chaos/{s}.json')['theta'][2]:.1f}"
 M["QuadHolm"] = names(sig) if sig else "none"
 # noise carried by the R Sct control
 rs = pd.read_csv(R / "data/raw/aavso_rsct/rsct_visual_3day.csv"); M |= {"RsctErr": f"{rs.err.median():.2f}", "RsctRms": f"{rs.mag.std():.2f}", "RsctNoisePct": f"{100 * rs.err.median() / rs.mag.std():.0f}"}

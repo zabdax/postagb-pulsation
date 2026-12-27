@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24961193.svg)](https://doi.org/10.5281/zenodo.24961193)
 [![release](https://img.shields.io/badge/release-v3.9-24292f?style=flat-square)](https://github.com/zabdax/postagb-pulsation/releases/tag/v3.9)
 [![pipeline](https://img.shields.io/badge/pipeline-v3.7%20frozen-24292f?style=flat-square)](pipeline/)
-[![tests](https://img.shields.io/badge/pytest-26%20passed-2ea44f?style=flat-square)](tests/)
+[![tests](https://img.shields.io/badge/pytest-28%20passed-2ea44f?style=flat-square)](tests/)
 <br>
 [![python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 [![dynesty](https://img.shields.io/badge/sampler-dynesty-57606a?style=flat-square)](https://github.com/joshspeagle/dynesty)
@@ -74,10 +74,10 @@ The main analysis now leaves the periods free over 15-250 d and allows red noise
 
 | Question | Result | Files |
 |---|---|---|
-| Do the stars beat coherently? | Rejected in **7 of 10** shells, by 11.5 to 31.4 in ln Z, also against modes of varying amplitude, harmonics, and a third mode. Inconclusive in IRAS 05113+1347, IRAS 05341+0852 (about 100 epochs each), and IRAS Z02229+6208. | [`main_results.csv`](results/summary_main/main_results.csv) |
+| Do the stars beat coherently? | Rejected in **7 of 10** shells, by 13.9 to 31.4 in ln Z. In six of them the margin is at least 8.7 against every coherent model tried (varying amplitude, harmonics, one or three modes, two noise terms). In IRAS 22223+4327 it falls to 6.2 with two noise terms, which is weaker evidence. Inconclusive in IRAS 05113+1347, IRAS 05341+0852 (about 100 epochs each), and IRAS Z02229+6208. | [`main_results.csv`](results/summary_main/main_results.csv) |
 | How reliable is the test? | 450 simulated light curves on the real dates. With 300 or more epochs, 3 of 240 beating stars are mistaken for damped oscillators; with about 100 epochs, 13 of 60. All 150 simulated oscillators are identified. | [`simulations.csv`](results/summary_main/simulations.csv) |
 | Do the stars oscillate at all? | Six of the ten do, against six noise models. Four are undecided. | [`main_results.csv`](results/summary_main/main_results.csv) |
-| How strong is the damping? | Typical Q = 2.7 (68% interval 1.8-3.9). | [`population_current.json`](results/revision_r2/population_current.json) |
+| How strong is the damping? | Typical Q = 2.7 (68% interval 1.8-3.9), or 3.9 (2.5-5.8) if a second noise term is allowed ([`population.json`](results/revision_r10/population.json)). | [`population_current.json`](results/revision_r2/population_current.json) |
 | Does the spline create the oscillation in IRAS 19500-1709? | No. It survives by 17.2 when the slow dimming is modelled and not filtered out. | [`without_spline.csv`](results/summary_main/without_spline.csv) |
 | Random driving or chaos? | Open. No significant nonlinearity in the shells; R Sct has a similarly low Q but is strongly nonlinear. | [`revision_r2/chaos/`](results/revision_r2/chaos/) |
 | Period drift? | None detected; limits from a single drifting sinusoid are not valid for these stars. | [`drift.csv`](results/summary_main/drift.csv) |
@@ -95,7 +95,7 @@ Rebuild the current tables and figures from the stored fits (about a minute, no 
 
 ```bash
 python scripts/r7_summary.py
-python scripts/r9_population.py
+python scripts/r9_population.py && python scripts/r10_population.py
 python scripts/r2_macros.py && python scripts/r4_macros.py && python scripts/r5_macros.py && python scripts/r2_figures.py
 ```
 
