@@ -66,3 +66,32 @@ Plans were written before the fits where possible (`review/PLAN.md`, F to K); ex
 2. **Only one coherent model had red noise.** Varying amplitudes, harmonics, and a third mode were added.
 3. **Noise stronger than the signal had not been simulated.** 140 such light curves were added; three pass both criteria.
 4. **Adequacy was never tested.** Forecast errors now have the expected variance. Outliers exist in five shells; removing them changes nothing.
+
+# Third round (27 December 2026)
+
+## Review A
+| Comment | Assessment | What was done |
+|---|---|---|
+| Abstract says the typical Q is unchanged by the added stars | Not in the current abstract, but the increase was missing there | The abstract now gives the rise from 2.7 to 3.7. |
+| Title too categorical | Agreed | "Favored over" replaces "Not". The conclusions say that the tested coherent models are excluded, not every multi-mode mechanism. |
+| Permanent archive of the final analysis | Agreed | To be made by the author as release v4.0; the DOI in the paper changes with it. |
+| Population result sensitive to sample and assumptions | Agreed | Stated in Sections 4.6 and 5.2 and in the conclusions; the baseline and extended samples are kept apart. |
+| No detected nonlinearity is not evidence of linear dynamics | Agreed | Said in Section 4.5 and in the conclusions. |
+
+## Review B
+| Comment | Assessment | What was done |
+|---|---|---|
+| Figure 5(b) does not match panel (a) or the text | Correct; an error | Panels (b) and (c) read a grid file that the older script for the oscillator alone had overwritten. The two scripts now write different files, and the figure script and a test check that the grid matches the quoted median. The numbers in the text were right. |
+| Doubled year; missing "At"; "R. Sct" | Not present in the source or in the PDF text | None needed. |
+| Different upper limits for Q of IRAS 19207+2023 | Correct | The text now uses the 95th percentile, like Table 5. |
+| Table 6 column header | Correct | Now "drift - no drift". |
+| Model behind the nonlinearity test; the five noise models of the population fit | Agreed | Both stated in Section 3. |
+| Figure 3 shows ten stars | Agreed | Stated in the caption, with the reason. |
+
+## Found in our own check of every table
+* Table 2 ran off the page in the journal PDF. Its text now wraps, and it lists the drifting oscillator and the richer coherent models.
+* "Most shells need a faster noise component" was wrong. Three do (gains of 8 to 23); in the other seven the gain is at most 3.3.
+* "Changed the class of three" stars was out of date; Table A2 shows one.
+* Appendix A.5 gave a range for doublets with harmonics (15.2 to 57.1) from the first analysis that conflicted with Table A6 (4.7 to 42.6). It now uses Table A6.
+* The note of Table A2 said its values differ "slightly" from Table 3. Some differ a lot, and the note says so.
+* Unresolved upper ends of Q are now marked in Table 5 as in Table 3. Table 4 follows the order of Table 3, Table A7 names the star above each block, and Table A4 has one decimal like the other tables.

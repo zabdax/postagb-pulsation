@@ -2,7 +2,7 @@
 
 <h1>postagb-pulsation</h1>
 
-<p><b>Short-Lived Oscillations, Not Coherent Beating, in Cool Post-AGB Stars</b></p>
+<p><b>Short-Lived Oscillations Favored over Coherent Beating in Cool Post-AGB Stars</b></p>
 
 <p>Code, archival photometry, frozen sampler outputs, and a one-command reproducibility check</p>
 
@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24961193.svg)](https://doi.org/10.5281/zenodo.24961193)
 [![release](https://img.shields.io/badge/release-v3.9-24292f?style=flat-square)](https://github.com/zabdax/postagb-pulsation/releases/tag/v3.9)
 [![pipeline](https://img.shields.io/badge/pipeline-v3.7%20frozen-24292f?style=flat-square)](pipeline/)
-[![tests](https://img.shields.io/badge/pytest-25%20passed-2ea44f?style=flat-square)](tests/)
+[![tests](https://img.shields.io/badge/pytest-26%20passed-2ea44f?style=flat-square)](tests/)
 <br>
 [![python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 [![dynesty](https://img.shields.io/badge/sampler-dynesty-57606a?style=flat-square)](https://github.com/joshspeagle/dynesty)

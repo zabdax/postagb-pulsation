@@ -81,7 +81,7 @@ if __name__ == "__main__":
     for n, (st, kw) in runs.items():
         if not all((d / f"real_{c}_{kw.get('osc', 'M2')}.npz").exists() for c in st): print(n, 'waiting for fits'); continue
         out[n], g = infer(st, d, "real", **kw); r = out[n]; print(f"{n:28s} medQ {r['median_Q']} s {r['scatter_lnQ']} f {r['f_osc']}")
-        if n == "baseline": np.savez(OUT / "hier_baseline_grid.npz", MU=MU, S=S, FR=FR, **g)
+        if n == "baseline": np.savez(OUT / "oscillator_alone_grid.npz", MU=MU, S=S, FR=FR, **g)
     print(json.dumps({k: out["baseline"][k] for k in ("P_osc", "Q_shrunk", "min_ess", "Q_new_star", "dlnZ_osc_red")}))
     mk = {}
     for pop, (mu, s, f) in F.MOCK.items():

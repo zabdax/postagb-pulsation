@@ -46,3 +46,11 @@ def test_independent_program_agrees():
     assert np.abs(d.D_main - d.D_independent).max() < 3
     assert np.abs(d.ON_main - d.ON_independent).max() < 1.5
     assert np.abs(d.Q_independent / d.Q_main - 1).max() < 0.1
+
+
+def test_population_figure_uses_the_quoted_run():
+    q = json.loads((R / "results/revision_r2/population_current.json").read_text())["baseline"]["median_Q"][2]
+    g = np.load(R / "results/revision_r2/population_current_grid.npz")
+    w = g["pms"].sum(1)
+    median = np.exp(np.interp(0.5, w.cumsum() / w.sum(), g["MU"]))
+    assert round(q, 1) == 2.7 and abs(median / q - 1) < 0.03

@@ -40,7 +40,8 @@ def prior_lik_post():
 
 
 def population():
-    B = json.loads((R2 / "population_current.json").read_text())["baseline"]; G = np.load(R2 / "hier_baseline_grid.npz")
+    B = json.loads((R2 / "population_current.json").read_text())["baseline"]; G = np.load(R2 / "population_current_grid.npz")
+    w = G["pms"].sum(1); assert abs(np.exp(np.interp(.5, w.cumsum() / w.sum(), G["MU"])) / B["median_Q"][2] - 1) < .03, "grid and summary come from different runs"
     fig, ax = plt.subplots(1, 3, figsize=(7.1, 2.9), gridspec_kw=dict(width_ratios=[1.25, 1, 1])); a = ax[0]
     for i, c in enumerate(B["stars"][::-1]):
         q = 1 / np.clip(np.load(post(c))["samples"][:, 2], .01, 2); r = np.percentile(q, [2.5, 50, 97.5]); s = B["Q_shrunk"][c]

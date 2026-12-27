@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Population model with the corrected errors (review/PLAN.md, I): oscillator with red noise against the average of five noise models.
-Writes results/revision_r2/hierarchical.json (same layout as before) and results/revision_r2/population_current.json."""
+Writes results/revision_r2/population_current.json and population_current_grid.npz (Figure 5). The older oscillator-alone version is r2_hierarchical.py."""
 import json
 from pathlib import Path
 import numpy as np
@@ -23,7 +23,7 @@ def run(stars, osc="M2RN", reds="all", **kw):
 
 
 if __name__ == "__main__":
-    out = {}; r, g = run(V9); out["baseline"] = r; np.savez(D / "hier_baseline_grid.npz", MU=H.MU, S=H.S, FR=H.FR, **g)
+    out = {}; r, g = run(V9); out["baseline"] = r; np.savez(D / "population_current_grid.npz", MU=H.MU, S=H.S, FR=H.FR, **g)
     for n, st, kw in (("oscillator_alone", V9, dict(osc="M2", reds="single")), ("with_AFGL2688", F.VALPO, {}), ("dense_seven", [s for s in V9 if s not in ("IRAS05113+1347", "IRAS05341+0852")], {}), ("single noise models only", V9, dict(reds="single")), ("scatter prior x0.5", V9, dict(s_scale=.35)), ("scatter prior x2", V9, dict(s_scale=1.4)), ("nine_plus_five", V9 + FIVE, {})): out[n] = run(st, **kw)[0]
     for n, r in out.items(): print(f"{n:26s} Q {r['median_Q']} s {r['scatter_lnQ']} f {r['f_osc']}")
     print({k: out["baseline"][k] for k in ("P_osc", "Q_new_star", "min_ess")}); (D / "population_current.json").write_text(json.dumps(out, indent=1))
