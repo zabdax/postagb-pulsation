@@ -1,6 +1,6 @@
 # Workflows of the v4.0 analysis
 
-Copies of the GitHub Actions workflows that ran the fits. They are kept as a record and do not run from this folder. The runs took place in a separate compute repository, whose layout some paths follow; [`RUNS.md`](RUNS.md) lists them all.
+Copies of the GitHub Actions workflows that ran the fits. They are kept as a record and do not run from this folder. The runs took place in a separate compute repository, [`zabdax/RFG_Stars`](https://github.com/zabdax/RFG_Stars/actions), whose layout some paths follow; [`RUNS.md`](RUNS.md) lists them all.
 
 | File | Purpose |
 |---|---|
