@@ -80,10 +80,18 @@ for s in V10:
     for m in ("s3", "s5", "s33", "s35", "c33", "c35", "o33", "o35"): r = [J(R10 / f"{s}_{m}_{k}.json") for k in (0, 1)]; assert not any(x["hit"] for x in r), (s, m); z[m] = max(x["lnz"] for x in r); spread[s, m] = abs(r[0]["lnz"] - r[1]["lnz"])
     TN[s] = z; ob = max(Z[s]["o"], Z[s]["o3"]); oa = max(Z[s]["o"], Z[s]["o3"], Z[s]["o5"], z["o33"], z["o35"]); c2 = max(z[m] for m in ("s33", "s35", "c33", "c35"))
     RI[s] |= {"s3": z["s3"] - ob, "m52": Db[s], "two": c2 - oa}
-    RI[s]["all"] = max(Z[s]["c3"], Z[s]["c5"], z["s3"], z["s5"], c2, *(RI[s][m] + ob for m in ("CA", "CH", "C3"))) - oa
-print("two noise terms", {s: {m: round(v, 1) for m, v in RI[s].items()} | {"o_gain": round(max(TN[s]["o33"], TN[s]["o35"]) - max(Z[s]["o3"], Z[s]["o5"]), 1), "c_gain": round(max(TN[s]["c33"], TN[s]["c35"]) - max(Z[s]["c3"], Z[s]["c5"]), 1)} for s in V10}); print("spread r10", max(v for (s, m), v in spread.items() if m in TN[V10[0]]))
+    r11 = []   # richer models with other noise (PLAN, N), seven shells
+    for m in ("CA", "CH", "C3"):
+        for q in ("5", "35"):
+            r = [J(f) for f in sorted((R / "results/revision_r11").glob(f"{s}_{m}_{q}_?.json"))]
+            if r: assert len(r) == 2 and not any(x["hit"] for x in r), (s, m, q); r11.append(max(x["lnz"] for x in r)); spread[s, m + q] = abs(r[0]["lnz"] - r[1]["lnz"])
+    assert len(r11) in (0, 6); RICH11 = globals().setdefault("RICH11", {}); RICH11[s] = max(r11) - oa if r11 else None
+    RI[s]["all"] = max(*r11, Z[s]["c3"], Z[s]["c5"], z["s3"], z["s5"], c2, *(RI[s][m] + ob for m in ("CA", "CH", "C3"))) - oa
+print("richer with other noise minus best oscillator", RICH11); print("two noise terms", {s: {m: round(v, 1) for m, v in RI[s].items()} | {"o_gain": round(max(TN[s]["o33"], TN[s]["o35"]) - max(Z[s]["o3"], Z[s]["o5"]), 1), "c_gain": round(max(TN[s]["c33"], TN[s]["c35"]) - max(Z[s]["c3"], Z[s]["c5"]), 1)} for s in V10}); print("spread r10", max(v for (s, m), v in spread.items() if m in TN[V10[0]]))
 SM = [J(f) for f in sorted((R10 / "sim22223").glob("*.json"))]; assert len(SM) == 40 and not any(x["hit"] for x in SM); _d = [x["D_all"] for x in SM]; six = [s for s in ("AFGL2688", "IRAS04296+3429", "IRAS07134+1005", "IRAS19500-1709", "IRAS22272+5435", "IRAS23304+6147")]
 M |= {"TnSimN": str(len(_d)), "TnSimK": W(sum(x <= -5 for x in _d)), "TnSimKnum": str(sum(x <= -5 for x in _d)), "TnSimMin": f"{min(_d):.1f}", "TnSimRight": W(sum(x >= 5 for x in _d)), "SixMin": f"{min(-max(RI[s].values()) for s in six):.1f}", "TnStar": f"{-max(RI['IRAS22223+4327'].values()):.1f}"}
+M["StarSpread"] = f"{spread['IRAS22223+4327', max(('s33', 's35', 'c33', 'c35'), key=lambda m: TN['IRAS22223+4327'][m])]:.1f}"; print("largest spread", max((v, k) for k, v in spread.items() if k[1] not in ("c3", "c5")), "best for 22223", max(("s33", "s35", "c33", "c35"), key=lambda m: TN["IRAS22223+4327"][m]))
+M |= {"ZOne": f"{-RI['IRASZ02229+6208']['s3']:.1f}", "ZTwo": f"{-RI['IRASZ02229+6208']['two']:.1f}"}
 M["OtherSpread"] = f"{max(v for (s, m), v in spread.items() if m not in ('c3', 'c5')):.1f}"
 from math import erf; _k = np.load(R / "results/revision_r2/posteriors/real_IRAS23304+6147_M2RN.npz")["samples"][:, 2]; M |= {"TailFifty": f"{100 * (_k < .02).mean():.1f}", "TailFiftyPrior": f"{100 * erf(.02 / .5 / 2 ** .5) / erf(2 / .5 / 2 ** .5):.1f}"}
 rich = {s: max(v.values()) for s, v in RI.items()}; print("richer coherent models", {s: {m: round(x, 1) for m, x in v.items()} for s, v in RI.items()})

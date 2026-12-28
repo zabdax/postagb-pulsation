@@ -61,7 +61,8 @@ def best_coherent_minus_oscillator(star):
         fits = [json.loads(f.read_text()) for m in models for f in (R / "results" / folder).glob(f"{star}_{m}_*.json")]
         assert fits and not any(d["hit"] for d in fits)
         return max(d["lnz"] for d in fits)
-    coherent = max(top("revision_r5/real", ("c3", "c5")), top("revision_r8/rich", ("CA", "CH", "C3")), top("revision_r10", ("s3", "s5", "s33", "s35", "c33", "c35")))
+    coherent = max(top("revision_r5/real", ("c3", "c5")), top("revision_r8/rich", ("CA", "CH", "C3")), top("revision_r10", ("s3", "s5", "s33", "s35", "c33", "c35")),
+                   top("revision_r11", ("CA_5", "CA_35", "CH_5", "CH_35", "C3_5", "C3_35")))
     return coherent - max(top("revision_r5/real", ("o", "o3", "o5")), top("revision_r10", ("o33", "o35")))
 
 

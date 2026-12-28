@@ -113,3 +113,15 @@ Plans were written before the fits where possible (`review/PLAN.md`, F to K); ex
 | Clipped label in Figure 5; star order in Figures 4 to 6 | Correct | Fixed. |
 | Table 2 defines the drifting model with M2; labels a-d missing in Table A3; markers in Table 3; missing "At" | Not so in the current version | None needed. |
 | Unified Zenodo release | Agreed | To be made by the author. |
+
+# Fifth round (28 December 2026)
+| Comment | Assessment | What was done |
+|---|---|---|
+| Letters a-d in Table A3 have no labels | They were defined, but printed as small superscripts attached to the next word | Now written as (a), (b), (c), (d) in the note. |
+| IRAS 22223+4327 and IRAS Z02229+6208 judged by different standards | Correct | Z02229+6208 is left open because its margin falls to 2.8 (one mode) and 2.4 (two noise terms), as Table A6 shows. |
+| Order of the warped time axis | Correct | Holds at the fitted periods (we find the same limits, 7.7 and 8.5 d/yr). Combinations that reverse the axis at short trial periods are excluded by the code, and the text says so. |
+| "Raises it to 3.7" is ambiguous after 3.9 | Correct | Now "raises the value for one noise component from 2.7 to 3.7". |
+| Check that varying amplitude does not gain from other noise (Table A6) | It had not been fitted | CA, CH and C3 refitted with Matern-5/2 and with two noise terms for the seven shells (84 fits; PLAN, N). For IRAS 23304+6147 the margin goes from 15.9 to 15.3; the others do not change. The note explains why "best of all" can be more negative than another column. |
+| Missing "At" in A.2; missing "a" in 3.1 | Both words were present | The first sentence was reworded anyway. |
+| Table 2 note: two noise terms | Agreed | Added. |
+| Zenodo release | Agreed | To be made by the author. |
