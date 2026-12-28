@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python scripts/checksums.py --check
 ```
 
-Verifies `data/SHA256SUMS` (`35/35`), `results/v37/SHA256SUMS` (`47/47`), and `pipeline/SHA256SUMS` (`5/5`).
+Verifies `data/SHA256SUMS` (`38/38`), `results/v37/SHA256SUMS` (`47/47`), and `pipeline/SHA256SUMS` (`5/5`).
 
 ## Level 1: deterministic values & summary CSVs
 

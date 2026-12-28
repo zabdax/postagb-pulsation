@@ -3,6 +3,7 @@ zabdax/postagb-pulsation-audit-compute, scripts/afgl2688_lobe_lag.py; numpy 2.4.
 Writes paper/figures/fig7_afgl2688_lobes.pdf and paper/macros_afgl.tex."""
 import os, json, glob, numpy as np, pandas as pd, matplotlib as mpl, matplotlib.pyplot as plt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _d in ('figures', 'tables'): os.makedirs(os.path.join(ROOT, 'paper', _d), exist_ok=True)
 R = os.path.join(ROOT, 'results', 'afgl2688_lobes')
 mpl.rcParams.update({'font.size': 8.5, 'axes.edgecolor': '#666666', 'xtick.color': '#666666', 'ytick.color': '#666666', 'savefig.dpi': 220})
 BLUE, ORANGE, AQUA, GREY, TXT, TXT2 = '#257de0', '#f47230', '#00b894', '#b5b5b5', '#191919', '#666666'

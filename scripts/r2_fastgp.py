@@ -7,7 +7,10 @@ import os
 import numpy as np
 if os.environ.get("R2_MSVCP"):   # Windows machines without the Visual C++ runtime
     ctypes.WinDLL(os.environ["R2_MSVCP"])
-from numba import njit
+try:
+    from numba import njit
+except ImportError:   # same results without numba, only slower
+    def njit(*a, **k): return a[0] if a and callable(a[0]) else (lambda f: f)
 
 
 def coeffs(m, x):

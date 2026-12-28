@@ -24,3 +24,4 @@ beautifulsoup4>=4.12
 
 # Test suite
 pytest>=8.0
+numba>=0.60

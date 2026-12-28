@@ -3,19 +3,19 @@ message: >-
   If you use this code, archival data bundle, or verified numerical outputs,
   please cite this repository.
 title: >-
-  postagb-pulsation: Stochastic Damping, Mode Identifiability, and Secular
-  Period-Drift Limits Across Post-AGB Evolution (Reproducibility Package)
+  postagb-pulsation: Short-Lived Oscillations Favored over Coherent Beating in
+  Cool Post-AGB Stars (Reproducibility Package)
 type: software
-version: 3.9.0
-date-released: 2026-12-08
-doi: 10.5281/zenodo.24961193
+version: 4.0.0
+date-released: 2026-12-28
+doi: 10.5281/zenodo.24961192
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24961193
-    description: Zenodo archive of release v3.9
-  - type: doi
     value: 10.5281/zenodo.24961192
-    description: Zenodo concept DOI (all versions)
+    description: Zenodo concept DOI (all versions; resolves to the latest)
+  - type: doi
+    value: 10.5281/zenodo.24961193
+    description: Zenodo archive of release v3.9 (first analysis only)
 license: MIT
 repository-code: https://github.com/zabdax/postagb-pulsation
 url: https://github.com/zabdax/postagb-pulsation
