@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Correct the sample description: catalog duplicates, what the ZTF search covered, and the Gaia DR3 values of IRAS Z02229+6208.
 Writes paper/macros_r3.tex and paper/tables/tab1_sample_corrected.tex; leaves the archived v3.9 tables untouched.
-results/revision_r2/sample_audit/ holds the later light-curve search (byzubooo-svg/RFG_Stars, pilot/)."""
+results/revision_r2/sample_audit/ holds the later light-curve search (wider_search/)."""
 from pathlib import Path
 import numpy as np, pandas as pd
 R = Path(__file__).resolve().parents[1]; A = R / "results/revision_r2/sample_audit"; norm = lambda s: s.str.replace(r"[_ ]", "", regex=True).str.upper()

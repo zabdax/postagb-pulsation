@@ -1,6 +1,6 @@
 # Workflows of the v4.0 analysis
 
-Copies of the GitHub Actions workflows that ran the fits in [byzubooo-svg/RFG_Stars](https://github.com/byzubooo-svg/RFG_Stars/actions). They are kept as a record and do not run from this folder. Some paths follow the layout of that repository.
+Copies of the GitHub Actions workflows that ran the fits. They are kept as a record and do not run from this folder. The runs took place in a separate compute repository, whose layout some paths follow; [`RUNS.md`](RUNS.md) lists them all.
 
 | File | Purpose |
 |---|---|

@@ -2,7 +2,7 @@
 
 **29 stars pass after vetting; the threshold set in [CUTS.md](CUTS.md) was 30. The sample is not expanded in the current paper.**
 
-Final run: [51547857480](https://github.com/byzubooo-svg/RFG_Stars/actions/runs/51547857480), artifact `PILOT_FINAL`. 754 candidates; Gaia light curves for 739.
+Final run: `51547857480`, artifact `PILOT_FINAL`. 754 candidates; Gaia light curves for 739.
 
 | Group | Checked | Pass the rules | After vetting |
 |---|---|---|---|

@@ -99,7 +99,7 @@ python scripts/r9_population.py && python scripts/r10_population.py
 python scripts/r2_macros.py && python scripts/r4_macros.py && python scripts/r5_macros.py && python scripts/r2_figures.py
 ```
 
-The fits ran on GitHub Actions; the workflows are in [`docs/cloud_workflows/`](docs/cloud_workflows/) and the runs in [byzubooo-svg/RFG_Stars](https://github.com/byzubooo-svg/RFG_Stars/actions).
+The fits ran on GitHub Actions; the workflows are in [`docs/cloud_workflows/`](docs/cloud_workflows/) and every run is listed in [`RUNS.md`](docs/cloud_workflows/RUNS.md).
 Figures 2 and 7 of the paper: `FIGS=fig2,fig3 python scripts/polish_figures_v37.py`. Figure 8: `python scripts/make_fig7_afgl.py`.
 
 This section is new in release v4.0. The archived v3.9 record contains only the first analysis, described below.

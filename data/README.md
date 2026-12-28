@@ -15,7 +15,7 @@ All archival inputs are frozen and integrity-checked against [`SHA256SUMS`](SHA2
   - `asassn_sp2/`: 8 ASAS-SN Sky Patrol v2 CSVs.
   - `hrivnak_vizier/table3.raw`: raw Hrivnak et al. VizieR photometry table.
   - `hrivnak2010_vizier/afgl2688_table5.raw`: lobe-resolved photometry of AFGL 2688 (Hrivnak et al. 2010).
-  - `aavso_rsct/rsct_visual_3day.csv`: three-day means of the AAVSO visual observations of R Sct, 1970-2024 (made by `scripts/r2_rsct_prepare.py`).
+  - `aavso_rsct/rsct_visual_3day.csv`: three-day medians of the AAVSO visual observations of R Sct, 1970-2021 (made by `scripts/r2_rsct_prepare.py`).
   - `ztf_id_test.csv`: ZTF DR24 object/ID query table.
 - `literature/spec_teff_hrivnak2022.csv`: spectroscopic temperatures compiled by Hrivnak et al. (2022).
 
