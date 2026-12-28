@@ -89,7 +89,6 @@ The main analysis now leaves the periods free over 15-250 d and allows red noise
 > The results with the old value are in [`results/errors_0015/`](results/errors_0015/). They give the same seven rejections of beating.
 
 Plans written before the fits: [`five/PLAN.md`](five/PLAN.md), [`review/PLAN.md`](review/PLAN.md), [`wider_search/CUTS.md`](wider_search/CUTS.md).
-Reply to the external review: [`review/RESPONSE.md`](review/RESPONSE.md).
 
 Rebuild the current tables and figures from the stored fits (a few minutes, no refitting; LaTeX fragments and figures go to an ignored `paper/` folder):
 
@@ -280,18 +279,23 @@ postagb-pulsation/
 ├── acquisition/               scripts and raw archive fetches that built the bundle
 ├── config/                    frozen selection cuts and priors
 ├── pilot/                     early pilot scripts and logs (historical)
+├── five/                      plan and light curves of the five additional ZTF stars
+├── review/                    plans of the v4.0 tests, results of the second program
+├── wider_search/              rules, scripts and result of the wider star search (not used in the results)
 ├── results/
 │   ├── v37/                   frozen v3.7 outputs (47 files) + SHA256SUMS
 │   ├── validation_v37_stress/ stress audits 1–5
 │   ├── validation_v38_final/  M₁,H, two-component OU, unguided search, extended calibration
 │   ├── validation_v39_rn/     red-noise comparators, calibration, report + SHA256SUMS
+│   ├── validation_r1_*/       drift and calibration checks made between v3.9 and v4.0
+│   ├── afgl2688_lobes/        test of the two lobes of AFGL 2688
 │   ├── revision_r2 … r11/     current analysis (v4.0): fits, simulations, population model
 │   ├── errors_0015/           the same with the old 0.015 mag error
 │   ├── summary_main/          CSV summary of the current results
 │   └── summary_tables/        v3.9 tables: table1–4, tableA1–A4, classification, verified values
-├── scripts/                   compute_verified_values, check_reproducibility, checksums, v3.8/v3.9 runners
+├── scripts/                   v4.0 analysis (r2_* to r11_*), v3.8/v3.9 runners, checks
 ├── tests/                     likelihood-math, model and value-parity tests
-├── docs/                      NUMBERS.md · PROVENANCE.md · REPRODUCING.md · assets/
+├── docs/                      NUMBERS.md · PROVENANCE.md · REPRODUCING.md · releases/ · cloud_workflows/ · assets/
 ├── .github/workflows/         verify.yml · run_pipeline_v37.yml · final_audit_v38.yml · rn_audit_v39.yml
 └── CITATION.cff · LICENSE · NOTICE · CONTRIBUTING.md · REPO_STATUS.md · requirements.txt · environment_v38_lock.txt
 ```
@@ -302,8 +306,9 @@ postagb-pulsation/
 
 All inputs are public archival data: Valparaiso University Observatory photometry from
 Hrivnak et al. (VizieR `J/ApJ/901/9`, `J/AJ/162/248`, `J/ApJ/939/32`, `J/AJ/167/30`,
-`J/ApJ/805/78`); Zwicky Transient Facility DR24 (IRSA); ASAS-SN Sky Patrol v2; *Gaia* DR3;
-Kluska et al. (2022, `J/A+A/658/A36`); *TESS* SPOC and QLP light curves (MAST); and
+`J/ApJ/805/78`, `J/ApJ/709/1042`); Zwicky Transient Facility DR24 (IRSA); ASAS-SN Sky Patrol v2; *Gaia* DR3;
+Kluska et al. (2022, `J/A+A/658/A36`); *TESS* SPOC and QLP light curves (MAST);
+AAVSO visual observations of R Sct (the control star of the nonlinearity test); and
 spectroscopic temperatures compiled by Hrivnak et al. (2022, ApJ 939, 32).
 Details and original references: [`data/README.md`](data/README.md). Third-party terms: [`NOTICE`](NOTICE).
 

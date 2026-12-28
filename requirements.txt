@@ -1,4 +1,4 @@
-# Python >= 3.10. The authoritative v3.7 run used Python 3.11 on ubuntu-latest
+# Python >= 3.11. The authoritative v3.7 run used Python 3.11 on ubuntu-latest
 # (GitHub Actions run 47267449760, 2026-12-04) with unpinned latest releases;
 # the lower bounds below are the versions verified locally for the
 # verification scripts and tests.

@@ -4,7 +4,7 @@ Four verification levels are supported, from seconds-long checksum verification 
 
 | Level | What it verifies | Typical time | Command |
 |---|---|---|---|
-| **0. Checksums** | Frozen inputs, pipeline code, and frozen `v3.7` outputs match SHA-256 manifests. | seconds | `python scripts/checksums.py --check` |
+| **0. Checksums** | Frozen inputs, pipeline code, and the frozen `v3.7`, `v3.9` and `v4.0` results match SHA-256 manifests. | seconds | `python scripts/checksums.py --check` |
 | **1. Values & CSVs** | Every derived table (`results/summary_tables/*.csv`) and value ledger (`docs/NUMBERS.md`, `summary_values_v38.json`) regenerates byte-identically from frozen results. | ~10 s | `python scripts/check_reproducibility.py` |
 | **2. Math & refit tests** | Independent dense-Cholesky re-derivation of `M0/M1/M1,AM/M1,H/M2/M3/M4/M4,OU/M4,Mat52/M4,2OU` likelihoods, Occam volume, dense 2001-pt drift profiles, CSV parity, and clean-room `dynesty` refit of `AFGL 2688`. | ~2-5 min | `pytest -v` / `python scripts/verify_reproducibility.py --values --refit AFGL2688` |
 | **3. Full rerun** | Frozen `v3.7` results follow from raw inputs and `v3.8` scripts reproduce from `results/v37/`. | ~1.2 h on 15 runners | `python pipeline/kaggle_q1_postagb_pipeline_v37.py --stage ...` + `python scripts/compare_rerun.py <out>` |
@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python scripts/checksums.py --check
 ```
 
-Verifies `data/SHA256SUMS` (`38/38`), `results/v37/SHA256SUMS` (`47/47`), and `pipeline/SHA256SUMS` (`5/5`).
+Verifies `3,780` files in 12 manifests: `data/` (`38`), `results/v37/` (`47`), `pipeline/` (`5`), `results/validation_v39_rn/` (`71`), and the eight folders of the `v4.0` analysis (`results/revision_r*/`, `results/errors_0015/`, `results/summary_main/`).
 
 ## Level 1: deterministic values & summary CSVs
 
@@ -43,6 +43,8 @@ python scripts/verify_reproducibility.py --refit AFGL2688
 
 - `tests/test_likelihood_math_v37.py`: independent dense-Cholesky verification of Woodbury Eq. (1) and GP Eq. (2) likelihoods, 2D numerical quadrature offset-prior checks, analytical Occam factors, dense 2,001-pt profile `|Pdot|_95` reproduction, and exact CSV/value parity.
 - `tests/test_v38_models.py`: dense-Cholesky verification of `M1,H`, `M4,2OU`, `M4,OU`, `M4,Mat52`, and ordered-prior simplex transforms.
+- `tests/test_v39_rn.py`: dense-Cholesky verification of `M1,RN` and `M2,RN`.
+- `tests/test_main_results.py`: recomputes the headline numbers of the `v4.0` analysis from the stored fits.
 - `tests/test_v38_values.py`: end-to-end verification of `table2_ladder.csv`, `tableA1_period_window.csv`, `tableA2_stress_grid.csv`, `tableA3_alt_models.csv`, `classification_v38.csv`, Clopper-Pearson intervals, and `summary_values_v38.json`.
 - `verify_reproducibility.py --refit AFGL2688`: copies only `pipeline/kaggle_q1_postagb_pipeline_v37.py` and `results/v37/prepared/` into a temporary directory, runs `--stage cool`, and checks evidences/posteriors within expected nested-sampling tolerances.
 

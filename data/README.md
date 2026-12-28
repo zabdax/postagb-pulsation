@@ -14,7 +14,10 @@ All archival inputs are frozen and integrity-checked against [`SHA256SUMS`](SHA2
 - `raw/`: raw local archive pulls used during bundle preparation and pilot checks:
   - `asassn_sp2/`: 8 ASAS-SN Sky Patrol v2 CSVs.
   - `hrivnak_vizier/table3.raw`: raw Hrivnak et al. VizieR photometry table.
+  - `hrivnak2010_vizier/afgl2688_table5.raw`: lobe-resolved photometry of AFGL 2688 (Hrivnak et al. 2010).
+  - `aavso_rsct/rsct_visual_3day.csv`: three-day means of the AAVSO visual observations of R Sct, 1970-2024 (made by `scripts/r2_rsct_prepare.py`).
   - `ztf_id_test.csv`: ZTF DR24 object/ID query table.
+- `literature/spec_teff_hrivnak2022.csv`: spectroscopic temperatures compiled by Hrivnak et al. (2022).
 
 ## Rebuilding the zipped bundle
 
@@ -26,7 +29,8 @@ python scripts/make_data_bundle.py
 
 ## Sources and citations
 
-- Hrivnak et al. optical photometry (VizieR `J/ApJ/901/9`, `J/AJ/162/248`, `J/ApJ/939/32`, `J/AJ/167/30`, `J/ApJ/805/78`)
+- Hrivnak et al. optical photometry (VizieR `J/ApJ/901/9`, `J/AJ/162/248`, `J/ApJ/939/32`, `J/AJ/167/30`, `J/ApJ/805/78`, `J/ApJ/709/1042`)
+- AAVSO International Database (visual observations of R Sct, contributed by observers worldwide)
 - Zwicky Transient Facility DR24 (`zg`, `zr`, `zi`) via IRSA TAP / light-curve service
 - ASAS-SN Sky Patrol v2 (`V`, `g`)
 - *Gaia* DR3 (astrometry / RUWE) and Kluska et al. (2022, VizieR `J/A+A/658/A36`) SED classifications

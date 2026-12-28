@@ -42,6 +42,8 @@ See [`pipeline/history/CHANGELOG.md`](../pipeline/history/CHANGELOG.md) and [`pi
 - `v3.9` (`scripts/v39_rn_models.py`, `scripts/run_v39_rn.py`): added `M1,RN` (coherent doublet with Matérn-3/2 red-noise residuals) and `M2,RN` (SHO plus the same red-noise term) on all 12 cool stars, an 80-curve exact-cadence calibration (coherent + red noise, SHO `Q = 2, 5`, SHO + red noise), spectroscopic `T_eff` from Hrivnak et al. (2022) in `table1_sample.csv`, `tableA4_rn.csv`, and the corrected designation `BPS CS 22946-0005` (frozen `v3.7` files keep `IRAS 2946-0005`).
 - `v4.0` (`scripts/r2_*.py` to `scripts/r11_rich_noise.py`): free periods, red noise in both models, 450 new simulations, one-mode and two-noise models, a population model, a nonlinearity test, five additional stars, an independent second program, and the corrected photometric error (`0.005` mag instead of `0.015` mag).
 
+The Actions runs of `v3.3` to `v3.9` took place in a private compute repository (`zabdax/postagb-pulsation-audit-compute`), so links to them do not open for others. Their code, inputs and outputs are all included here.
+
 ## Live-archive caveats (`TESS` & `prepare`)
 
 * **Cached vs live TESS targets:** `data/bundle/kaggle_bundle/lightcurves_tess/` caches 7 targets locally. The `tess` pipeline stage queries MAST via `lightkurve` for remaining `Tier_C` targets (`18` total), so live reruns depend on current MAST FFI/SPOC/QLP holdings. Frozen outputs are in `results/v37/results/tess_hot_census.csv`.
